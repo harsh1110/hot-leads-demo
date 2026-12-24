@@ -29,30 +29,31 @@ jobs:
             echo "$SERVER_PASSWORD" | sudo -S "$@" 2>/dev/null
           }
 
-          # --- Ensure git + Node.js/npm are installed ---
-          if ! command -v git >/dev/null 2>&1 || ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
-            echo "Installing git and Node.js..."
+          # --- Ensure git + rsync + Node.js/npm are installed ---
+          if ! command -v git >/dev/null 2>&1 || ! command -v rsync >/dev/null 2>&1 || ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
+            echo "Installing git, rsync and Node.js..."
             sudo_cmd apt-get update
-            sudo_cmd apt-get install -y git curl ca-certificates
+            sudo_cmd apt-get install -y git rsync curl ca-certificates
             curl -fsSL https://deb.nodesource.com/setup_20.x | sudo_cmd -E bash -
             sudo_cmd apt-get install -y nodejs
           fi
           echo "Node: $(node -v)  npm: $(npm -v)"
 
-          # --- Clone or pull repo into /home/ubuntu/hot-leads-demo ---
+          # --- Idempotent: clone once, afterwards only pull latest main ---
           cd /home/ubuntu
           REPO_URL="https://${GIT_USERNAME}:${GIT_PASSWORD}@github.com/harsh1110/hot-leads-demo.git"
-          if [ -d "hot-leads-demo/.git" ]; then
-            echo "Repo exists, pulling latest main..."
-            cd hot-leads-demo
+          if [ -d "/home/ubuntu/hot-leads-demo/.git" ]; then
+            echo "Repo already cloned, pulling latest main (no re-clone)..."
+            cd /home/ubuntu/hot-leads-demo
             git remote set-url origin "$REPO_URL"
             git fetch origin main
+            git checkout main
             git reset --hard origin/main
           else
-            echo "Cloning repo..."
-            rm -rf hot-leads-demo
-            git clone "$REPO_URL" hot-leads-demo
-            cd hot-leads-demo
+            echo "Repo not found, cloning first time..."
+            rm -rf /home/ubuntu/hot-leads-demo
+            git clone "$REPO_URL" /home/ubuntu/hot-leads-demo
+            cd /home/ubuntu/hot-leads-demo
           fi
           # Remove credentials from the stored remote URL
           git remote set-url origin https://github.com/harsh1110/hot-leads-demo.git
@@ -80,10 +81,11 @@ jobs:
                 fi
                 npm run build
               )
-              echo "Copying $name/dist -> /var/www/$name/"
+              echo "Syncing $name/dist -> /var/www/$name/ (override existing, no duplicates)"
               sudo_cmd mkdir -p "/var/www/$name"
-              sudo_cmd rm -rf "/var/www/$name/"*
-              sudo_cmd cp -r "$dir/dist/." "/var/www/$name/"
+              # rsync --delete: new build overrides old files in place and
+              # removes stale files, so re-running never creates duplicates.
+              sudo_cmd rsync -a --delete "$dir/dist/" "/var/www/$name/"
             fi
           done
 
@@ -98,3 +100,4 @@ jobs:
           echo "===== Deploy complete ====="
           ls -la /var/www
           REMOTE
+
