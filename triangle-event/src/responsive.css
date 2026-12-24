@@ -1,0 +1,85 @@
+/* Jalaram mobile-layout pattern applied to Luxe Nails (loaded last) */
+html,body{overflow-x:clip;max-width:100%} /* clip keeps sticky working on iPhone */
+*,*::before,*::after{min-width:0}
+img,svg,iframe{max-width:100%}
+input,select{font-size:16px} /* prevents iOS zoom */
+.modal select,.modal input,.search{font-size:16px}
+nav.mobNav{position:static} /* generic nav rules must not trap bottom nav */
+.overlay{z-index:200}
+.toast{z-index:210}
+.burger-x{font-size:20px;line-height:1}
+
+/* Booking detail bottom sheet (desktop: centred modal) */
+.detailModal h3{padding-right:44px}
+.detailRows{margin:6px 0 18px}
+.detailRows>div{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:11px 0;border-bottom:1px solid #e2efeb}
+.detailRows>div:last-child{border-bottom:0}
+.detailRows span{font-size:11.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#c9a24b;flex:none}
+.detailRows b{text-align:right;overflow-wrap:anywhere}
+.detailBtns{display:flex;flex-direction:column;gap:10px}
+.detailBtns .btn{width:100%;min-height:52px}
+
+@media(max-width:1100px){
+ header{z-index:80}
+ /* Header dropdown: compact panel, never full-width cover over cards */
+ header nav.main-nav{display:none;position:absolute;top:calc(100% + 8px);left:12px;right:12px;
+  background:#f7fbf9;border:1px solid #cfe3de;border-radius:18px;flex-direction:column;
+  align-items:stretch;gap:0;padding:8px;box-shadow:0 24px 48px rgba(4,33,30,.22);z-index:90}
+ header nav.main-nav.open{display:flex}
+ header nav.main-nav a{display:flex;align-items:center;justify-content:flex-start;text-align:left;
+  min-height:50px;padding:12px 16px;border-radius:12px;font-size:16px;font-weight:600;color:#04211e}
+ header nav.main-nav a:active,header nav.main-nav a:hover{background:#e9f4f1}
+ .burger{width:42px;height:42px;display:grid;place-items:center;border-radius:50%}
+}
+@media(max-width:820px){
+ /* Admin: sticky swipeable tab bar below header area, in-flow */
+ .admin{display:block}
+ .admin aside{position:sticky;top:0;z-index:60;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;
+  align-items:center;padding:10px;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .admin aside::-webkit-scrollbar{display:none}
+ .admin aside .logo,.admin aside small{display:none}
+ .admin aside button{flex:none;min-height:48px;padding:11px 18px;border-radius:30px;white-space:nowrap}
+ .admin .back{flex:none;margin:0;padding:11px 14px;white-space:nowrap}
+ .admin main{padding:24px 4% calc(48px + env(safe-area-inset-bottom))}
+ /* Listing rows -> label/value cards */
+ .panel .row{display:block;background:#fff;border:1px solid #d8eae5;border-radius:16px;
+  padding:8px 16px;margin-bottom:14px;box-shadow:0 8px 22px rgba(4,33,30,.06)}
+ .panel .row:last-child{margin-bottom:0}
+ .row .lv{display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:11px 0;border-bottom:1px solid #e2efeb}
+ .row .lv:last-child{border-bottom:0}
+ .row .lv>span{font-size:11.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#c9a24b;flex:none}
+ .row .lv>b,.row .lv>em{text-align:right;overflow-wrap:anywhere}
+ .row .lv .acts{justify-content:flex-end}
+ .row .acts button{min-height:46px;padding:10px 18px}
+ .row .mini{width:110px;min-height:48px;text-align:right}
+ .row .bar{width:100%}
+ .chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;padding-bottom:4px}
+ .chips::-webkit-scrollbar{display:none}
+ .chips button{flex:none;min-height:44px;padding:10px 18px}
+ .pHead .chips{width:auto}
+ /* Booking modal + detail as bottom sheet */
+ .overlay{padding:0;place-items:end stretch}
+ .modal{width:100%;max-width:none;border-radius:24px 24px 0 0;max-height:94dvh;
+  padding:26px 18px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ .modal .x{position:sticky;top:0;float:right;width:44px;height:44px;z-index:2}
+ .modal h3{padding-right:52px;word-break:break-word}
+ .slots button{min-height:44px;padding:10px 14px}
+}
+@media(max-width:560px){
+ /* Bottom nav pinned, full height, safe-area */
+ nav.mobNav{display:flex;position:fixed;top:auto;bottom:0;left:0;right:0;z-index:70;
+  background:rgba(255,255,255,.97);border-top:1px solid #cfe3de;justify-content:space-around;
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:0}
+ nav.mobNav a,nav.mobNav button{flex:1;min-height:50px;justify-content:center}
+ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+ .waFloat{bottom:calc(84px + env(safe-area-inset-bottom))}
+ footer{padding-bottom:44px}
+ .admin main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+nav.mobNav{flex-direction:row}
+h1 em{background:none;padding:0;font-size:inherit}
+@media(max-width:820px){.row .lv .acts{flex-wrap:wrap}.row .acts button{padding:10px 13px}}
