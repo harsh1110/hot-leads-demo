@@ -26,22 +26,7 @@ gift:<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13"/><path d=
 camera:<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>,
 star:<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8L18.2 21 12 17.5 5.8 21l1.4-6.8L2 9.4l7-.8z"/></svg>};
 const Ic=({n,c})=><span className={"ic "+(c||"")}>{I[n]}</span>;
-/* Decorative SVG scene used instead of stock photos, so the demo is self-contained */
-function Scene({tone,icon,label,small}){
- const tones={gold:['#2b1d3f','#7a4a12','#e8c37a'],rose:['#3a1030','#8c2b52','#f3b8c8'],teal:['#0d2b33','#14655e','#9fe0d2'],navy:['#101a38','#27407c','#a9c2f5'],plum:['#2a1038','#5b2a7a','#d3aef0'],amber:['#33200a','#96600f','#ffd98a']};
- const[a,b,c]=tones[tone]||tones.gold;const id=tone+icon+(label||'').replace(/\W/g,'');
- return <div className={"scene"+(small?" small":"")} role="img" aria-label={label||icon}>
-  <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-   <defs><linearGradient id={'g'+id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={a}/><stop offset="1" stopColor={b}/></linearGradient>
-   <radialGradient id={'r'+id} cx=".72" cy=".2" r=".75"><stop offset="0" stopColor={c} stopOpacity=".55"/><stop offset="1" stopColor={c} stopOpacity="0"/></radialGradient></defs>
-   <rect width="400" height="300" fill={'url(#g'+id+')'}/><rect width="400" height="300" fill={'url(#r'+id+')'}/>
-   {[38,96,154,212,270,328].map((x,i)=><g key={x} stroke={c} strokeOpacity=".5"><path d={'M'+x+' 0v'+(34+(i%3)*16)} fill="none"/><circle cx={x} cy={42+(i%3)*16} r="4.5" fill={c} stroke="none"/></g>)}
-   <path d="M0 252 Q100 214 200 244 T400 238 V300 H0Z" fill="#000" fillOpacity=".28"/>
-   <path d="M70 252 V128 Q200 66 330 128 V252" fill="none" stroke={c} strokeOpacity=".75" strokeWidth="3"/>
-   <path d="M92 252 V142 Q200 90 308 142 V252" fill="none" stroke={c} strokeOpacity=".4" strokeWidth="2"/>
-   {[92,140,200,260,308].map((x,i)=><circle key={x} cx={x} cy={[150,116,100,116,150][i]} r="5" fill={c}/>)}
-   <g transform="translate(164,136) scale(3)">{React.cloneElement(I[icon],{width:24,height:24,fill:'none',stroke:'#ffffff',strokeOpacity:.92,strokeWidth:1.4,strokeLinecap:'round',strokeLinejoin:'round'})}</g>
-  </svg></div>}
+const PKG_IMG={1:'images/royal-wedding.jpg',2:'images/intimate-wedding.jpg',3:'images/sangeet.jpg',4:'images/haldi-mehndi.jpg',5:'images/engagement.jpg',6:'images/birthday.jpg',7:'images/corporate.jpg',8:'images/baby-shower.jpg'};
 const seedPackages=[
 {id:1,name:'Royal Wedding',cat:'Wedding',price:299000,mrp:375000,guests:'300–800 guests',icon:'rings',tone:'gold',pop:1,desc:'Complete wedding planning — venue styling, mandap, catering coordination, entertainment and guest management.',inc:['Mandap & stage design','Catering coordination','DJ, dhol & entertainment','Guest & logistics desk']},
 {id:2,name:'Intimate Wedding',cat:'Wedding',price:149000,mrp:185000,guests:'50–200 guests',icon:'heart',tone:'rose',desc:'A warm, elegant celebration for close family, styled beautifully without the stress.',inc:['Floral decor theme','Photography coordination','Family seating plan','On-day coordinator']},
@@ -51,7 +36,7 @@ const seedPackages=[
 {id:6,name:'Birthday Bash',cat:'Birthday',price:24900,mrp:32000,guests:'30–150 guests',icon:'cake',tone:'rose',desc:'Theme decor, cake table, games and entertainment for kids and adults alike.',inc:['Custom theme decor','Cake & dessert table','Games host','Return-gift counter']},
 {id:7,name:'Corporate Gala',cat:'Corporate',price:129000,mrp:159000,guests:'100–600 guests',icon:'brief',tone:'teal',desc:'Annual days, award nights and product launches with a polished, on-brand setup.',inc:['Branding & stage design','AV, lights & sound','Registration desk','Award ceremony flow']},
 {id:8,name:'Baby Shower',cat:'Celebration',price:19900,mrp:26000,guests:'30–120 guests',icon:'gift',tone:'teal',desc:'Soft pastel styling, sweet games and a photo corner for the mom-to-be.',inc:['Pastel theme decor','Photo corner','Games & host','Dessert table']}];
-const gallery=[['Royal Mandap Setup','gold','rings'],['Sangeet Dance Night','plum','music'],['Haldi Morning Colours','amber','flower'],['Reception Stage','navy','spark'],['Birthday Theme Decor','rose','cake'],['Corporate Award Night','teal','brief']];
+const gallery=[['Royal Mandap Setup','images/royal-wedding.jpg'],['Sangeet Dance Night','images/sangeet.jpg'],['Haldi Morning Colours','images/haldi-mehndi.jpg'],['Reception Stage','images/engagement.jpg'],['Birthday Theme Decor','images/birthday.jpg'],['Evening Celebration','images/evening.jpg']];
 const reviews=[['Priya & Rohan',5,'Our wedding felt like a dream. The team handled everything, so we only had to enjoy our day with family.'],['Kajal M.',5,'Booked the sangeet package. Stage, anchor, DJ — everything ran on time and guests are still talking about it.'],['Amit S.',5,'They managed our company annual day end to end. Professional, calm and completely dependable.']];
 const NAMES=['Priya Shah','Rohan Mehta','Kajal Modi','Amit Shah','Neha Patel','Viral Desai','Simran Kaur','Harsh Trivedi','Meera Joshi','Divya Nair','Karan Bhatt','Anjali Rao','Rahul Verma','Sneha Kulkarni','Manav Shah','Isha Kapoor'];
 const seedEnquiries=Array.from({length:30},(_,i)=>{const p=seedPackages[i%8];const past=i>4;return{
@@ -87,7 +72,7 @@ function Site({packages,enquiries,setEnquiries,show}){
  <div className="heroBtns"><button className="btn big" onClick={()=>packages[0]&&setBook(packages[0])}><Ic n="cal"/> Check My Date</button>
  <a className="btn ghost big" href={waLink()} target="_blank" rel="noreferrer"><Ic n="chat"/> WhatsApp Us</a></div>
  <div className="stats"><div><b>8</b><span>Event Packages</span></div><div><b>End to End</b><span>Planning &amp; Execution</span></div><div><b>Ahmedabad</b><span>&amp; Nearby Venues</span></div></div></div>
- <div className="heroImg"><Scene tone="gold" icon="rings" label="Royal wedding mandap illustration"/>
+ <div className="heroImg"><img src="images/hero.jpg" alt="Royal wedding mandap celebration"/>
  <div className="floatCard"><Ic n="heart"/><div><b>Royal Wedding</b><span>Packages from {inr(packages[0]?.price)}</span></div></div></div></section>
 
  <section className="perks">{[['shield','One Team, Zero Stress','Decor to dinner, one point of contact'],['spark','Custom Themes','Designed around your story & budget'],['users','Guest Management','Seating, hospitality & logistics handled'],['clock','On-Time Execution','Minute-by-minute event flow plan']].map(p=><div key={p[1]}><Ic n={p[0]}/><b>{p[1]}</b><span>{p[2]}</span></div>)}</section>
@@ -95,7 +80,7 @@ function Site({packages,enquiries,setEnquiries,show}){
  <section id="packages" className="sec"><p className="eyebrow center">— Event Packages —</p><h2>Packages for Every Celebration</h2>
  <p className="sub">Demo prices are illustrative. Your final quote depends on venue, guest count and the theme you choose — confirmed after a free consultation call.</p>
  <div className="chips">{cats.map(c=><button key={c} className={cat==c?'on':''} onClick={()=>setCat(c)}>{c}</button>)}</div>
- <div className="grid">{list.map(p=><article className="card" key={p.id}><div className="cardImg"><Scene tone={p.tone} icon={p.icon} label={p.name} small/>
+ <div className="grid">{list.map(p=><article className="card" key={p.id}><div className="cardImg"><img src={p.img||PKG_IMG[p.id]} alt={p.name}/>
  {p.pop&&<span className="badge">Most Booked</span>}{p.mrp>p.price&&<span className="off">{Math.round((1-p.price/p.mrp)*100)}% OFF</span>}</div>
  <div className="cardBody"><span className="cat">{p.cat}</span><h3>{p.name}</h3><p>{p.desc}</p>
  <ul className="inc">{(p.inc||[]).slice(0,4).map(x=><li key={x}><Ic n="check"/>{x}</li>)}</ul>
@@ -104,8 +89,8 @@ function Site({packages,enquiries,setEnquiries,show}){
  <button className="btn small" onClick={()=>setBook(p)}>Enquire</button></div></div></article>)}</div></section>
 
  <section id="gallery" className="sec alt"><p className="eyebrow center">— Gallery —</p><h2>Celebrations We Love to Create</h2>
- <p className="sub">Illustrative visuals for this demo — your real event photos will shine here.</p>
- <div className="gal">{gallery.map(g=><figure key={g[0]}><Scene tone={g[1]} icon={g[2]} label={g[0]}/><figcaption>{g[0]}</figcaption></figure>)}</div></section>
+ <p className="sub">A glimpse of the celebrations we love to create — royal mandaps, sangeet nights, haldi colours and more.</p>
+ <div className="gal">{gallery.map(g=><figure key={g[0]}><img src={g[1]} alt={g[0]} loading="lazy"/><figcaption>{g[0]}</figcaption></figure>)}</div></section>
 
  <section id="how" className="sec"><p className="eyebrow center">— How It Works —</p><h2>From Enquiry to Celebration</h2>
  <div className="grid3 steps">{[['1','Send an Enquiry','Pick a package, share your date and guest count in under a minute.'],['2','Free Consultation','We call you, understand your theme and budget, and share a clear quote.'],['3','Relax & Celebrate','Our team executes everything on the day. You just enjoy with your family.']].map(s=>
@@ -113,7 +98,7 @@ function Site({packages,enquiries,setEnquiries,show}){
  <div className="offer"><div><p className="eyebrow">Limited Dates</p><h2>Planning a Wedding This Season?</h2>
  <p>Good venues and vendors get booked months ahead. Send your date now and we will confirm availability and a package quote on WhatsApp.</p>
  <button className="btn big light" onClick={()=>packages[0]&&setBook(packages[0])}>Check Date Availability</button></div>
- <Scene tone="rose" icon="heart" label="Wedding celebration illustration"/></div></section>
+ <img src="images/evening.jpg" alt="Evening wedding celebration under string lights" loading="lazy"/></div></section>
 
  <section id="reviews" className="sec alt"><p className="eyebrow center">— Reviews —</p><h2>What Families Say</h2>
  <p className="sub">Sample reviews shown for this demo.</p>
@@ -125,7 +110,7 @@ function Site({packages,enquiries,setEnquiries,show}){
  <p>Tell us your event type, date and guest count — we will reply with availability and a package quote.</p>
  <div className="heroBtns"><a className="btn big" href={waLink()} target="_blank" rel="noreferrer"><Ic n="chat"/> Chat on WhatsApp</a>
  <button className="btn ghost big" onClick={()=>packages[0]&&setBook(packages[0])}><Ic n="cal"/> Send Enquiry</button></div></div>
- <Scene tone="navy" icon="spark" label="Evening celebration illustration"/></section>
+ <img src="images/hero.jpg" alt="Wedding mandap celebration" loading="lazy"/></section>
 
  <footer><b>Nick's Events</b><span>Weddings • Sangeet • Birthdays • Corporate — Ahmedabad</span>
  <a href={'tel:+91'+PHONE}>+91 97247 49009</a><a href="#/admin">Admin Panel Demo →</a><small>Demo website • Prices illustrative</small></footer>

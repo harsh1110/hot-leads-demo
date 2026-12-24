@@ -182,8 +182,8 @@ em{font-style:normal;font-size:12px;font-weight:600;padding:4px 12px;border-radi
  .heroTxt>p{font-size:16px}
  .heroBtns{gap:10px}
  .heroBtns .btn{flex:1 1 100%;padding:14px 20px}
- .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
- .stats b{font-size:20px}.stats span{font-size:12px}
+ .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .stats b{font-size:17px;overflow-wrap:break-word}.stats span{font-size:12px}
  .heroImg img{height:340px;border-radius:22px}
  .floatCard{left:12px;bottom:12px;padding:11px 14px}
  .perks{gap:10px;padding-top:20px;padding-bottom:8px}
