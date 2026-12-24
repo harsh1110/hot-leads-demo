@@ -32,7 +32,7 @@ const I={
 }
 const Icon=({n,c=''})=><span className={'ic '+c} aria-hidden="true">{I[n]}</span>
 
-/* Product visual: premium CSS/SVG illustration, self-contained */
+/* Product visual: photorealistic product photo, CSS/SVG fallback */
 function Visual({p,big}){
  const shapes={
   pan:<><circle cx="88" cy="108" r="52"/><circle cx="88" cy="108" r="36"/><path d="M126 72l42-30" strokeWidth="10"/><circle cx="172" cy="38" r="6"/></>,
@@ -48,6 +48,10 @@ function Visual({p,big}){
   spice:<><circle cx="100" cy="104" r="58"/><circle cx="100" cy="104" r="16"/><circle cx="100" cy="70" r="13"/><circle cx="130" cy="92" r="13"/><circle cx="118" cy="126" r="13"/><circle cx="82" cy="126" r="13"/><circle cx="70" cy="92" r="13"/></>,
   cutlery:<><path d="M64 42v34M52 42v22a12 12 0 0 0 24 0V42M64 76v82M116 42c14 14 14 38 0 52v64M116 94h-6M132 42v116"/></>,
  }
+ if(p.img) return <div className={'visual photo '+(big?'big':'')}>
+  <img src={p.img} alt={p.name} loading={big?'eager':'lazy'}/>
+  <span className="visual-tag">{p.cat}</span>
+ </div>
  return <div className={'visual '+(big?'big':'')} style={{background:`linear-gradient(145deg,${p.c1},${p.c2})`}}>
   <span className="visual-ring"/><span className="visual-ring r2"/>
   <svg viewBox="0 0 200 200" fill="none" stroke="rgba(255,252,245,.92)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">{shapes[p.shape]||shapes.plate}</svg>
@@ -57,22 +61,22 @@ function Visual({p,big}){
 
 const CATS=['All','Cookware','Crockery','Serveware','Storage','Dining']
 const SEED=[
- {id:1,name:'Cast Iron Skillet — 26 cm',cat:'Cookware',price:2499,mrp:3299,stock:18,shape:'pan',c1:'#3a2e28',c2:'#7a4a2b',desc:'Pre-seasoned cast iron for searing, frying and oven-to-table serving. Even heat, naturally non-stick with use.',mat:'Cast iron',size:'26 cm'},
- {id:2,name:'Tri-Ply Stainless Kadai — 2.5 L',cat:'Cookware',price:1899,mrp:2499,stock:24,shape:'pot',c1:'#5b6670',c2:'#a8b4bc',desc:'Three-layer steel-aluminium-steel body for fast, even cooking with a fitted lid and stay-cool handles.',mat:'Tri-ply stainless steel',size:'2.5 litre'},
- {id:3,name:'Ceramic Dinner Set — 18 Pieces',cat:'Crockery',price:3999,mrp:5499,stock:12,shape:'plate',c1:'#8a5a3b',c2:'#c89b6d',desc:'Six dinner plates, six side plates and six bowls in a warm glazed ceramic finish for everyday and guests.',mat:'Glazed ceramic',size:'18 pieces · serves 6'},
- {id:4,name:'Stoneware Pasta Bowls — Set of 4',cat:'Crockery',price:1299,mrp:1799,stock:30,shape:'bowl',c1:'#43584f',c2:'#7d9b8a',desc:'Wide, shallow stoneware bowls for pasta, salads and curries. Microwave and dishwasher friendly.',mat:'Stoneware',size:'Set of 4 · 21 cm'},
- {id:5,name:'Pure Copper Water Bottle — 1 L',cat:'Storage',price:899,mrp:1299,stock:42,shape:'bottle',c1:'#7c3f21',c2:'#c97b4a',desc:'Classic hammered copper bottle with leak-proof cap for home, office and travel.',mat:'Copper',size:'1 litre'},
- {id:6,name:'Brass Serving Bowl with Lid',cat:'Serveware',price:1499,mrp:1999,stock:16,shape:'bowl',c1:'#6d5320',c2:'#c9a24d',desc:'A festive brass bowl for dals, sabzi and sweets, with a fitted lid to keep food warm at the table.',mat:'Brass',size:'1.2 litre'},
- {id:7,name:'Glass Storage Jars — Set of 6',cat:'Storage',price:1199,mrp:1699,stock:28,shape:'jar',c1:'#4d5f66',c2:'#93aeb5',desc:'Airtight glass jars for pulses, spices and dry fruits. See everything at a glance, stack neatly.',mat:'Glass · bamboo lids',size:'Set of 6 · 750 ml'},
- {id:8,name:'Non-Stick Dosa Tawa — 30 cm',cat:'Cookware',price:1099,mrp:1499,stock:36,shape:'pan',c1:'#2f3e46',c2:'#5f7d8c',desc:'Flat, heavy-base tawa for crisp dosas, uttapam and parathas with very little oil.',mat:'Hard-anodised · non-stick',size:'30 cm'},
- {id:9,name:'Porcelain Tea Set — 12 Pieces',cat:'Crockery',price:2199,mrp:2999,stock:14,shape:'cup',c1:'#6b4a5a',c2:'#b08296',desc:'Six cups and saucers in fine porcelain with a delicate rim detail, made for slow chai and coffee.',mat:'Porcelain',size:'12 pieces · serves 6'},
- {id:10,name:'Acacia Wood Serving Platter',cat:'Serveware',price:999,mrp:1399,stock:22,shape:'board',c1:'#5d4028',c2:'#a97c50',desc:'Hand-finished acacia platter for cheese, snacks and festive starters. Food-safe oil finish.',mat:'Acacia wood',size:'40 × 20 cm'},
- {id:11,name:'Enamel Dutch Oven — 4 L',cat:'Cookware',price:4499,mrp:5999,stock:9,shape:'pot',c1:'#5e2f2a',c2:'#a05244',desc:'Heavy enamelled cast iron for slow curries, biryani and baking. Goes from stove to table beautifully.',mat:'Enamelled cast iron',size:'4 litre'},
- {id:12,name:'Stainless Masala Dabba — 7 Bowls',cat:'Storage',price:1299,mrp:1699,stock:26,shape:'spice',c1:'#565d63',c2:'#9aa3ab',desc:'Seven spice bowls with a small spoon and see-through lid — every tadka within reach.',mat:'Stainless steel',size:'7 bowls'},
- {id:13,name:'Crystal Glass Tumblers — Set of 6',cat:'Dining',price:1599,mrp:2199,stock:20,shape:'glass',c1:'#3d5566',c2:'#7fa3b8',desc:'Heavy-base crystal tumblers for water, juices and mocktails. Clear, sturdy, gift-ready.',mat:'Crystal glass',size:'Set of 6 · 320 ml'},
- {id:14,name:'Marble Cake Stand',cat:'Serveware',price:1799,mrp:2499,stock:11,shape:'stand',c1:'#6e6259',c2:'#b8a99a',desc:'Polished marble stand that lifts cakes, mithai and fruit into a centrepiece.',mat:'Marble',size:'28 cm diameter'},
- {id:15,name:'Bamboo Cutlery Set — 12 Pieces',cat:'Dining',price:799,mrp:1099,stock:40,shape:'cutlery',c1:'#6a5a33',c2:'#b39b5e',desc:'Lightweight bamboo spoons, forks and knives for daily dining and picnics.',mat:'Bamboo',size:'12 pieces'},
- {id:16,name:'Ceramic Serving Platter — Large',cat:'Serveware',price:1399,mrp:1899,stock:17,shape:'plate',c1:'#54486e',c2:'#8d7fb3',desc:'A generous glazed platter for kebabs, starters and festive spreads.',mat:'Glazed ceramic',size:'36 × 24 cm'},
+ {id:1,img:'images/p1.jpg',name:'Cast Iron Skillet — 26 cm',cat:'Cookware',price:2499,mrp:3299,stock:18,shape:'pan',c1:'#3a2e28',c2:'#7a4a2b',desc:'Pre-seasoned cast iron for searing, frying and oven-to-table serving. Even heat, naturally non-stick with use.',mat:'Cast iron',size:'26 cm'},
+ {id:2,img:'images/p2.jpg',name:'Tri-Ply Stainless Kadai — 2.5 L',cat:'Cookware',price:1899,mrp:2499,stock:24,shape:'pot',c1:'#5b6670',c2:'#a8b4bc',desc:'Three-layer steel-aluminium-steel body for fast, even cooking with a fitted lid and stay-cool handles.',mat:'Tri-ply stainless steel',size:'2.5 litre'},
+ {id:3,img:'images/p3.jpg',name:'Ceramic Dinner Set — 18 Pieces',cat:'Crockery',price:3999,mrp:5499,stock:12,shape:'plate',c1:'#8a5a3b',c2:'#c89b6d',desc:'Six dinner plates, six side plates and six bowls in a warm glazed ceramic finish for everyday and guests.',mat:'Glazed ceramic',size:'18 pieces · serves 6'},
+ {id:4,img:'images/p4.jpg',name:'Stoneware Pasta Bowls — Set of 4',cat:'Crockery',price:1299,mrp:1799,stock:30,shape:'bowl',c1:'#43584f',c2:'#7d9b8a',desc:'Wide, shallow stoneware bowls for pasta, salads and curries. Microwave and dishwasher friendly.',mat:'Stoneware',size:'Set of 4 · 21 cm'},
+ {id:5,img:'images/p5.jpg',name:'Pure Copper Water Bottle — 1 L',cat:'Storage',price:899,mrp:1299,stock:42,shape:'bottle',c1:'#7c3f21',c2:'#c97b4a',desc:'Classic hammered copper bottle with leak-proof cap for home, office and travel.',mat:'Copper',size:'1 litre'},
+ {id:6,img:'images/p6.jpg',name:'Brass Serving Bowl with Lid',cat:'Serveware',price:1499,mrp:1999,stock:16,shape:'bowl',c1:'#6d5320',c2:'#c9a24d',desc:'A festive brass bowl for dals, sabzi and sweets, with a fitted lid to keep food warm at the table.',mat:'Brass',size:'1.2 litre'},
+ {id:7,img:'images/p7.jpg',name:'Glass Storage Jars — Set of 6',cat:'Storage',price:1199,mrp:1699,stock:28,shape:'jar',c1:'#4d5f66',c2:'#93aeb5',desc:'Airtight glass jars for pulses, spices and dry fruits. See everything at a glance, stack neatly.',mat:'Glass · bamboo lids',size:'Set of 6 · 750 ml'},
+ {id:8,img:'images/p8.jpg',name:'Non-Stick Dosa Tawa — 30 cm',cat:'Cookware',price:1099,mrp:1499,stock:36,shape:'pan',c1:'#2f3e46',c2:'#5f7d8c',desc:'Flat, heavy-base tawa for crisp dosas, uttapam and parathas with very little oil.',mat:'Hard-anodised · non-stick',size:'30 cm'},
+ {id:9,img:'images/p9.jpg',name:'Porcelain Tea Set — 12 Pieces',cat:'Crockery',price:2199,mrp:2999,stock:14,shape:'cup',c1:'#6b4a5a',c2:'#b08296',desc:'Six cups and saucers in fine porcelain with a delicate rim detail, made for slow chai and coffee.',mat:'Porcelain',size:'12 pieces · serves 6'},
+ {id:10,img:'images/p10.jpg',name:'Acacia Wood Serving Platter',cat:'Serveware',price:999,mrp:1399,stock:22,shape:'board',c1:'#5d4028',c2:'#a97c50',desc:'Hand-finished acacia platter for cheese, snacks and festive starters. Food-safe oil finish.',mat:'Acacia wood',size:'40 × 20 cm'},
+ {id:11,img:'images/p11.jpg',name:'Enamel Dutch Oven — 4 L',cat:'Cookware',price:4499,mrp:5999,stock:9,shape:'pot',c1:'#5e2f2a',c2:'#a05244',desc:'Heavy enamelled cast iron for slow curries, biryani and baking. Goes from stove to table beautifully.',mat:'Enamelled cast iron',size:'4 litre'},
+ {id:12,img:'images/p12.jpg',name:'Stainless Masala Dabba — 7 Bowls',cat:'Storage',price:1299,mrp:1699,stock:26,shape:'spice',c1:'#565d63',c2:'#9aa3ab',desc:'Seven spice bowls with a small spoon and see-through lid — every tadka within reach.',mat:'Stainless steel',size:'7 bowls'},
+ {id:13,img:'images/p13.jpg',name:'Crystal Glass Tumblers — Set of 6',cat:'Dining',price:1599,mrp:2199,stock:20,shape:'glass',c1:'#3d5566',c2:'#7fa3b8',desc:'Heavy-base crystal tumblers for water, juices and mocktails. Clear, sturdy, gift-ready.',mat:'Crystal glass',size:'Set of 6 · 320 ml'},
+ {id:14,img:'images/p14.jpg',name:'Marble Cake Stand',cat:'Serveware',price:1799,mrp:2499,stock:11,shape:'stand',c1:'#6e6259',c2:'#b8a99a',desc:'Polished marble stand that lifts cakes, mithai and fruit into a centrepiece.',mat:'Marble',size:'28 cm diameter'},
+ {id:15,img:'images/p15.jpg',name:'Bamboo Cutlery Set — 12 Pieces',cat:'Dining',price:799,mrp:1099,stock:40,shape:'cutlery',c1:'#6a5a33',c2:'#b39b5e',desc:'Lightweight bamboo spoons, forks and knives for daily dining and picnics.',mat:'Bamboo',size:'12 pieces'},
+ {id:16,img:'images/p16.jpg',name:'Ceramic Serving Platter — Large',cat:'Serveware',price:1399,mrp:1899,stock:17,shape:'plate',c1:'#54486e',c2:'#8d7fb3',desc:'A generous glazed platter for kebabs, starters and festive spreads.',mat:'Glazed ceramic',size:'36 × 24 cm'},
 ]
 const SEED_ORDERS=[
  {id:'MDH-1042',name:'Priya Shah',phone:'98XXXXXX21',city:'Ahmedabad',items:[{name:'Ceramic Dinner Set — 18 Pieces',qty:1,price:3999}],total:3999,pay:'UPI',status:'Delivered',date:'22 Dec 2026'},
@@ -190,7 +194,7 @@ function Home({products,add,wish,toggleWish}){
     <div className="hero-cta"><a className="btn" href="#/shop">Shop the collection <Icon n="arrow"/></a><a className="btn ghost" href={`https://wa.me/91${PHONE}`} target="_blank" rel="noreferrer"><Icon n="wa"/> WhatsApp us</a></div>
     <div className="hero-points"><span><Icon n="truck"/> Home delivery</span><span><Icon n="shield"/> Quality checked</span><span><Icon n="refresh"/> Easy replacement*</span></div>
    </div>
-   <div className="hero-visual"><Visual p={products[10]} big/><div className="hero-card"><small>Featured</small><b>Enamel Dutch Oven — 4 L</b><span>{inr(4499)} <s>{inr(5999)}</s> · illustrative</span><a href="#/product/11">View product <Icon n="arrow"/></a></div></div>
+   <div className="hero-visual"><Visual p={{...products[10],img:'images/hero.jpg'}} big/><div className="hero-card"><small>Featured</small><b>Enamel Dutch Oven — 4 L</b><span>{inr(4499)} <s>{inr(5999)}</s> · illustrative</span><a href="#/product/11">View product <Icon n="arrow"/></a></div></div>
   </section>
 
   <section className="section"><div className="sec-head"><div><span className="eyebrow">Collections</span><h2>Shop by category</h2></div><a href="#/shop">View all <Icon n="arrow"/></a></div>
