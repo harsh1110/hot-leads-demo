@@ -1,0 +1,100 @@
+name: Deploy Hot Leads Demos to Ubuntu Server
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install sshpass
+        run: sudo apt-get update && sudo apt-get install -y sshpass
+
+      - name: SSH to server, clone/pull, build all demos, copy to /var/www
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USERNAME: ${{ secrets.SERVER_USERNAME }}
+          SERVER_PASSWORD: ${{ secrets.SERVER_PASSWORD }}
+          GIT_USERNAME: ${{ secrets.GIT_USERNAME }}
+          GIT_PASSWORD: ${{ secrets.GIT_PASSWORD }}
+        run: |
+          sshpass -p "$SERVER_PASSWORD" ssh -o StrictHostKeyChecking=no \
+            "$SERVER_USERNAME@$SERVER_IP" \
+            "SERVER_PASSWORD='$SERVER_PASSWORD' GIT_USERNAME='$GIT_USERNAME' GIT_PASSWORD='$GIT_PASSWORD' bash -s" <<'REMOTE'
+          set -e
+
+          sudo_cmd() {
+            echo "$SERVER_PASSWORD" | sudo -S "$@" 2>/dev/null
+          }
+
+          # --- Ensure git + Node.js/npm are installed ---
+          if ! command -v git >/dev/null 2>&1 || ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
+            echo "Installing git and Node.js..."
+            sudo_cmd apt-get update
+            sudo_cmd apt-get install -y git curl ca-certificates
+            curl -fsSL https://deb.nodesource.com/setup_20.x | sudo_cmd -E bash -
+            sudo_cmd apt-get install -y nodejs
+          fi
+          echo "Node: $(node -v)  npm: $(npm -v)"
+
+          # --- Clone or pull repo into /home/ubuntu/hot-leads-demo ---
+          cd /home/ubuntu
+          REPO_URL="https://${GIT_USERNAME}:${GIT_PASSWORD}@github.com/harsh1110/hot-leads-demo.git"
+          if [ -d "hot-leads-demo/.git" ]; then
+            echo "Repo exists, pulling latest main..."
+            cd hot-leads-demo
+            git remote set-url origin "$REPO_URL"
+            git fetch origin main
+            git reset --hard origin/main
+          else
+            echo "Cloning repo..."
+            rm -rf hot-leads-demo
+            git clone "$REPO_URL" hot-leads-demo
+            cd hot-leads-demo
+          fi
+          # Remove credentials from the stored remote URL
+          git remote set-url origin https://github.com/harsh1110/hot-leads-demo.git
+
+          # --- Restore binary images from images-b64 (if present) ---
+          if [ -f "restore-images.sh" ]; then
+            echo "Restoring images..."
+            sh restore-images.sh || true
+          fi
+
+          # --- Build every lead folder (auto-detect: folder with package.json) ---
+          # Current folders: nicks-events, triangle-event, bhavika-makeup-studio,
+          # madhuram, label-ayura. New lead folders are picked up automatically.
+          sudo_cmd mkdir -p /var/www
+          for dir in */; do
+            name="${dir%/}"
+            if [ -f "$dir/package.json" ]; then
+              echo "===== Building $name ====="
+              (
+                cd "$dir"
+                if [ -f "package-lock.json" ]; then
+                  npm ci || npm install
+                else
+                  npm install
+                fi
+                npm run build
+              )
+              echo "Copying $name/dist -> /var/www/$name/"
+              sudo_cmd mkdir -p "/var/www/$name"
+              sudo_cmd rm -rf "/var/www/$name/"*
+              sudo_cmd cp -r "$dir/dist/." "/var/www/$name/"
+            fi
+          done
+
+          # --- Permissions so Caddy can serve the files ---
+          sudo_cmd chmod -R a+rX /var/www
+          if id caddy >/dev/null 2>&1; then
+            sudo_cmd chown -R caddy:caddy /var/www || true
+          elif id www-data >/dev/null 2>&1; then
+            sudo_cmd chown -R www-data:www-data /var/www || true
+          fi
+
+          echo "===== Deploy complete ====="
+          ls -la /var/www
+          REMOTE
