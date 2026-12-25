@@ -5,11 +5,10 @@ import './style.css'
 /* TODO (Boss): replace with the real client WhatsApp number, e.g. '919876543210'.
    Until then, enquiries go to Instagram DM @pixelcart.web so nothing is broken. */
 const WHATSAPP_NUMBER = ''
-/* Enquiries are stored in the PixelCart Enquiries Google Sheet through a
-   Google Apps Script web app endpoint (see pixelcart/enquiry-apps-script.gs
-   in this repo for the one-time deploy steps). Paste the deployed web app
-   URL here to switch direct Sheet storage on. */
-const ENQUIRY_ENDPOINT = ''
+/* Enquiries are stored in the PixelCart Enquiries Google Sheet through this
+   deployed Google Apps Script web app endpoint (source:
+   pixelcart/enquiry-apps-script.gs in this repo). */
+const ENQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycby4f38cEyUnuEHtEw4RsDcu0JTws8AfiW_d1yK45INcGRxvNNif-6qUXiA5ezWCOL76dw/exec'
 const INSTAGRAM = 'https://www.instagram.com/pixelcart.web/'
 
 const Icon = ({d, size=22}) => (
