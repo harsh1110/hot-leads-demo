@@ -1,4 +1,4 @@
-# Party Pittaraa — Demo Site
+# Party Pittaraa, Demo Site
 Premium party/event decoration & planning demo for Party Pittaraa, Ahmedabad. WhatsApp: +91 74058 40831.
 React + Vite, base './', hash routing. Routes: #/ home, #/packages, #/gallery, #/book, #/admin (owner panel).
 Build: npm install && npm run build -> serve dist/ at /party-pittaraa/

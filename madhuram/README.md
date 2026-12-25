@@ -1,4 +1,4 @@
-# Madhuram — Premium Kitchenware & Crockery Demo
+# Madhuram, Premium Kitchenware & Crockery Demo
 
 Demo e-commerce storefront for **Madhuram** (@madhuram.luxurious), Ahmedabad.
 Phone / WhatsApp: 9825033963. No address, hours or ratings are shown (none provided).
@@ -8,7 +8,7 @@ All prices are illustrative and marked as demo prices in the UI.
 ```bash
 npm install
 npm run dev     # local dev
-npm run build   # production build into dist/ (base './', hash routing — works from any subpath)
+npm run build   # production build into dist/ (base './', hash routing, works from any subpath)
 ```
 
 ## What's inside

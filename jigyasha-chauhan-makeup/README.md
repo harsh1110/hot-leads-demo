@@ -1,4 +1,4 @@
-# Jigyasha Chauhan Makeup — Demo Website
+# Jigyasha Chauhan Makeup, Demo Website
 
 Premium demo for Jigyasha Chauhan Makeup, Ahmedabad (WhatsApp 9601786071).
 React + Vite, base './', hash routing. Site at `#/`, admin demo at `#/admin`.

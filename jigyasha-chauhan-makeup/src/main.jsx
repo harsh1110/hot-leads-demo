@@ -14,9 +14,9 @@ const services=[
 {id:7,name:'Bridal Hairstyling',cat:'Hair & Draping',price:2500,mrp:3500,time:60,img:'images/hairstyling.jpg',desc:'Elegant buns, soft curls and braids finished with flowers and accessories.'},
 {id:8,name:'Saree Draping',cat:'Hair & Draping',price:1000,mrp:1500,time:30,img:'images/saree.jpg',desc:'Neat, secure draping in classic and modern styles that stays in place.'}];
 const offers=[
-{id:1,name:'Self-Makeup Masterclass',tag:'Academy',price:4999,mrp:7999,dur:'2 Days',img:'images/academy.jpg',desc:'Learn your own everyday-to-party look — base, eyes, lips and glow — with products you already own.',points:['Personalised shade and product guidance','Day, party and festive looks','Hands-on practice with feedback']},
+{id:1,name:'Self-Makeup Masterclass',tag:'Academy',price:4999,mrp:7999,dur:'2 Days',img:'images/academy.jpg',desc:'Learn your own everyday-to-party look, base, eyes, lips and glow, with products you already own.',points:['Personalised shade and product guidance','Day, party and festive looks','Hands-on practice with feedback']},
 {id:2,name:'Complete Bridal Package',tag:'Bridal Offer',price:25000,mrp:34000,dur:'3 Functions',img:'images/studio.jpg',desc:'Engagement, wedding and reception looks planned together, so every function feels connected and effortless.',points:['Three signature looks, one artist','Hairstyling and draping included','Trial session before the wedding']},
-{id:3,name:'Professional Makeup Course',tag:'Academy',price:35000,mrp:45000,dur:'4 Weeks',img:'images/trial.jpg',desc:'Complete training to begin working as a makeup artist — technique, practice and client handling.',points:['HD and airbrush techniques','Bridal, party and reception looks','Portfolio and client practice']}];
+{id:3,name:'Professional Makeup Course',tag:'Academy',price:35000,mrp:45000,dur:'4 Weeks',img:'images/trial.jpg',desc:'Complete training to begin working as a makeup artist, technique, practice and client handling.',points:['HD and airbrush techniques','Bridal, party and reception looks','Portfolio and client practice']}];
 const gallery=[['Signature Bride','images/bridal.jpg'],['Engagement Glow','images/engagement.jpg'],['Airbrush Finish','images/airbrush.jpg'],['Bridal Hair','images/hairstyling.jpg'],['Reception Glam','images/reception.jpg'],['Party Radiance','images/party.jpg']];
 const names=['Priya S.','Kajal M.','Riya P.','Neha K.','Simran S.','Anjali M.','Meera P.','Divya K.','Harshita S.','Nisha M.'];
 const seedBookings=Array.from({length:30},(_,i)=>{const item=services[i%8];
@@ -43,14 +43,14 @@ return<div className="site">
 <div className="hact"><button className="btn small" onClick={()=>setBook(svc[0])}><Ic n="cal"/> Book Now</button><button className="burger" aria-label="Menu" onClick={()=>setMenu(!menu)}><Ic n={menu?'x':'menu'}/></button></div></header>
 
 <section className="hero"><div className="heroTxt"><p className="eyebrow">Bridal Makeup Artist · Ahmedabad</p><h1>Your Most<br/>Radiant <em>Self,</em><br/>On Your Big Day</h1>
-<p>Signature bridal, engagement and party makeup by Jigyasha Chauhan — a flawless, long-lasting finish designed around your features, outfit and celebration.</p>
+<p>Signature bridal, engagement and party makeup by Jigyasha Chauhan, a flawless, long-lasting finish designed around your features, outfit and celebration.</p>
 <div className="heroBtns"><button className="btn big" onClick={()=>setBook(svc[0])}><Ic n="cal"/> Book Your Date</button><a className="btn ghost big" href="#services">View Services</a></div>
 <div className="stats"><div><b>HD &amp; Airbrush</b><span>Premium Finishes</span></div><div><b>Hair + Draping</b><span>Complete Bridal Look</span></div><div><b>Academy</b><span>Learn Makeup</span></div></div></div>
 <div className="heroImg"><img src="images/hero.jpg" alt="Signature bridal makeup by Jigyasha Chauhan"/><div className="floatCard"><Ic n="heart"/><div><b>Signature Bridal Makeup</b><span>Starting at {inr(svc[0]?.price||15000)} · Ahmedabad</span></div></div></div></section>
 
 <section className="perks">{[['spark','HD & Airbrush','Flawless, long-wear finish'],['brush','Personalised Looks','Designed for your features and outfit'],['shield','Premium Products','Skin-friendly, photo-ready makeup'],['cal','Easy Booking','Reserve your date in minutes']].map(p=><div key={p[1]}><Ic n={p[0]}/><b>{p[1]}</b><span>{p[2]}</span></div>)}</section>
 
-<section id="services" className="sec"><p className="eyebrow center">— Services &amp; Prices —</p><h2>Choose Your Look</h2>
+<section id="services" className="sec"><p className="eyebrow center">Services &amp; Prices</p><h2>Choose Your Look</h2>
 <p className="sub">Prices shown are illustrative for this demo. Your final price is confirmed on WhatsApp based on the look and functions you choose.</p>
 <div className="chips">{cats.map(c=><button key={c} className={cat==c?'on':''} onClick={()=>setCat(c)}>{c}</button>)}</div>
 <div className="grid">{list.map(s=><article className="card" key={s.id}><div className="cardImg"><img src={s.img} alt={s.name} loading="lazy"/>{s.pop&&<span className="badge">Most Loved</span>}<span className="off">{Math.round((1-s.price/s.mrp)*100)}% OFF</span></div>
@@ -58,7 +58,7 @@ return<div className="site">
 <div className="meta"><span><Ic n="clock"/> {s.time} min</span><span><Ic n="pin"/> Ahmedabad</span></div>
 <div className="priceRow"><div><b>{inr(s.price)}</b> <s>{inr(s.mrp)}</s></div><button className="btn small" onClick={()=>setBook(s)}>Book <Ic n="arrow"/></button></div></div></article>)}</div></section>
 
-<section id="offers" className="sec alt"><p className="eyebrow center">— Offers &amp; Academy —</p><h2>Packages &amp; Learning</h2>
+<section id="offers" className="sec alt"><p className="eyebrow center">Offers &amp; Academy</p><h2>Packages &amp; Learning</h2>
 <p className="sub">Illustrative demo pricing. Enquire on WhatsApp for current offers, batch dates and exact fees.</p>
 <div className="grid">{offers.map(o=><article className="card" key={o.id}><div className="cardImg"><img src={o.img} alt={o.name} loading="lazy"/><span className="badge">{o.tag}</span><span className="off">{o.dur}</span></div>
 <div className="cardBody"><span className="cat">{o.tag}</span><h3>{o.name}</h3><p>{o.desc}</p>
@@ -66,25 +66,25 @@ return<div className="site">
 <div className="priceRow"><div><b>{inr(o.price)}</b> <s>{inr(o.mrp)}</s></div>
 <a className="btn small" href={wa(`Hello Jigyasha Chauhan Makeup, I would like to enquire about ${o.name}.`)} target="_blank" rel="noreferrer">Enquire</a></div></div></article>)}</div></section>
 
-<section id="gallery" className="sec"><p className="eyebrow center">— Gallery —</p><h2>Signature Looks</h2>
+<section id="gallery" className="sec"><p className="eyebrow center">Gallery</p><h2>Signature Looks</h2>
 <div className="gal">{gallery.map(g=><figure key={g[0]}><img src={g[1]} alt={g[0]} loading="lazy"/><figcaption>{g[0]}</figcaption></figure>)}</div></section>
 
 <section className="sec alt"><div className="offer"><div><p className="eyebrow light">The Jigyasha Touch</p><h2>Makeup That Still<br/>Looks Like <em>You</em></h2>
-<p>Every look begins with your skin, your outfit and your comfort — then builds into a finish that stays fresh from the first photograph to the final farewell.</p>
+<p>Every look begins with your skin, your outfit and your comfort, then builds into a finish that stays fresh from the first photograph to the final farewell.</p>
 <div className="heroBtns"><button className="btn big light" onClick={()=>setBook(svc[0])}>Check Your Date</button>
 <a className="btn ghost big lightGhost" href={wa()} target="_blank" rel="noreferrer"><Ic n="wa"/> WhatsApp Us</a></div></div>
 <img src="images/studio.jpg" alt="Makeup application in the studio" loading="lazy"/></div></section>
 
 <section id="about" className="sec about"><img src="images/academy.jpg" alt="Jigyasha Chauhan at work" loading="lazy"/>
 <div><p className="eyebrow">About the Artist</p><h2>Meet Jigyasha Chauhan</h2>
-<p>An Ahmedabad-based makeup artist creating bridal, engagement, reception and party looks — and teaching the same art through academy courses and self-makeup masterclasses.</p>
+<p>An Ahmedabad-based makeup artist creating bridal, engagement, reception and party looks, and teaching the same art through academy courses and self-makeup masterclasses.</p>
 <ul>{['Bridal, engagement, reception and party makeup','HD and airbrush finishes','Hairstyling and saree draping','Academy courses and self-makeup masterclass'].map(x=><li key={x}><Ic n="check"/>{x}</li>)}</ul>
 <button className="btn big" onClick={()=>setBook(svc[0])}><Ic n="cal"/> Book an Appointment</button></div></section>
 
 <section id="visit" className="sec alt visit"><div><p className="eyebrow">Get in Touch</p><h2>Book Your Date</h2>
 <p><Ic n="pin"/> Jigyasha Chauhan Makeup, Ahmedabad, Gujarat</p>
 <p><Ic n="phone"/> Call / WhatsApp: <a className="phoneLink" href={`tel:+91${PHONE}`}>+91 {PHONE}</a></p>
-<p><Ic n="clock"/> Wedding dates fill early — enquire to check availability for your function.</p>
+<p><Ic n="clock"/> Wedding dates fill early, enquire to check availability for your function.</p>
 <div className="heroBtns"><a className="btn big" href={wa()} target="_blank" rel="noreferrer"><Ic n="wa"/> Chat on WhatsApp</a>
 <a className="btn ghost big" href={`tel:+91${PHONE}`}><Ic n="phone"/> Call Now</a></div></div>
 <img src="images/party.jpg" alt="Party makeup look" loading="lazy"/></section>
@@ -118,10 +118,10 @@ return<div className="overlay" onClick={close}><div className="modal" onClick={e
 <img src={x.img} alt=""/><span><b>{x.name}</b><small>{x.time} min · {x.cat}</small></span><strong>{inr(x.price)}</strong></button>)}</div></>}
 {step==2&&<><label>Function Date</label><input type="date" value={date} min={new Date().toISOString().slice(0,10)} onChange={e=>setDate(e.target.value)}/>
 <label>Preferred Time</label><div className="slots">{times.map(t=><button key={t} className={time==t?'on':''} onClick={()=>setTime(t)}>{t}</button>)}</div>
-<p className="hint">Early-morning bridal slots are available on request — mention it in the note on the next step.</p></>}
+<p className="hint">Early-morning bridal slots are available on request, mention it in the note on the next step.</p></>}
 {step==3&&<><label>Your Name</label><input value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. Priya Shah"/>
 <label>Mobile Number</label><input value={phone} maxLength="10" inputMode="numeric" onChange={e=>setPhone(e.target.value.replace(/\D/g,''))} placeholder="10-digit number"/>
-<label>Note <span className="hint">(optional — venue, outfit, number of people)</span></label>
+<label>Note <span className="hint">(optional, venue, outfit, number of people)</span></label>
 <textarea rows="3" value={note} onChange={e=>setNote(e.target.value)} placeholder="e.g. Bridal makeup at venue, 2 party makeups also needed"/></>}
 {step==4&&<><div className="confirmCard">
 <div><span>Service</span><b>{cur.name}</b></div><div><span>Date</span><b>{niceDate}</b></div>
@@ -152,7 +152,7 @@ spent:bookings.filter(b=>b.name==c.name&&b.status=='Completed').reduce((a,b)=>a+
 last:bookings.filter(b=>b.name==c.name).map(b=>b.date).sort().reverse()[0]})).sort((a,b)=>b.spent-a.spent);
 const setStatus=(id,st)=>{setBookings(bookings.map(b=>b.id==id?{...b,status:st}:b));
 setDetail(d=>d&&d.id==id?{...d,status:st}:d);
-show(st=='Confirmed'?'Booking confirmed — inform the customer on WhatsApp':'Booking marked '+st.toLowerCase())};
+show(st=='Confirmed'?'Booking confirmed, inform the customer on WhatsApp':'Booking marked '+st.toLowerCase())};
 const tabs=[['Dashboard','grid'],['Bookings','cal'],['Services','brush'],['Customers','users'],['Insights','chart']];
 const row=b=><button className="lvCard" key={b.id} onClick={()=>setDetail(b)}>
 <div><span>Customer</span><b>{b.name}</b></div><div><span>Service</span><b>{b.service}</b></div>
@@ -196,7 +196,7 @@ return<div className="admin">
 {[['Bookings While You Work','Brides enquire and reserve dates online, even while you are with a client.'],
 ['No Double Booking','Every date and slot in one place, so wedding-season confusion disappears.'],
 ['Premium First Impression','A polished gallery and clear services help you charge premium prices with confidence.'],
-['WhatsApp, Organised','Every enquiry arrives with service, date and details — ready to confirm in one tap.'],
+['WhatsApp, Organised','Every enquiry arrives with service, date and details, ready to confirm in one tap.'],
 ['Know What Earns','See exactly which looks bring the most revenue and promote them first.'],
 ['Repeat & Referral Clients','Customer history makes follow-ups, trials and referrals effortless.']].map(g=>
 <div key={g[0]}><Ic n="spark"/><b>{g[0]}</b><p>{g[1]}</p></div>)}</div></div></>}

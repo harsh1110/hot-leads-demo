@@ -1,4 +1,4 @@
-# Nick's Events — Premium Event Planner Demo
+# Nick's Events, Premium Event Planner Demo
 React + Vite, fully mobile responsive, hash routing, relative asset paths (`base:'./'`) for subpath hosting at demo.balkrishnainfotech.com/nicks-events/.
 
 - Business: Nick's Events, Ahmedabad event/wedding planner. Phone/WhatsApp: 9724749009.

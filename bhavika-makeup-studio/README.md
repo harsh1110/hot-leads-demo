@@ -1,4 +1,4 @@
-# Bhavika Makeup Studio — Demo Website
+# Bhavika Makeup Studio, Demo Website
 
 Premium demo site: bridal/party/HD/airbrush makeup, hairstyling, makeup academy
 (incl. Self-Makeup Masterclass), gallery, booking + enrol-enquiry flow, WhatsApp CTA
@@ -6,7 +6,7 @@ Premium demo site: bridal/party/HD/airbrush makeup, hairstyling, makeup academy
 prices and course fees are illustrative.
 
 - React + Vite, `base: './'`, hash routing (`#/admin` for the admin demo),
-  relative image paths — works from any subpath (e.g. GitHub Pages project site).
+  relative image paths, works from any subpath (e.g. GitHub Pages project site).
 - Admin demo: dashboard + revenue chart, bookings/enquiries with detail bottom
   sheet and Pending → Confirmed → Completed/Cancelled status, services and
   courses price editing (updates the site instantly), customers, growth insights.

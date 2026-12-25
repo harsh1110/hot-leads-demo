@@ -8,11 +8,11 @@ const inr=n=>'₹'+n.toLocaleString('en-IN')
 
 const PACKAGES=[
  {id:'wedding',name:'Royal Wedding Story',cat:'Wedding',price:45000,unit:'full wedding day',img:'wedding1.jpg',tag:'Most booked',desc:'Complete wedding-day coverage from getting ready to vidaai, with candid and traditional teams working together.',includes:['2 photographers + 1 videographer','Candid + traditional coverage','600+ edited photographs','Online gallery for family','Teaser film within 7 days']},
- {id:'prewedding',name:'Pre-Wedding Shoot',cat:'Pre-Wedding',price:15000,unit:'half-day shoot',img:'prewed1.jpg',desc:'A relaxed, styled shoot at a location you love — heritage streets, lakeside light or a studio setup.',includes:['Up to 4 hours, 2 locations','3 outfit changes','80+ edited photographs','Styling & pose guidance','Print-ready high-resolution files']},
+ {id:'prewedding',name:'Pre-Wedding Shoot',cat:'Pre-Wedding',price:15000,unit:'half-day shoot',img:'prewed1.jpg',desc:'A relaxed, styled shoot at a location you love, heritage streets, lakeside light or a studio setup.',includes:['Up to 4 hours, 2 locations','3 outfit changes','80+ edited photographs','Styling & pose guidance','Print-ready high-resolution files']},
  {id:'engagement',name:'Engagement & Ring Ceremony',cat:'Engagement',price:18000,unit:'per event',img:'engagement1.jpg',desc:'Elegant coverage of the ring exchange, family portraits and every candid smile in between.',includes:['Up to 5 hours coverage','Candid + family portraits','300+ edited photographs','Same-week sneak peek','Online gallery']},
- {id:'birthday',name:'Birthday Celebration',cat:'Birthday',price:8000,unit:'per event',img:'birthday.jpg',desc:'Joyful, colourful coverage for birthdays and baby showers — décor, cake-cutting and candid moments.',includes:['Up to 4 hours coverage','Décor & detail shots','200+ edited photographs','Family group portraits','48-hour preview set']},
+ {id:'birthday',name:'Birthday Celebration',cat:'Birthday',price:8000,unit:'per event',img:'birthday.jpg',desc:'Joyful, colourful coverage for birthdays and baby showers, décor, cake-cutting and candid moments.',includes:['Up to 4 hours coverage','Décor & detail shots','200+ edited photographs','Family group portraits','48-hour preview set']},
  {id:'corporate',name:'Corporate & Brand Events',cat:'Corporate',price:20000,unit:'per event day',img:'corporate.jpg',desc:'Sharp, professional coverage for conferences, launches and office celebrations, delivered fast.',includes:['Up to 8 hours coverage','Stage, audience & networking','Next-day highlight set','Brand-ready edited files','Usage rights included']},
- {id:'candid',name:'Candid Photography',cat:'Candid',price:25000,unit:'per day',img:'candid.jpg',tag:'Signature style',desc:'Unposed, emotional storytelling — real tears, real laughter, captured exactly as it happens.',includes:['Dedicated candid photographer','Full-day unposed coverage','400+ edited photographs','Story-style online gallery','Fine-art colour grading']},
+ {id:'candid',name:'Candid Photography',cat:'Candid',price:25000,unit:'per day',img:'candid.jpg',tag:'Signature style',desc:'Unposed, emotional storytelling, real tears, real laughter, captured exactly as it happens.',includes:['Dedicated candid photographer','Full-day unposed coverage','400+ edited photographs','Story-style online gallery','Fine-art colour grading']},
  {id:'traditional',name:'Traditional Photography',cat:'Traditional',price:20000,unit:'per day',img:'traditional.jpg',desc:'Classic, complete ritual coverage so every ceremony and every elder is respectfully documented.',includes:['Full ritual coverage','Family & group portraits','500+ edited photographs','Stage & mandap coverage','Album-ready selection']},
  {id:'album',name:'Premium Album & Prints',cat:'Album',price:12000,unit:'per album',img:'album.jpg',desc:'A handcrafted lay-flat album with premium paper, designed page by page around your story.',includes:['40-page lay-flat album','Premium matte paper','Custom cover design','2 revision rounds','Matching mini parent album option']},
 ]
@@ -75,10 +75,10 @@ function Header(){
 }
 function Footer(){return <footer className="ftr"><div className="wrap ftr-grid">
  <div><div className="brand light"><span className="brand-mark">{I.camera}</span><span>Prince<em>Photography</em></span></div>
- <p>Wedding and event photography in Ahmedabad — candid emotion, traditional completeness, and albums your family will open for years.</p></div>
+ <p>Wedding and event photography in Ahmedabad, candid emotion, traditional completeness, and albums your family will open for years.</p></div>
  <div><h4>Explore</h4><a href="#/packages">Packages</a><a href="#/gallery">Gallery</a><a href="#/book">Book a Date</a><a href="#/admin">Studio Admin</a></div>
  <div><h4>Contact</h4><p><Icon n="pin"/> Ahmedabad, Gujarat</p><p><Icon n="phone"/> +91 94262 86647</p><p><Icon n="clock"/> Enquiries, 9 AM – 9 PM</p></div>
- </div><div className="wrap ftr-base">© {new Date().getFullYear()} Prince Photography, Ahmedabad · Prices shown are illustrative — final quote on enquiry.</div></footer>}
+ </div><div className="wrap ftr-base">© {new Date().getFullYear()} Prince Photography, Ahmedabad · Prices shown are illustrative, final quote on enquiry.</div></footer>}
 
 function PkgCard({p}){
  return <article className="pkg"><div className="pkg-img"><img src={img(p.img)} alt={p.name}/>{p.tag&&<span className="tag">{p.tag}</span>}</div>
@@ -99,30 +99,30 @@ function Home(){
  </div></section>
 
  <section className="wrap sec"><div className="eyebrow">What we shoot</div><h2 className="h2">Every celebration, covered beautifully</h2>
- <div className="svc-grid">{[['heart','Weddings','Haldi to vidaai — candid and traditional teams together.'],['spark','Pre-Wedding','Styled shoots at locations that mean something to you.'],['camera','Candid Stories','Unposed moments, graded like fine-art film.'],['users','Corporate & Birthdays','Sharp event coverage with fast delivery.']].map(([i,t,d])=>
+ <div className="svc-grid">{[['heart','Weddings','Haldi to vidaai, candid and traditional teams together.'],['spark','Pre-Wedding','Styled shoots at locations that mean something to you.'],['camera','Candid Stories','Unposed moments, graded like fine-art film.'],['users','Corporate & Birthdays','Sharp event coverage with fast delivery.']].map(([i,t,d])=>
  <div className="svc" key={t}><span className="svc-ic">{I[i]}</span><h3>{t}</h3><p>{d}</p></div>)}</div></section>
 
  <section className="band"><div className="wrap band-grid"><img src={img('camera.jpg')} alt="Photographer at work"/>
  <div><div className="eyebrow light">Why Prince Photography</div><h2 className="h2 light">Calm on the day.<br/>Obsessive about the details.</h2>
- {[['Two styles, one team','Candid storytellers and traditional photographers who plan together, so nothing is missed and nothing feels staged.'],['Fast previews','A hand-picked preview set within 48 hours, so you can relive it while it still feels like yesterday.'],['Albums that last','Lay-flat premium albums designed page by page — made to be opened at every family gathering.']].map(([t,d])=>
+ {[['Two styles, one team','Candid storytellers and traditional photographers who plan together, so nothing is missed and nothing feels staged.'],['Fast previews','A hand-picked preview set within 48 hours, so you can relive it while it still feels like yesterday.'],['Albums that last','Lay-flat premium albums designed page by page, made to be opened at every family gathering.']].map(([t,d])=>
  <div className="why" key={t}><Icon n="check"/><div><h3>{t}</h3><p>{d}</p></div></div>)}
  <a className="btn btn-gold" href="#/packages">See Packages & Prices</a></div></div></section>
 
  <section className="wrap sec"><div className="sec-head"><div><div className="eyebrow">Packages</div><h2 className="h2">Most loved packages</h2></div><a className="link" href="#/packages">All 8 packages <Icon n="arrow"/></a></div>
  <div className="pkg-grid">{PACKAGES.filter(p=>['wedding','prewedding','candid'].includes(p.id)).map(p=><PkgCard key={p.id} p={p}/>)}</div>
- <p className="note">Prices are illustrative starting points. Your final quote depends on date, venue and coverage hours — confirmed on WhatsApp before any booking.</p></section>
+ <p className="note">Prices are illustrative starting points. Your final quote depends on date, venue and coverage hours, confirmed on WhatsApp before any booking.</p></section>
 
  <section className="wrap sec"><div className="sec-head"><div><div className="eyebrow">Gallery</div><h2 className="h2">Recent frames</h2></div><a className="link" href="#/gallery">Full gallery <Icon n="arrow"/></a></div>
  <div className="gal-grid home-gal">{GALLERY.slice(0,6).map(g=><figure key={g.title}><img src={img(g.img)} alt={g.title}/><figcaption><span>{g.cat}</span>{g.title}</figcaption></figure>)}</div></section>
 
- <section className="cta"><div className="wrap"><h2>Your date may already be someone else's.</h2><p>Wedding dates fill months ahead. Send your date and venue — we reply on WhatsApp with availability and a clear quote.</p>
+ <section className="cta"><div className="wrap"><h2>Your date may already be someone else's.</h2><p>Wedding dates fill months ahead. Send your date and venue, we reply on WhatsApp with availability and a clear quote.</p>
  <div className="hero-cta center"><a className="btn btn-gold" href="#/book">Start Booking Enquiry</a>
  <a className="btn btn-wa" href={`https://wa.me/${WA}?text=${encodeURIComponent('Hello Prince Photography, I want to enquire about photography for my event.')}`} target="_blank" rel="noreferrer"><Icon n="wa"/> WhatsApp Us</a></div></div></section>
  </main>
 }
 
 function PackagesPage(){return <main className="wrap sec page"><div className="eyebrow">Packages & Pricing</div><h1 className="h1">Choose your coverage</h1>
-<p className="lead">Illustrative starting prices. Every package can be customised — add a cinematic film, drone coverage or a premium album at booking.</p>
+<p className="lead">Illustrative starting prices. Every package can be customised, add a cinematic film, drone coverage or a premium album at booking.</p>
 <div className="pkg-grid">{PACKAGES.map(p=><PkgCard key={p.id} p={p}/>)}</div>
 <div className="info-strip"><Icon n="cal"/><p><strong>How booking works:</strong> send an enquiry → we confirm availability and final quote on WhatsApp → date is blocked on advance payment.</p><a className="btn btn-gold btn-sm" href="#/book">Book a Date</a></div></main>}
 
@@ -150,11 +150,11 @@ function BookPage({initial}){
   setStep(step+1)}
  const msg=`Hello Prince Photography, I would like to enquire about a booking.\n\nPackage: ${pkg.name} (from ${inr(pkg.price)})\nDate: ${f.date}\nVenue: ${f.venue}\nName: ${f.name}\nPhone: ${f.phone}\nGuests: ${f.guests||'-'}\nAdd-ons: ${f.addons.map(id=>ADDONS.find(a=>a.id===id).name).join(', ')||'None'}\nEstimated total: ${inr(total)}\nNotes: ${f.notes||'-'}\n\nPlease confirm availability and final quote.`
  const confirm=()=>{try{const old=JSON.parse(localStorage.getItem('pp-enquiries')||'[]')
-  old.unshift({id:'ENQ-'+Math.floor(1043+Math.random()*800),name:f.name,phone:f.phone,pkg:pkg.name,date:f.date,venue:f.venue,guests:f.guests||'-',status:'New',source:'Website',amount:total,created:'Just now',notes:f.notes||'—'})
+  old.unshift({id:'ENQ-'+Math.floor(1043+Math.random()*800),name:f.name,phone:f.phone,pkg:pkg.name,date:f.date,venue:f.venue,guests:f.guests||'-',status:'New',source:'Website',amount:total,created:'Just now',notes:f.notes||'-'})
   localStorage.setItem('pp-enquiries',JSON.stringify(old))}catch(e){} setDone(true)}
  if(done)return <main className="wrap sec page narrow"><div className="done"><span className="done-ic">{I.check}</span>
  <h1 className="h1">Enquiry ready, {f.name.split(' ')[0]}!</h1>
- <p className="lead">One last tap — send it to us on WhatsApp and we will confirm availability for <strong>{f.date}</strong> at <strong>{f.venue}</strong> with your final quote.</p>
+ <p className="lead">One last tap, send it to us on WhatsApp and we will confirm availability for <strong>{f.date}</strong> at <strong>{f.venue}</strong> with your final quote.</p>
  <div className="sum-card">{[['Package',pkg.name],['Date',f.date],['Venue',f.venue],['Estimated total',inr(total)]].map(([k,v])=><div key={k}><span>{k}</span><strong>{v}</strong></div>)}</div>
  <a className="btn btn-wa big" href={`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noreferrer"><Icon n="wa"/> Send Enquiry on WhatsApp</a>
  <a className="link center" href="#/gallery">Browse the gallery meanwhile</a></div></main>
@@ -170,13 +170,13 @@ function BookPage({initial}){
   <label className="fld"><span>Event date</span><input type="date" value={f.date} min={new Date().toISOString().slice(0,10)} onChange={e=>set('date',e.target.value)}/></label>
   <label className="fld"><span>Venue / location</span><input placeholder="e.g. Aurelia Lawns, SG Highway, Ahmedabad" value={f.venue} onChange={e=>set('venue',e.target.value)}/></label>
   <label className="fld"><span>Expected guests (approx.)</span><input inputMode="numeric" placeholder="e.g. 400" value={f.guests} onChange={e=>set('guests',e.target.value)}/></label>
-  <p className="hint"><Icon n="pin"/> We shoot across Ahmedabad and travel for destination weddings — mention the city in the venue.</p></>}
+  <p className="hint"><Icon n="pin"/> We shoot across Ahmedabad and travel for destination weddings, mention the city in the venue.</p></>}
  {step===3&&<><h2 className="h3">3 · Your details</h2>
   <label className="fld"><span>Your name</span><input placeholder="e.g. Priya Shah" value={f.name} onChange={e=>set('name',e.target.value)}/></label>
   <label className="fld"><span>WhatsApp number</span><input inputMode="tel" placeholder="10-digit mobile number" value={f.phone} onChange={e=>set('phone',e.target.value)}/></label>
   <label className="fld"><span>Anything we should know?</span><textarea rows="3" placeholder="Functions, timings, must-have shots…" value={f.notes} onChange={e=>set('notes',e.target.value)}/></label></>}
  {step===4&&<><h2 className="h3">4 · Confirm your enquiry</h2>
-  <div className="sum-card">{[['Package',pkg.name],['Add-ons',f.addons.map(id=>ADDONS.find(a=>a.id===id).name).join(', ')||'None'],['Date',f.date],['Venue',f.venue],['Guests',f.guests||'—'],['Name',f.name],['WhatsApp',f.phone],['Notes',f.notes||'—']].map(([k,v])=><div key={k}><span>{k}</span><strong>{v}</strong></div>)}</div>
+  <div className="sum-card">{[['Package',pkg.name],['Add-ons',f.addons.map(id=>ADDONS.find(a=>a.id===id).name).join(', ')||'None'],['Date',f.date],['Venue',f.venue],['Guests',f.guests||'-'],['Name',f.name],['WhatsApp',f.phone],['Notes',f.notes||'-']].map(([k,v])=><div key={k}><span>{k}</span><strong>{v}</strong></div>)}</div>
   <p className="hint">No payment now. We confirm availability and the final quote on WhatsApp; your date is blocked only after advance payment.</p></>}
  {err&&<p className="err">{err}</p>}
  <div className="book-nav">{step>1&&<button className="btn btn-outline" onClick={()=>setStep(step-1)}>Back</button>}
@@ -185,7 +185,7 @@ function BookPage({initial}){
  </div>
  <aside className="book-side"><img src={img(pkg.img)} alt={pkg.name}/><div className="side-body"><div className="pkg-cat">{pkg.cat}</div><h3>{pkg.name}</h3>
  <ul>{pkg.includes.map(i=><li key={i}><Icon n="check"/>{i}</li>)}</ul>
- <div className="side-total"><span>Estimated total</span><strong>{inr(total)}</strong><small>Illustrative — final quote on WhatsApp</small></div></div></aside>
+ <div className="side-total"><span>Estimated total</span><strong>{inr(total)}</strong><small>Illustrative, final quote on WhatsApp</small></div></div></aside>
  </div></main>
 }
 
@@ -216,7 +216,7 @@ function Admin(){
    <div className="chart">{chart.map((v,i)=><div key={i} className="bar-wrap"><span>{range===7?v:''}</span><div className="bar" style={{height:(v/max*100)+'%'}}/><small>{range===7?['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]:(i%5===0?i+1:'')}</small></div>)}</div></div>
   <div className="adm-card"><h3>Needs attention</h3>{enq.filter(e=>e.status==='New').map(e=>
    <button className="list-row" key={e.id} onClick={()=>setSel(e)}><span className="avatar">{e.name[0]}</span><span className="lr-main"><strong>{e.name}</strong><small>{e.pkg} · {e.date}</small></span><span className="pill New">New</span></button>)}
-   {!enq.some(e=>e.status==='New')&&<p className="empty">All caught up — no new enquiries.</p>}</div>
+   {!enq.some(e=>e.status==='New')&&<p className="empty">All caught up, no new enquiries.</p>}</div>
  </>}
  {tab==='Enquiries'&&<>
   <div className="chips adm-chips">{['All',...STATUSES].map(s=><button key={s} className={filter===s?'chip on':'chip'} onClick={()=>setFilter(s)}>{s}</button>)}</div>
@@ -237,7 +237,7 @@ function Admin(){
  {tab==='Customers'&&<div className="adm-card">{customers.map(c=>
   <div className="list-row static" key={c.name}><span className="avatar">{c.name[0]}</span>
   <span className="lr-main"><strong>{c.name}</strong><small>{c.phone} · Last: {c.last}</small></span>
-  <span className="lr-right"><strong>{c.spent?inr(c.spent):'—'}</strong><small>{c.bookings} enquir{c.bookings>1?'ies':'y'}</small></span></div>)}</div>}
+  <span className="lr-right"><strong>{c.spent?inr(c.spent):'-'}</strong><small>{c.bookings} enquir{c.bookings>1?'ies':'y'}</small></span></div>)}</div>}
  {tab==='Insights'&&<>
   <div className="adm-card"><h3>Most enquired packages</h3>{PACKAGES.map(p=>{const n=enq.filter(e=>e.pkg===p.name).length;return n?<div className="meter" key={p.id}><span>{p.name}</span><div><i style={{width:(n/Math.max(...PACKAGES.map(x=>enq.filter(e=>e.pkg===x.name).length)))*100+'%'}}/></div><strong>{n}</strong></div>:null})}</div>
   <div className="adm-card"><h3>Enquiry sources</h3>{['Website','WhatsApp','Instagram','Referral'].map(s=>{const n=enq.filter(e=>e.source===s).length;return <div className="meter" key={s}><span>{s}</span><div><i style={{width:(n/Math.max(1,enq.length))*100+'%'}}/></div><strong>{n}</strong></div>})}</div>

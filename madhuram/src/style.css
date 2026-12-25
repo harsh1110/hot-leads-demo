@@ -151,7 +151,7 @@ select,input,textarea{font:inherit}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:104px;z-index:90;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;display:flex;gap:9px;align-items:center;font-weight:650;box-shadow:var(--shadow);max-width:92vw;text-align:center}
 .toast .ic{width:17px;height:17px;color:#8fd6a8}
 
-/* admin — no site header/topbar */
+/* admin, no site header/topbar */
 .admin-main{padding:0}
 .admin{max-width:1080px;margin:0 auto;padding:22px clamp(14px,4vw,36px) 60px}
 .admin-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}

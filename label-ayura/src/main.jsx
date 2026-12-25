@@ -9,22 +9,22 @@ const inr = n => '₹' + Number(n).toLocaleString('en-IN')
 const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
 
 const SEED_PRODUCTS = [
-  { id: 1, name: 'Sage Block-Print Straight Kurta Set', cat: 'Kurta Sets', price: 1899, mrp: 2999, img: 'p2', fabric: 'Cotton blend', colour: 'Sage green', occasion: 'Everyday & office', stock: 24, tag: 'Bestseller', desc: 'A calm sage straight kurta with delicate block-print detailing and matching bottoms — breathable, polished and easy to wear all day.' },
+  { id: 1, name: 'Sage Block-Print Straight Kurta Set', cat: 'Kurta Sets', price: 1899, mrp: 2999, img: 'p2', fabric: 'Cotton blend', colour: 'Sage green', occasion: 'Everyday & office', stock: 24, tag: 'Bestseller', desc: 'A calm sage straight kurta with delicate block-print detailing and matching bottoms, breathable, polished and easy to wear all day.' },
   { id: 2, name: 'Lilac Floral A-Line Kurta Set', cat: 'Kurta Sets', price: 1699, mrp: 2599, img: 'p3', fabric: 'Rayon', colour: 'Lilac', occasion: 'Day outings', stock: 18, tag: 'New', desc: 'Soft lilac florals on a flowing A-line silhouette, paired with crisp white bottoms for a fresh, feminine look.' },
-  { id: 3, name: 'Rose Abstract High-Low Kurti', cat: 'Kurtis', price: 1299, mrp: 1999, img: 'p4', fabric: 'Georgette blend', colour: 'Rose multi', occasion: 'Casual & brunch', stock: 31, tag: '', desc: 'A playful abstract print with a dramatic high-low hem that moves beautifully — style it with leggings or jeans.' },
+  { id: 3, name: 'Rose Abstract High-Low Kurti', cat: 'Kurtis', price: 1299, mrp: 1999, img: 'p4', fabric: 'Georgette blend', colour: 'Rose multi', occasion: 'Casual & brunch', stock: 31, tag: '', desc: 'A playful abstract print with a dramatic high-low hem that moves beautifully, style it with leggings or jeans.' },
   { id: 4, name: 'Mint Pastel Printed Straight Kurti', cat: 'Kurtis', price: 1199, mrp: 1899, img: 'p5', fabric: 'Cotton', colour: 'Mint', occasion: 'Everyday & office', stock: 27, tag: '', desc: 'Pastel mint with fine floral prints and a neat mandarin collar. A wardrobe staple for work and everyday elegance.' },
-  { id: 5, name: 'Coral Red Border-Print Kurti', cat: 'Kurtis', price: 1099, mrp: 1699, img: 'p6', fabric: 'Cotton blend', colour: 'Coral red', occasion: 'Everyday', stock: 35, tag: 'Value pick', desc: 'Vibrant coral with a traditional border print at the hem — bright, comfortable and effortlessly festive for daily wear.' },
-  { id: 6, name: 'Sky Blue Embroidered Festive Kurta', cat: 'Festive', price: 2199, mrp: 3499, img: 'p7', fabric: 'Chanderi silk blend', colour: 'Sky blue', occasion: 'Festive & pooja', stock: 12, tag: 'Festive edit', desc: 'Shimmering sky-blue chanderi with fine embroidery at the neckline — understated festive grace with a soft sheen.' },
+  { id: 5, name: 'Coral Red Border-Print Kurti', cat: 'Kurtis', price: 1099, mrp: 1699, img: 'p6', fabric: 'Cotton blend', colour: 'Coral red', occasion: 'Everyday', stock: 35, tag: 'Value pick', desc: 'Vibrant coral with a traditional border print at the hem, bright, comfortable and effortlessly festive for daily wear.' },
+  { id: 6, name: 'Sky Blue Embroidered Festive Kurta', cat: 'Festive', price: 2199, mrp: 3499, img: 'p7', fabric: 'Chanderi silk blend', colour: 'Sky blue', occasion: 'Festive & pooja', stock: 12, tag: 'Festive edit', desc: 'Shimmering sky-blue chanderi with fine embroidery at the neckline, understated festive grace with a soft sheen.' },
   { id: 7, name: 'Marigold Mustard Printed Kurti', cat: 'Kurtis', price: 1249, mrp: 1899, img: 'p8', fabric: 'Cotton', colour: 'Mustard', occasion: 'Day outings', stock: 22, tag: '', desc: 'Sunshine mustard with heritage-inspired prints. Pair with white bottoms for a look that brightens any day.' },
-  { id: 8, name: 'Peach Pink Palazzo Kurta Set', cat: 'Kurta Sets', price: 1999, mrp: 3199, img: 'p9', fabric: 'Rayon blend', colour: 'Peach & navy', occasion: 'Office & gatherings', stock: 16, tag: 'Bestseller', desc: 'A peach printed kurta with contrast navy palazzos — structured, comfortable and ready for long days.' },
-  { id: 9, name: 'Ivory Chikankari-Style Kurta Set', cat: 'Kurta Sets', price: 2299, mrp: 3699, img: 'p10', fabric: 'Mulmul cotton', colour: 'Ivory', occasion: 'Festive & daytime events', stock: 14, tag: 'New', desc: 'Ivory mulmul with delicate tonal embroidery and a matching dupatta — timeless, airy and quietly luxurious.' },
-  { id: 10, name: 'Blush Anarkali with Sky Dupatta Set', cat: 'Anarkali', price: 2799, mrp: 4499, img: 'p11', fabric: 'Georgette', colour: 'Blush & sky', occasion: 'Festive & sangeet', stock: 9, tag: 'Festive edit', desc: 'A blush printed Anarkali with a flowing sky-blue dupatta — twirl-ready festive dressing with graceful drape.' },
+  { id: 8, name: 'Peach Pink Palazzo Kurta Set', cat: 'Kurta Sets', price: 1999, mrp: 3199, img: 'p9', fabric: 'Rayon blend', colour: 'Peach & navy', occasion: 'Office & gatherings', stock: 16, tag: 'Bestseller', desc: 'A peach printed kurta with contrast navy palazzos, structured, comfortable and ready for long days.' },
+  { id: 9, name: 'Ivory Chikankari-Style Kurta Set', cat: 'Kurta Sets', price: 2299, mrp: 3699, img: 'p10', fabric: 'Mulmul cotton', colour: 'Ivory', occasion: 'Festive & daytime events', stock: 14, tag: 'New', desc: 'Ivory mulmul with delicate tonal embroidery and a matching dupatta, timeless, airy and quietly luxurious.' },
+  { id: 10, name: 'Blush Anarkali with Sky Dupatta Set', cat: 'Anarkali', price: 2799, mrp: 4499, img: 'p11', fabric: 'Georgette', colour: 'Blush & sky', occasion: 'Festive & sangeet', stock: 9, tag: 'Festive edit', desc: 'A blush printed Anarkali with a flowing sky-blue dupatta, twirl-ready festive dressing with graceful drape.' },
   { id: 11, name: 'Indigo Blue Printed Dupatta Set', cat: 'Kurta Sets', price: 2099, mrp: 3299, img: 'p12', fabric: 'Cotton blend', colour: 'Indigo blue', occasion: 'Festive & office', stock: 15, tag: '', desc: 'Deep indigo prints across kurta, bottoms and dupatta for a coordinated three-piece look with artisanal charm.' },
-  { id: 12, name: 'Pink-Yellow Festive Anarkali Set', cat: 'Anarkali', price: 3199, mrp: 4999, img: 'p13', fabric: 'Silk blend', colour: 'Pink & yellow', occasion: 'Weddings & festive', stock: 8, tag: 'Bestseller', desc: 'A show-stopping pink and yellow Anarkali with golden detailing — made for celebrations, photos and compliments.' },
-  { id: 13, name: 'Olive Floral Anarkali Dupatta Set', cat: 'Anarkali', price: 2899, mrp: 4599, img: 'p15', fabric: 'Georgette blend', colour: 'Olive multi', occasion: 'Festive & mehendi', stock: 11, tag: '', desc: 'Olive florals, a flared Anarkali silhouette and a printed dupatta — festive colour with an earthy, elegant base.' },
-  { id: 14, name: 'Rust Red Printed Anarkali Set', cat: 'Festive', price: 2999, mrp: 4799, img: 'p16', fabric: 'Rayon silk blend', colour: 'Rust red', occasion: 'Weddings & festive', stock: 10, tag: 'Festive edit', desc: 'Rich rust-red prints with a sweeping flare and dupatta — warm, regal and perfect for evening celebrations.' },
-  { id: 15, name: 'Dusty Rose Stripe Dupatta Set', cat: 'Festive', price: 2499, mrp: 3999, img: 'p17', fabric: 'Chanderi blend', colour: 'Dusty rose', occasion: 'Festive & pooja', stock: 13, tag: 'New', desc: 'Dusty rose stripes with a soft dupatta drape — gentle festive dressing that photographs beautifully.' },
-  { id: 16, name: 'Grey-Blue Flared Anarkali Gown', cat: 'Anarkali', price: 3399, mrp: 5299, img: 'p18', fabric: 'Georgette', colour: 'Grey blue', occasion: 'Reception & festive', stock: 7, tag: 'Limited', desc: 'A full-flared grey-blue Anarkali gown with fine all-over print — maximum twirl, minimum effort.' },
+  { id: 12, name: 'Pink-Yellow Festive Anarkali Set', cat: 'Anarkali', price: 3199, mrp: 4999, img: 'p13', fabric: 'Silk blend', colour: 'Pink & yellow', occasion: 'Weddings & festive', stock: 8, tag: 'Bestseller', desc: 'A show-stopping pink and yellow Anarkali with golden detailing, made for celebrations, photos and compliments.' },
+  { id: 13, name: 'Olive Floral Anarkali Dupatta Set', cat: 'Anarkali', price: 2899, mrp: 4599, img: 'p15', fabric: 'Georgette blend', colour: 'Olive multi', occasion: 'Festive & mehendi', stock: 11, tag: '', desc: 'Olive florals, a flared Anarkali silhouette and a printed dupatta, festive colour with an earthy, elegant base.' },
+  { id: 14, name: 'Rust Red Printed Anarkali Set', cat: 'Festive', price: 2999, mrp: 4799, img: 'p16', fabric: 'Rayon silk blend', colour: 'Rust red', occasion: 'Weddings & festive', stock: 10, tag: 'Festive edit', desc: 'Rich rust-red prints with a sweeping flare and dupatta, warm, regal and perfect for evening celebrations.' },
+  { id: 15, name: 'Dusty Rose Stripe Dupatta Set', cat: 'Festive', price: 2499, mrp: 3999, img: 'p17', fabric: 'Chanderi blend', colour: 'Dusty rose', occasion: 'Festive & pooja', stock: 13, tag: 'New', desc: 'Dusty rose stripes with a soft dupatta drape, gentle festive dressing that photographs beautifully.' },
+  { id: 16, name: 'Grey-Blue Flared Anarkali Gown', cat: 'Anarkali', price: 3399, mrp: 5299, img: 'p18', fabric: 'Georgette', colour: 'Grey blue', occasion: 'Reception & festive', stock: 7, tag: 'Limited', desc: 'A full-flared grey-blue Anarkali gown with fine all-over print, maximum twirl, minimum effort.' },
 ]
 const CATS = ['All', 'Kurtis', 'Kurta Sets', 'Anarkali', 'Festive']
 
@@ -196,14 +196,14 @@ function App() {
       <footer className="footer">
         <div className="foot-grid">
           <div><span className="logo light"><span className="logo-mark">A</span><span>Label <em>Ayura</em></span></span>
-            <p>Women's ethnic wear from Ahmedabad — kurtis, kurta sets, Anarkalis and festive sets made for everyday grace and celebration.</p></div>
+            <p>Women's ethnic wear from Ahmedabad, kurtis, kurta sets, Anarkalis and festive sets made for everyday grace and celebration.</p></div>
           <div><h4>Shop</h4><a href="#/shop?cat=Kurtis">Kurtis</a><a href="#/shop?cat=Kurta Sets">Kurta sets</a><a href="#/shop?cat=Anarkali">Anarkali</a><a href="#/shop?cat=Festive">Festive edit</a></div>
           <div><h4>Help</h4><a href="#/cart">My bag</a><a href="#/wishlist">Wishlist</a><a href={WA} target="_blank" rel="noreferrer">Size help on WhatsApp</a><a href="#/admin">Store admin (demo)</a></div>
           <div><h4>Contact</h4><p className="foot-line"><I n="pin" s={16} /> Ahmedabad, Gujarat</p>
             <a className="foot-line" href={'tel:+91' + PHONE}><I n="phone" s={16} /> {PHONE}</a>
             <a className="foot-line" href={WA} target="_blank" rel="noreferrer"><I n="chat" s={16} /> WhatsApp us</a></div>
         </div>
-        <p className="foot-base">© Label Ayura · Demo store — prices shown are illustrative. COD &amp; UPI checkout shown for demonstration.</p>
+        <p className="foot-base">© Label Ayura · Demo store, prices shown are illustrative. COD &amp; UPI checkout shown for demonstration.</p>
       </footer>
 
       <nav className="bottom-nav">
@@ -245,7 +245,7 @@ function Home({ products, wish, toggleWish, setQuick }) {
         <div className="hero-copy">
           <p className="eyebrow"><I n="spark" s={15} /> New festive edit · Ahmedabad</p>
           <h1>Ethnic wear that feels <em>made for you.</em></h1>
-          <p className="hero-sub">Kurtis, kurta sets and Anarkalis from Label Ayura — soft fabrics, honest prices and sizes XS to XXL, delivered to your door with COD &amp; UPI.</p>
+          <p className="hero-sub">Kurtis, kurta sets and Anarkalis from Label Ayura, soft fabrics, honest prices and sizes XS to XXL, delivered to your door with COD &amp; UPI.</p>
           <div className="hero-cta">
             <a className="btn" href="#/shop">Shop the collection <I n="arrow" s={17} /></a>
             <a className="btn ghost" href={WA} target="_blank" rel="noreferrer"><I n="chat" s={17} /> Order on WhatsApp</a>
@@ -282,7 +282,7 @@ function Home({ products, wish, toggleWish, setQuick }) {
         <div className="banner-copy">
           <p className="eyebrow light">The celebration edit</p>
           <h2>Anarkalis for weddings, sangeet &amp; festive evenings</h2>
-          <p>Flared silhouettes, rich colours and dupatta sets — pick your size and check out in under a minute.</p>
+          <p>Flared silhouettes, rich colours and dupatta sets, pick your size and check out in under a minute.</p>
           <a className="btn light-btn" href="#/shop?cat=Anarkali">Shop Anarkalis <I n="arrow" s={16} /></a>
         </div>
       </section>
@@ -295,10 +295,10 @@ function Home({ products, wish, toggleWish, setQuick }) {
       <section className="section why">
         <div className="sec-head"><div><p className="eyebrow">Why Label Ayura</p><h2>Shopping, made simple</h2></div></div>
         <div className="why-grid">
-          <div className="why-card"><I n="cash" s={26} /><h3>COD &amp; UPI</h3><p>Pay on delivery or by UPI — whichever is easier for you. No card needed.</p></div>
+          <div className="why-card"><I n="cash" s={26} /><h3>COD &amp; UPI</h3><p>Pay on delivery or by UPI, whichever is easier for you. No card needed.</p></div>
           <div className="why-card"><I n="ruler" s={26} /><h3>Size help on WhatsApp</h3><p>Not sure between sizes? Message us on {PHONE} and we will help you pick the right fit.</p></div>
           <div className="why-card"><I n="shield" s={26} /><h3>Checked before dispatch</h3><p>Every piece is quality-checked and packed with care before it leaves Ahmedabad.</p></div>
-          <div className="why-card"><I n="spark" s={26} /><h3>Fresh edits, often</h3><p>New kurtis and festive sets are added regularly — save favourites to your wishlist.</p></div>
+          <div className="why-card"><I n="spark" s={26} /><h3>Fresh edits, often</h3><p>New kurtis and festive sets are added regularly, save favourites to your wishlist.</p></div>
         </div>
         <div className="cta-strip">
           <div><h3>Prefer ordering on chat?</h3><p>Send us a screenshot or product name on WhatsApp and we will take it from there.</p></div>
@@ -479,7 +479,7 @@ function Checkout({ cart, setCart, byId, orders, setOrders, setLastOrder, setToa
   }
   return (
     <section className="section page">
-      <h1 className="page-title">Checkout</h1><p className="page-sub">Demo checkout — no real payment is taken.</p>
+      <h1 className="page-title">Checkout</h1><p className="page-sub">Demo checkout, no real payment is taken.</p>
       <div className="two-col">
         <div className="form-card">
           <h3>Delivery details</h3>
@@ -520,12 +520,12 @@ function Confirmed({ lastOrder }) {
         <span className="confirm-icon"><I n="check" s={34} /></span>
         <h1>Order placed successfully</h1>
         {o ? <>
-          <p>Thank you, {o.name.split(' ')[0]}. Your Label Ayura order is confirmed{o.pay === 'COD' ? ` — please keep ${inr(o.total)} ready on delivery` : ' and paid via UPI (demo)'}.</p>
+          <p>Thank you, {o.name.split(' ')[0]}. Your Label Ayura order is confirmed{o.pay === 'COD' ? `, please keep ${inr(o.total)} ready on delivery` : ' and paid via UPI (demo)'}.</p>
           <div className="summary confirm-sum">
             <LV k="Order ID" v={o.id} /><LV k="Payment" v={o.pay} /><LV k="Total" v={inr(o.total)} />
-            <LV k="Deliver to" v={`${o.city} — ${o.pin}`} /><LV k="Status" v="New · Being prepared" />
+            <LV k="Deliver to" v={`${o.city}, ${o.pin}`} /><LV k="Status" v="New · Being prepared" />
           </div>
-          <div className="confirm-items">{o.items.map((it, i) => <p key={i}>{it.name} · Size {it.size} · Qty {it.qty} — <b>{inr(it.price * it.qty)}</b></p>)}</div>
+          <div className="confirm-items">{o.items.map((it, i) => <p key={i}>{it.name} · Size {it.size} · Qty {it.qty}, <b>{inr(it.price * it.qty)}</b></p>)}</div>
         </> : <p>Your order has been placed. We will confirm on WhatsApp shortly.</p>}
         <div className="hero-cta center-cta">
           <a className="btn" href="#/shop">Continue shopping</a>
@@ -655,8 +655,8 @@ function Admin({ products, setProducts, orders, setOrders, setToast }) {
           </div>
           <div className="panel"><h3>Growth ideas for Label Ayura</h3>
             <div className="idea"><I n="spark" s={19} /><p><b>Festive Anarkalis are your growth engine.</b> Add 4–5 new colours before the wedding season and feature them on the home page.</p></div>
-            <div className="idea"><I n="chat" s={19} /><p><b>WhatsApp size help closes sales.</b> Most enquiries ask about size — a size chart image on WhatsApp can lift conversion further.</p></div>
-            <div className="idea"><I n="up" s={19} /><p><b>Free delivery above {inr(1499)} works.</b> Average order value is up 6% — bundle kurti + dupatta sets to push it higher.</p></div>
+            <div className="idea"><I n="chat" s={19} /><p><b>WhatsApp size help closes sales.</b> Most enquiries ask about size, a size chart image on WhatsApp can lift conversion further.</p></div>
+            <div className="idea"><I n="up" s={19} /><p><b>Free delivery above {inr(1499)} works.</b> Average order value is up 6%, bundle kurti + dupatta sets to push it higher.</p></div>
           </div>
         </>}
       </main>
@@ -668,7 +668,7 @@ function Admin({ products, setProducts, orders, setOrders, setToast }) {
             <LV k="City" v={selOrder.city} /><LV k="Placed" v={selOrder.date} />
             <LV k="Payment" v={selOrder.pay} /><LV k="Total" v={inr(selOrder.total)} />
           </div>
-          {selOrder.address && <p className="hint">{selOrder.address}, {selOrder.city} — {selOrder.pin}</p>}
+          {selOrder.address && <p className="hint">{selOrder.address}, {selOrder.city}, {selOrder.pin}</p>}
           <h4 className="sheet-sub">Items</h4>
           {selOrder.items.map((it, i) => <div className="lv" key={i}><span>{it.name} · Size {it.size} × {it.qty}</span><b>{inr(it.price * it.qty)}</b></div>)}
           <h4 className="sheet-sub">Update status</h4>

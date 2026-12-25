@@ -61,29 +61,29 @@ function Visual({p,big}){
 
 const CATS=['All','Cookware','Crockery','Serveware','Storage','Dining']
 const SEED=[
- {id:1,img:'images/p1.jpg',name:'Cast Iron Skillet — 26 cm',cat:'Cookware',price:2499,mrp:3299,stock:18,shape:'pan',c1:'#3a2e28',c2:'#7a4a2b',desc:'Pre-seasoned cast iron for searing, frying and oven-to-table serving. Even heat, naturally non-stick with use.',mat:'Cast iron',size:'26 cm'},
- {id:2,img:'images/p2.jpg',name:'Tri-Ply Stainless Kadai — 2.5 L',cat:'Cookware',price:1899,mrp:2499,stock:24,shape:'pot',c1:'#5b6670',c2:'#a8b4bc',desc:'Three-layer steel-aluminium-steel body for fast, even cooking with a fitted lid and stay-cool handles.',mat:'Tri-ply stainless steel',size:'2.5 litre'},
- {id:3,img:'images/p3.jpg',name:'Ceramic Dinner Set — 18 Pieces',cat:'Crockery',price:3999,mrp:5499,stock:12,shape:'plate',c1:'#8a5a3b',c2:'#c89b6d',desc:'Six dinner plates, six side plates and six bowls in a warm glazed ceramic finish for everyday and guests.',mat:'Glazed ceramic',size:'18 pieces · serves 6'},
- {id:4,img:'images/p4.jpg',name:'Stoneware Pasta Bowls — Set of 4',cat:'Crockery',price:1299,mrp:1799,stock:30,shape:'bowl',c1:'#43584f',c2:'#7d9b8a',desc:'Wide, shallow stoneware bowls for pasta, salads and curries. Microwave and dishwasher friendly.',mat:'Stoneware',size:'Set of 4 · 21 cm'},
- {id:5,img:'images/p5.jpg',name:'Pure Copper Water Bottle — 1 L',cat:'Storage',price:899,mrp:1299,stock:42,shape:'bottle',c1:'#7c3f21',c2:'#c97b4a',desc:'Classic hammered copper bottle with leak-proof cap for home, office and travel.',mat:'Copper',size:'1 litre'},
+ {id:1,img:'images/p1.jpg',name:'Cast Iron Skillet, 26 cm',cat:'Cookware',price:2499,mrp:3299,stock:18,shape:'pan',c1:'#3a2e28',c2:'#7a4a2b',desc:'Pre-seasoned cast iron for searing, frying and oven-to-table serving. Even heat, naturally non-stick with use.',mat:'Cast iron',size:'26 cm'},
+ {id:2,img:'images/p2.jpg',name:'Tri-Ply Stainless Kadai, 2.5 L',cat:'Cookware',price:1899,mrp:2499,stock:24,shape:'pot',c1:'#5b6670',c2:'#a8b4bc',desc:'Three-layer steel-aluminium-steel body for fast, even cooking with a fitted lid and stay-cool handles.',mat:'Tri-ply stainless steel',size:'2.5 litre'},
+ {id:3,img:'images/p3.jpg',name:'Ceramic Dinner Set, 18 Pieces',cat:'Crockery',price:3999,mrp:5499,stock:12,shape:'plate',c1:'#8a5a3b',c2:'#c89b6d',desc:'Six dinner plates, six side plates and six bowls in a warm glazed ceramic finish for everyday and guests.',mat:'Glazed ceramic',size:'18 pieces · serves 6'},
+ {id:4,img:'images/p4.jpg',name:'Stoneware Pasta Bowls, Set of 4',cat:'Crockery',price:1299,mrp:1799,stock:30,shape:'bowl',c1:'#43584f',c2:'#7d9b8a',desc:'Wide, shallow stoneware bowls for pasta, salads and curries. Microwave and dishwasher friendly.',mat:'Stoneware',size:'Set of 4 · 21 cm'},
+ {id:5,img:'images/p5.jpg',name:'Pure Copper Water Bottle, 1 L',cat:'Storage',price:899,mrp:1299,stock:42,shape:'bottle',c1:'#7c3f21',c2:'#c97b4a',desc:'Classic hammered copper bottle with leak-proof cap for home, office and travel.',mat:'Copper',size:'1 litre'},
  {id:6,img:'images/p6.jpg',name:'Brass Serving Bowl with Lid',cat:'Serveware',price:1499,mrp:1999,stock:16,shape:'bowl',c1:'#6d5320',c2:'#c9a24d',desc:'A festive brass bowl for dals, sabzi and sweets, with a fitted lid to keep food warm at the table.',mat:'Brass',size:'1.2 litre'},
- {id:7,img:'images/p7.jpg',name:'Glass Storage Jars — Set of 6',cat:'Storage',price:1199,mrp:1699,stock:28,shape:'jar',c1:'#4d5f66',c2:'#93aeb5',desc:'Airtight glass jars for pulses, spices and dry fruits. See everything at a glance, stack neatly.',mat:'Glass · bamboo lids',size:'Set of 6 · 750 ml'},
- {id:8,img:'images/p8.jpg',name:'Non-Stick Dosa Tawa — 30 cm',cat:'Cookware',price:1099,mrp:1499,stock:36,shape:'pan',c1:'#2f3e46',c2:'#5f7d8c',desc:'Flat, heavy-base tawa for crisp dosas, uttapam and parathas with very little oil.',mat:'Hard-anodised · non-stick',size:'30 cm'},
- {id:9,img:'images/p9.jpg',name:'Porcelain Tea Set — 12 Pieces',cat:'Crockery',price:2199,mrp:2999,stock:14,shape:'cup',c1:'#6b4a5a',c2:'#b08296',desc:'Six cups and saucers in fine porcelain with a delicate rim detail, made for slow chai and coffee.',mat:'Porcelain',size:'12 pieces · serves 6'},
+ {id:7,img:'images/p7.jpg',name:'Glass Storage Jars, Set of 6',cat:'Storage',price:1199,mrp:1699,stock:28,shape:'jar',c1:'#4d5f66',c2:'#93aeb5',desc:'Airtight glass jars for pulses, spices and dry fruits. See everything at a glance, stack neatly.',mat:'Glass · bamboo lids',size:'Set of 6 · 750 ml'},
+ {id:8,img:'images/p8.jpg',name:'Non-Stick Dosa Tawa, 30 cm',cat:'Cookware',price:1099,mrp:1499,stock:36,shape:'pan',c1:'#2f3e46',c2:'#5f7d8c',desc:'Flat, heavy-base tawa for crisp dosas, uttapam and parathas with very little oil.',mat:'Hard-anodised · non-stick',size:'30 cm'},
+ {id:9,img:'images/p9.jpg',name:'Porcelain Tea Set, 12 Pieces',cat:'Crockery',price:2199,mrp:2999,stock:14,shape:'cup',c1:'#6b4a5a',c2:'#b08296',desc:'Six cups and saucers in fine porcelain with a delicate rim detail, made for slow chai and coffee.',mat:'Porcelain',size:'12 pieces · serves 6'},
  {id:10,img:'images/p10.jpg',name:'Acacia Wood Serving Platter',cat:'Serveware',price:999,mrp:1399,stock:22,shape:'board',c1:'#5d4028',c2:'#a97c50',desc:'Hand-finished acacia platter for cheese, snacks and festive starters. Food-safe oil finish.',mat:'Acacia wood',size:'40 × 20 cm'},
- {id:11,img:'images/p11.jpg',name:'Enamel Dutch Oven — 4 L',cat:'Cookware',price:4499,mrp:5999,stock:9,shape:'pot',c1:'#5e2f2a',c2:'#a05244',desc:'Heavy enamelled cast iron for slow curries, biryani and baking. Goes from stove to table beautifully.',mat:'Enamelled cast iron',size:'4 litre'},
- {id:12,img:'images/p12.jpg',name:'Stainless Masala Dabba — 7 Bowls',cat:'Storage',price:1299,mrp:1699,stock:26,shape:'spice',c1:'#565d63',c2:'#9aa3ab',desc:'Seven spice bowls with a small spoon and see-through lid — every tadka within reach.',mat:'Stainless steel',size:'7 bowls'},
- {id:13,img:'images/p13.jpg',name:'Crystal Glass Tumblers — Set of 6',cat:'Dining',price:1599,mrp:2199,stock:20,shape:'glass',c1:'#3d5566',c2:'#7fa3b8',desc:'Heavy-base crystal tumblers for water, juices and mocktails. Clear, sturdy, gift-ready.',mat:'Crystal glass',size:'Set of 6 · 320 ml'},
+ {id:11,img:'images/p11.jpg',name:'Enamel Dutch Oven, 4 L',cat:'Cookware',price:4499,mrp:5999,stock:9,shape:'pot',c1:'#5e2f2a',c2:'#a05244',desc:'Heavy enamelled cast iron for slow curries, biryani and baking. Goes from stove to table beautifully.',mat:'Enamelled cast iron',size:'4 litre'},
+ {id:12,img:'images/p12.jpg',name:'Stainless Masala Dabba, 7 Bowls',cat:'Storage',price:1299,mrp:1699,stock:26,shape:'spice',c1:'#565d63',c2:'#9aa3ab',desc:'Seven spice bowls with a small spoon and see-through lid, every tadka within reach.',mat:'Stainless steel',size:'7 bowls'},
+ {id:13,img:'images/p13.jpg',name:'Crystal Glass Tumblers, Set of 6',cat:'Dining',price:1599,mrp:2199,stock:20,shape:'glass',c1:'#3d5566',c2:'#7fa3b8',desc:'Heavy-base crystal tumblers for water, juices and mocktails. Clear, sturdy, gift-ready.',mat:'Crystal glass',size:'Set of 6 · 320 ml'},
  {id:14,img:'images/p14.jpg',name:'Marble Cake Stand',cat:'Serveware',price:1799,mrp:2499,stock:11,shape:'stand',c1:'#6e6259',c2:'#b8a99a',desc:'Polished marble stand that lifts cakes, mithai and fruit into a centrepiece.',mat:'Marble',size:'28 cm diameter'},
- {id:15,img:'images/p15.jpg',name:'Bamboo Cutlery Set — 12 Pieces',cat:'Dining',price:799,mrp:1099,stock:40,shape:'cutlery',c1:'#6a5a33',c2:'#b39b5e',desc:'Lightweight bamboo spoons, forks and knives for daily dining and picnics.',mat:'Bamboo',size:'12 pieces'},
- {id:16,img:'images/p16.jpg',name:'Ceramic Serving Platter — Large',cat:'Serveware',price:1399,mrp:1899,stock:17,shape:'plate',c1:'#54486e',c2:'#8d7fb3',desc:'A generous glazed platter for kebabs, starters and festive spreads.',mat:'Glazed ceramic',size:'36 × 24 cm'},
+ {id:15,img:'images/p15.jpg',name:'Bamboo Cutlery Set, 12 Pieces',cat:'Dining',price:799,mrp:1099,stock:40,shape:'cutlery',c1:'#6a5a33',c2:'#b39b5e',desc:'Lightweight bamboo spoons, forks and knives for daily dining and picnics.',mat:'Bamboo',size:'12 pieces'},
+ {id:16,img:'images/p16.jpg',name:'Ceramic Serving Platter, Large',cat:'Serveware',price:1399,mrp:1899,stock:17,shape:'plate',c1:'#54486e',c2:'#8d7fb3',desc:'A generous glazed platter for kebabs, starters and festive spreads.',mat:'Glazed ceramic',size:'36 × 24 cm'},
 ]
 const SEED_ORDERS=[
- {id:'MDH-1042',name:'Priya Shah',phone:'98XXXXXX21',city:'Ahmedabad',items:[{name:'Ceramic Dinner Set — 18 Pieces',qty:1,price:3999}],total:3999,pay:'UPI',status:'Delivered',date:'22 Dec 2026'},
- {id:'MDH-1043',name:'Rahul Mehta',phone:'97XXXXXX08',city:'Ahmedabad',items:[{name:'Cast Iron Skillet — 26 cm',qty:1,price:2499},{name:'Bamboo Cutlery Set — 12 Pieces',qty:1,price:799}],total:3298,pay:'COD',status:'Shipped',date:'23 Dec 2026'},
- {id:'MDH-1044',name:'Sneha Patel',phone:'99XXXXXX64',city:'Gandhinagar',items:[{name:'Glass Storage Jars — Set of 6',qty:2,price:1199}],total:2398,pay:'UPI',status:'Packed',date:'24 Dec 2026'},
- {id:'MDH-1045',name:'Amit Desai',phone:'96XXXXXX37',city:'Ahmedabad',items:[{name:'Enamel Dutch Oven — 4 L',qty:1,price:4499}],total:4499,pay:'COD',status:'New',date:'24 Dec 2026'},
- {id:'MDH-1046',name:'Kavita Joshi',phone:'98XXXXXX90',city:'Ahmedabad',items:[{name:'Porcelain Tea Set — 12 Pieces',qty:1,price:2199},{name:'Marble Cake Stand',qty:1,price:1799}],total:3998,pay:'UPI',status:'New',date:'25 Dec 2026'},
+ {id:'MDH-1042',name:'Priya Shah',phone:'98XXXXXX21',city:'Ahmedabad',items:[{name:'Ceramic Dinner Set, 18 Pieces',qty:1,price:3999}],total:3999,pay:'UPI',status:'Delivered',date:'22 Dec 2026'},
+ {id:'MDH-1043',name:'Rahul Mehta',phone:'97XXXXXX08',city:'Ahmedabad',items:[{name:'Cast Iron Skillet, 26 cm',qty:1,price:2499},{name:'Bamboo Cutlery Set, 12 Pieces',qty:1,price:799}],total:3298,pay:'COD',status:'Shipped',date:'23 Dec 2026'},
+ {id:'MDH-1044',name:'Sneha Patel',phone:'99XXXXXX64',city:'Gandhinagar',items:[{name:'Glass Storage Jars, Set of 6',qty:2,price:1199}],total:2398,pay:'UPI',status:'Packed',date:'24 Dec 2026'},
+ {id:'MDH-1045',name:'Amit Desai',phone:'96XXXXXX37',city:'Ahmedabad',items:[{name:'Enamel Dutch Oven, 4 L',qty:1,price:4499}],total:4499,pay:'COD',status:'New',date:'24 Dec 2026'},
+ {id:'MDH-1046',name:'Kavita Joshi',phone:'98XXXXXX90',city:'Ahmedabad',items:[{name:'Porcelain Tea Set, 12 Pieces',qty:1,price:2199},{name:'Marble Cake Stand',qty:1,price:1799}],total:3998,pay:'UPI',status:'New',date:'25 Dec 2026'},
 ]
 
 function useRoute(){
@@ -194,7 +194,7 @@ function Home({products,add,wish,toggleWish}){
     <div className="hero-cta"><a className="btn" href="#/shop">Shop the collection <Icon n="arrow"/></a><a className="btn ghost" href={`https://wa.me/91${PHONE}`} target="_blank" rel="noreferrer"><Icon n="wa"/> WhatsApp us</a></div>
     <div className="hero-points"><span><Icon n="truck"/> Home delivery</span><span><Icon n="shield"/> Quality checked</span><span><Icon n="refresh"/> Easy replacement*</span></div>
    </div>
-   <div className="hero-visual"><Visual p={{...products[10],img:'images/hero.jpg'}} big/><div className="hero-card"><small>Featured</small><b>Enamel Dutch Oven — 4 L</b><span>{inr(4499)} <s>{inr(5999)}</s> · illustrative</span><a href="#/product/11">View product <Icon n="arrow"/></a></div></div>
+   <div className="hero-visual"><Visual p={{...products[10],img:'images/hero.jpg'}} big/><div className="hero-card"><small>Featured</small><b>Enamel Dutch Oven, 4 L</b><span>{inr(4499)} <s>{inr(5999)}</s> · illustrative</span><a href="#/product/11">View product <Icon n="arrow"/></a></div></div>
   </section>
 
   <section className="section"><div className="sec-head"><div><span className="eyebrow">Collections</span><h2>Shop by category</h2></div><a href="#/shop">View all <Icon n="arrow"/></a></div>
@@ -206,11 +206,11 @@ function Home({products,add,wish,toggleWish}){
    <p className="note">Prices are illustrative for this demo.</p>
   </section>
 
-  <section className="banner"><div><span className="eyebrow light">For gifting & new homes</span><h2>Dinner sets, tea sets<br/>& festive serveware</h2><p>Complete sets that arrive ready to gift — and ready for your first dinner party.</p><a className="btn light" href="#/shop">Explore crockery <Icon n="arrow"/></a></div><Visual p={products[2]} big/></section>
+  <section className="banner"><div><span className="eyebrow light">For gifting & new homes</span><h2>Dinner sets, tea sets<br/>& festive serveware</h2><p>Complete sets that arrive ready to gift, and ready for your first dinner party.</p><a className="btn light" href="#/shop">Explore crockery <Icon n="arrow"/></a></div><Visual p={products[2]} big/></section>
 
   <section className="section"><div className="sec-head"><div><span className="eyebrow">Why Madhuram</span><h2>Chosen with care</h2></div></div>
    <div className="why-grid">
-    {[['spark','Premium materials','Cast iron, tri-ply steel, porcelain, brass and marble — built to last, finished to admire.'],
+    {[['spark','Premium materials','Cast iron, tri-ply steel, porcelain, brass and marble, built to last, finished to admire.'],
       ['shield','Checked before dispatch','Every piece is inspected and packed carefully before it leaves for your home.'],
       ['truck','Delivered to your door','Order from your phone with UPI or cash on delivery. No store visit needed.'],
       ['wa','Help on WhatsApp','Not sure which size or set? Message us and we will help you choose.']].map(([ic,t,d])=>
@@ -328,7 +328,7 @@ function Checkout({items,subtotal,done}){
     <div className="lv total"><small>Total to pay</small><b>{inr(total)}</b></div>
     {err&&<p className="error">{err}</p>}
     <button className="btn full" type="submit">Place demo order · {inr(total)}</button>
-    <p className="note">Demo only — no real payment is taken and no real order is placed.</p>
+    <p className="note">Demo only, no real payment is taken and no real order is placed.</p>
    </div>
   </form>
  </section>
@@ -384,13 +384,13 @@ function Admin({products,setProducts,orders,setOrders,show}){
     {[['Revenue (demo period)',inr(revenue),'+18% vs last week'],['Orders',orders.length,orders.filter(o=>o.status==='New').length+' new to pack'],['Avg. order value',inr(aov),'+6% vs last week'],['Products live',products.length,products.filter(p=>p.stock<=10).length+' low on stock']].map(([k,v,d])=>
      <div className="lv kpi" key={k}><small>{k}</small><b>{v}</b><span className="growth"><Icon n="up"/>{d}</span></div>)}
    </div>
-   <div className="panel"><div className="panel-head"><h3>Sales — last 7 days</h3><span className="muted">Illustrative</span></div>
+   <div className="panel"><div className="panel-head"><h3>Sales, last 7 days</h3><span className="muted">Illustrative</span></div>
     <div className="chart">{week.map(([d,v])=><div className="bar-wrap" key={d}><small>{inr(v).replace(',000','k')}</small><div className="bar" style={{height:Math.max(8,v/max*130)+'px'}}/><span>{d}</span></div>)}</div>
    </div>
    <div className="panel"><div className="panel-head"><h3>Recent orders</h3><button className="textbtn" onClick={()=>setTab('Orders')}>View all <Icon n="arrow"/></button></div>
     {orders.slice(0,4).map(o=><button className="order-row" key={o.id} onClick={()=>setSel(o)}><span className="grow"><b>{o.id} · {o.name}</b><small>{o.date} · {o.pay} · {o.city}</small></span><b>{inr(o.total)}</b><span className={'status '+statusCls(o.status)}>{o.status}</span></button>)}
    </div>
-   <div className="panel"><h3>Low stock — reorder soon</h3>
+   <div className="panel"><h3>Low stock, reorder soon</h3>
     {products.filter(p=>p.stock<=12).map(p=><div className="lv" key={p.id}><small>{p.name}</small><b className="low">{p.stock} left</b></div>)}
    </div>
   </>}
@@ -401,7 +401,7 @@ function Admin({products,setProducts,orders,setOrders,show}){
   </div>}
 
   {tab==='Products'&&<div className="panel flush">
-   <div className="panel-head pad"><h3>Products ({products.length})</h3><span className="muted">Edit price / stock — store updates instantly</span></div>
+   <div className="panel-head pad"><h3>Products ({products.length})</h3><span className="muted">Edit price / stock, store updates instantly</span></div>
    {products.map(p=><div className="prod-row" key={p.id}>
     <div className="cart-thumb"><Visual p={p}/></div>
     <div className="grow"><b>{p.name}</b><small className="muted">{p.cat} · {p.size}</small>
@@ -425,7 +425,7 @@ function Admin({products,setProducts,orders,setOrders,show}){
    </div>
    <div className="panel"><h3>Sales by category</h3>
     {CATS.slice(1).map((c,i)=>{const v=[86,72,58,44,31][i];return <div className="cat-bar" key={c}><span>{c}</span><div className="track"><div style={{width:v+'%'}}/></div><b>{v}%</b></div>})}
-    <p className="note">Illustrative demo insights — real numbers appear once the store is live.</p>
+    <p className="note">Illustrative demo insights, real numbers appear once the store is live.</p>
    </div>
    <div className="panel"><h3>What this means</h3>
     <div className="lv"><small>Best category</small><b>Cookware drives most sales</b></div>

@@ -131,7 +131,7 @@ footer small{color:#b98d9c;font-size:11px}
 .success h4{font-family:'Playfair Display',serif;font-size:25px;margin-bottom:10px}
 .success p{color:var(--mut);line-height:1.7;font-size:14px;margin-bottom:20px}
 .success .btn{margin-top:10px}.waBtn{background:linear-gradient(135deg,#27b463,#1c8a4c);box-shadow:0 10px 24px rgba(34,163,90,.3)}
-/* Admin — no website header, own shell */
+/* Admin, no website header, own shell */
 .admin{display:grid;grid-template-columns:250px 1fr;min-height:100dvh;background:#f6efe9}
 .admin aside{background:linear-gradient(180deg,var(--plum),#3d1222);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:100dvh}
 .admin aside .logoName{color:#fff}.admin aside .logoName small{color:var(--gold2)}

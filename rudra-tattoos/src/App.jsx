@@ -55,7 +55,7 @@ function Site() {
         <div className="hero-copy">
           <p className="eyebrow">Tattoo studio · Ahmedabad</p>
           <h1>Ink with intention.<br /><em>Crafted to last.</em></h1>
-          <p className="hero-sub">Custom tattoos designed around your story — portrait realism, geometric dotwork, blackwork, colour and cover-ups, planned with you before the needle ever touches skin.</p>
+          <p className="hero-sub">Custom tattoos designed around your story, portrait realism, geometric dotwork, blackwork, colour and cover-ups, planned with you before the needle ever touches skin.</p>
           <div className="hero-ctas">
             <button className="btn btn-gold" onClick={() => scrollToId('book')}>Start a booking enquiry <Icon name="arrow" size={17} /></button>
             <button className="btn btn-ghost" onClick={() => scrollToId('gallery')}>View designs</button>
@@ -76,7 +76,7 @@ function Site() {
       <section className="section" id="styles">
         <p className="eyebrow">Styles &amp; services</p>
         <h2>Choose your style</h2>
-        <p className="lede">Starting prices are illustrative for this demo. Your final quote depends on size, detail and placement — confirmed with you before booking.</p>
+        <p className="lede">Starting prices are illustrative for this demo. Your final quote depends on size, detail and placement, confirmed with you before booking.</p>
         <div className="service-grid">
           {SERVICES.map((s) => (
             <article className="service-card" key={s.id}>
@@ -100,14 +100,14 @@ function Site() {
       <section className="section alt" id="gallery">
         <p className="eyebrow">Gallery</p>
         <h2>Recent design directions</h2>
-        <p className="lede">Every piece is drawn for one person. Use these as direction — your design starts from your idea, not a copy.</p>
+        <p className="lede">Every piece is drawn for one person. Use these as direction, your design starts from your idea, not a copy.</p>
         <div className="chiprow">
           {GALLERY_FILTERS.map((f) => <button key={f} className={filter === f ? 'chip on' : 'chip'} onClick={() => setFilter(f)}>{f}</button>)}
         </div>
         <div className="gallery-grid">
           {designs.map((d) => (
             <button className="gallery-card" key={d.id} onClick={() => setLightbox(d)}>
-              <img src={img(d.image)} alt={`${d.title} — ${d.style} tattoo`} loading="lazy" />
+              <img src={img(d.image)} alt={`${d.title}, ${d.style} tattoo`} loading="lazy" />
               <span className="gallery-meta"><strong>{d.title}</strong><small>{d.style} · {d.placement}</small></span>
             </button>
           ))}
@@ -120,7 +120,7 @@ function Site() {
         <div className="steps">
           {[
             ['chat', 'Share your idea', 'Send the booking enquiry with your style, size and placement. Reference photos help.'],
-            ['pen', 'Design consultation', 'We refine the concept, placement and quote together — no surprises on the day.'],
+            ['pen', 'Design consultation', 'We refine the concept, placement and quote together, no surprises on the day.'],
             ['spark', 'Your session', 'Stencil placed and checked with you first, then tattooed at a comfortable pace.'],
             ['heart', 'Heal & aftercare', 'Clear aftercare guidance and a check-in while your tattoo settles.'],
           ].map(([icon, title, text], i) => (
@@ -135,7 +135,7 @@ function Site() {
           <img src={img('studio.jpg')} alt="Inside the studio during a tattoo session" loading="lazy" />
           <div>
             <h3>A calm studio, unhurried work</h3>
-            <p>Good tattoos take time — in the drawing, in the session and in the healing. Tell us what you are imagining and we will talk honestly about what will work on skin, at your size and placement.</p>
+            <p>Good tattoos take time, in the drawing, in the session and in the healing. Tell us what you are imagining and we will talk honestly about what will work on skin, at your size and placement.</p>
             <a className="btn btn-outline" href={waLink('Hi Rudra Tattoos, I have an idea I would like to discuss.')} target="_blank" rel="noreferrer"><Icon name="chat" size={17} /> Discuss on WhatsApp</a>
           </div>
         </div>
@@ -150,7 +150,7 @@ function Site() {
             {[
               ['Day 1', 'Keep the wrap on as advised. Wash gently with clean hands, lukewarm water and mild soap, then pat dry.'],
               ['Days 2–3', 'Apply a thin layer of recommended ointment. Slight redness and tenderness are normal.'],
-              ['Week 1', 'Light flaking and itching begin — do not scratch or pick. Keep it moisturised and out of direct sun.'],
+              ['Week 1', 'Light flaking and itching begin, do not scratch or pick. Keep it moisturised and out of direct sun.'],
               ['Weeks 2–4', 'The surface settles and colour softens to its healed tone. Keep moisturising and use sunscreen once healed.'],
             ].map(([when, what]) => (
               <div className="tl-item" key={when}><strong>{when}</strong><p>{what}</p></div>
@@ -167,7 +167,7 @@ function Site() {
             <ul><li>Swimming, sauna and soaking baths</li><li>Scratching, picking or peeling</li><li>Direct sunlight and tanning</li><li>Heavy workouts on the tattooed area</li></ul>
           </div>
         </div>
-        <p className="fineprint">General guidance only — always follow the specific aftercare your artist gives you. If you notice spreading redness, swelling, heat or discharge, seek medical advice promptly.</p>
+        <p className="fineprint">General guidance only, always follow the specific aftercare your artist gives you. If you notice spreading redness, swelling, heat or discharge, seek medical advice promptly.</p>
       </section>
 
       <Booking presetStyle={presetStyle} />
@@ -179,7 +179,7 @@ function Site() {
           ['How much will my tattoo cost?', 'It depends on size, detail and placement. Starting prices above are illustrative; send an enquiry with your idea and we will confirm a clear quote before you commit.'],
           ['Do I need a reference photo?', 'It helps, but it is not required. Describe the idea in your own words and we will develop the design with you at consultation.'],
           ['Can you cover an old tattoo?', 'Often, yes. Share a clear, well-lit photo of the existing tattoo on WhatsApp and we will honestly assess what is possible.'],
-          ['How do I confirm my slot?', 'Send the booking enquiry — it opens in WhatsApp with your details ready. We reply there to confirm the design, quote and appointment time.'],
+          ['How do I confirm my slot?', 'Send the booking enquiry, it opens in WhatsApp with your details ready. We reply there to confirm the design, quote and appointment time.'],
           ['What should I do before my session?', 'Sleep well, eat beforehand, stay hydrated and avoid alcohol the day before. Wear clothing that gives easy access to the placement.'],
         ]} />
       </section>
@@ -203,7 +203,7 @@ function Site() {
           <div className="sheet lightbox" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
             <div className="sheet-grab" />
             <button className="sheet-x" onClick={() => setLightbox(null)} aria-label="Close"><Icon name="x" size={20} /></button>
-            <img className="sheet-img tall" src={img(lightbox.image)} alt={`${lightbox.title} — ${lightbox.style} tattoo`} />
+            <img className="sheet-img tall" src={img(lightbox.image)} alt={`${lightbox.title}, ${lightbox.style} tattoo`} />
             <h3>{lightbox.title}</h3>
             <div className="sheet-rows">
               <div className="rowline"><span>Style</span><strong>{lightbox.style}</strong></div>
@@ -296,7 +296,7 @@ function Booking({ presetStyle }) {
     <section className="section book" id="book">
       <p className="eyebrow">Booking enquiry</p>
       <h2>Tell us your idea</h2>
-      <p className="lede">Four quick steps. At the end, your enquiry opens in WhatsApp — ready to send to {WA_DISPLAY}.</p>
+      <p className="lede">Four quick steps. At the end, your enquiry opens in WhatsApp, ready to send to {WA_DISPLAY}.</p>
 
       {done ? (
         <div className="book-card done-card">
@@ -371,7 +371,7 @@ function Booking({ presetStyle }) {
               </div>
               <div className="field">
                 <label>Describe your idea</label>
-                <textarea rows="3" value={form.idea} onChange={(e) => set('idea', e.target.value)} placeholder="Theme, elements, meaning, reference style — anything that helps us picture it." />
+                <textarea rows="3" value={form.idea} onChange={(e) => set('idea', e.target.value)} placeholder="Theme, elements, meaning, reference style, anything that helps us picture it." />
               </div>
             </>
           )}

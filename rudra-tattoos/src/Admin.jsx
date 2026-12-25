@@ -71,7 +71,7 @@ export default function Admin() {
         </div>
         <a className="admin-view" href="#/">View site</a>
       </div>
-      <p className="admin-demo-note">Demo workspace — sample bookings and figures for preview. New website enquiries appear here automatically.</p>
+      <p className="admin-demo-note">Demo workspace, sample bookings and figures for preview. New website enquiries appear here automatically.</p>
 
       <nav className="admin-tabs" aria-label="Admin sections">
         {TABS.map((t) => (
@@ -151,7 +151,7 @@ export default function Admin() {
 
         {tab === 'services' && (
           <>
-            <p className="panel-note">Starting prices shown on the website. Edit a price or pause a service — changes save on this device.</p>
+            <p className="panel-note">Starting prices shown on the website. Edit a price or pause a service, changes save on this device.</p>
             {services.map((s) => (
               <article className="listcard static" key={s.id}>
                 <div className="svc-row">
@@ -221,7 +221,7 @@ export default function Admin() {
               ))}
               <div className="rowline"><span>Returning customers</span><strong>{Math.round((CUSTOMERS.filter((c) => c.visits > 1).length / CUSTOMERS.length) * 100)}%</strong></div>
               <div className="rowline"><span>Average booking value</span><strong>{fmtINR(Math.round(bookings.reduce((a, b) => a + (b.amount || 0), 0) / Math.max(bookings.length, 1)))}</strong></div>
-              <p className="panel-note">Demo insights from sample data — the live version would track real enquiries, sources and repeat visits.</p>
+              <p className="panel-note">Demo insights from sample data, the live version would track real enquiries, sources and repeat visits.</p>
             </section>
           </>
         )}

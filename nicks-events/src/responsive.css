@@ -1,4 +1,4 @@
-/* Nick's Events — mobile layout pattern from Luxe Nails demo (loaded last) */
+/* Nick's Events, mobile layout pattern from Luxe Nails demo (loaded last) */
 html,body{overflow-x:clip;max-width:100%} /* clip keeps sticky working on iPhone */
 *,*::before,*::after{min-width:0}
 img,svg,iframe{max-width:100%}

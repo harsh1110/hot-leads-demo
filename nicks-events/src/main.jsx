@@ -28,7 +28,7 @@ star:<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8L18.2 21 12 17.5 
 const Ic=({n,c})=><span className={"ic "+(c||"")}>{I[n]}</span>;
 const PKG_IMG={1:'images/royal-wedding.jpg',2:'images/intimate-wedding.jpg',3:'images/sangeet.jpg',4:'images/haldi-mehndi.jpg',5:'images/engagement.jpg',6:'images/birthday.jpg',7:'images/corporate.jpg',8:'images/baby-shower.jpg'};
 const seedPackages=[
-{id:1,name:'Royal Wedding',cat:'Wedding',price:299000,mrp:375000,guests:'300–800 guests',icon:'rings',tone:'gold',pop:1,desc:'Complete wedding planning — venue styling, mandap, catering coordination, entertainment and guest management.',inc:['Mandap & stage design','Catering coordination','DJ, dhol & entertainment','Guest & logistics desk']},
+{id:1,name:'Royal Wedding',cat:'Wedding',price:299000,mrp:375000,guests:'300–800 guests',icon:'rings',tone:'gold',pop:1,desc:'Complete wedding planning, venue styling, mandap, catering coordination, entertainment and guest management.',inc:['Mandap & stage design','Catering coordination','DJ, dhol & entertainment','Guest & logistics desk']},
 {id:2,name:'Intimate Wedding',cat:'Wedding',price:149000,mrp:185000,guests:'50–200 guests',icon:'heart',tone:'rose',desc:'A warm, elegant celebration for close family, styled beautifully without the stress.',inc:['Floral decor theme','Photography coordination','Family seating plan','On-day coordinator']},
 {id:3,name:'Sangeet Night',cat:'Celebration',price:79000,mrp:99000,guests:'100–400 guests',icon:'music',tone:'plum',pop:1,desc:'LED stage, choreography support, anchor and a dance floor your family will remember.',inc:['LED backdrop & stage','Anchor / emcee','DJ & sound setup','Family performance cues']},
 {id:4,name:'Haldi & Mehndi',cat:'Celebration',price:49000,mrp:62000,guests:'50–250 guests',icon:'flower',tone:'amber',desc:'Colourful daytime decor, dhol, mehndi artists and fun games for both families.',inc:['Yellow & floral theme','Mehndi artists','Dhol & folk singers','Games & props corner']},
@@ -37,7 +37,7 @@ const seedPackages=[
 {id:7,name:'Corporate Gala',cat:'Corporate',price:129000,mrp:159000,guests:'100–600 guests',icon:'brief',tone:'teal',desc:'Annual days, award nights and product launches with a polished, on-brand setup.',inc:['Branding & stage design','AV, lights & sound','Registration desk','Award ceremony flow']},
 {id:8,name:'Baby Shower',cat:'Celebration',price:19900,mrp:26000,guests:'30–120 guests',icon:'gift',tone:'teal',desc:'Soft pastel styling, sweet games and a photo corner for the mom-to-be.',inc:['Pastel theme decor','Photo corner','Games & host','Dessert table']}];
 const gallery=[['Royal Mandap Setup','images/royal-wedding.jpg'],['Sangeet Dance Night','images/sangeet.jpg'],['Haldi Morning Colours','images/haldi-mehndi.jpg'],['Reception Stage','images/engagement.jpg'],['Birthday Theme Decor','images/birthday.jpg'],['Evening Celebration','images/evening.jpg']];
-const reviews=[['Priya & Rohan',5,'Our wedding felt like a dream. The team handled everything, so we only had to enjoy our day with family.'],['Kajal M.',5,'Booked the sangeet package. Stage, anchor, DJ — everything ran on time and guests are still talking about it.'],['Amit S.',5,'They managed our company annual day end to end. Professional, calm and completely dependable.']];
+const reviews=[['Priya & Rohan',5,'Our wedding felt like a dream. The team handled everything, so we only had to enjoy our day with family.'],['Kajal M.',5,'Booked the sangeet package. Stage, anchor, DJ, everything ran on time and guests are still talking about it.'],['Amit S.',5,'They managed our company annual day end to end. Professional, calm and completely dependable.']];
 const NAMES=['Priya Shah','Rohan Mehta','Kajal Modi','Amit Shah','Neha Patel','Viral Desai','Simran Kaur','Harsh Trivedi','Meera Joshi','Divya Nair','Karan Bhatt','Anjali Rao','Rahul Verma','Sneha Kulkarni','Manav Shah','Isha Kapoor'];
 const seedEnquiries=Array.from({length:30},(_,i)=>{const p=seedPackages[i%8];const past=i>4;return{
  id:'ENQ'+(2001+i),name:NAMES[i%16],phone:'98'+String(20000000+i*137913).slice(0,8),pkg:p.name,type:p.cat,
@@ -57,7 +57,7 @@ function Site({packages,enquiries,setEnquiries,show}){
  const cats=['All',...new Set(packages.map(p=>p.cat))];const list=cat=='All'?packages:packages.filter(p=>p.cat==cat);
  const go=id=>e=>{setMenu(false);const el=document.getElementById(id);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'})}};
  return<div>
- <div className="top">✦ Wedding season dates fill fast — check your date today ✦ Demo prices are illustrative</div>
+ <div className="top">✦ Wedding season dates fill fast, check your date today ✦ Demo prices are illustrative</div>
  <header><a className="logo" href="#/" onClick={go('top')}><Ic n="spark"/> Nick's <span>Events</span></a>
  <nav className={'main-nav'+(menu?' open':'')}>
   <a href="#packages" onClick={go('packages')}>Packages</a><a href="#gallery" onClick={go('gallery')}>Gallery</a>
@@ -66,9 +66,9 @@ function Site({packages,enquiries,setEnquiries,show}){
  <div className="hact"><button className="btn small" onClick={()=>packages[0]&&setBook(packages[0])}><Ic n="cal"/> Plan My Event</button>
  <button className="burger" aria-label="Menu" onClick={()=>setMenu(!menu)}>{menu?<span className="burger-x">✕</span>:<Ic n="menu"/>}</button></div></header>
 
- <section className="hero" id="top"><div className="heroTxt"><p className="eyebrow">Weddings • Sangeet • Corporate — Ahmedabad</p>
+ <section className="hero" id="top"><div className="heroTxt"><p className="eyebrow">Weddings • Sangeet • Corporate, Ahmedabad</p>
  <h1>Your Celebration,<br/>Planned to <em>Perfection</em></h1>
- <p>From the first haldi to the last dance, Nick's Events plans and manages your celebration end to end — decor, catering coordination, entertainment and guests — so you can simply enjoy your day.</p>
+ <p>From the first haldi to the last dance, Nick's Events plans and manages your celebration end to end, decor, catering coordination, entertainment and guests, so you can simply enjoy your day.</p>
  <div className="heroBtns"><button className="btn big" onClick={()=>packages[0]&&setBook(packages[0])}><Ic n="cal"/> Check My Date</button>
  <a className="btn ghost big" href={waLink()} target="_blank" rel="noreferrer"><Ic n="chat"/> WhatsApp Us</a></div>
  <div className="stats"><div><b>8</b><span>Event Packages</span></div><div><b>End to End</b><span>Planning &amp; Execution</span></div><div><b>Ahmedabad</b><span>&amp; Nearby Venues</span></div></div></div>
@@ -77,8 +77,8 @@ function Site({packages,enquiries,setEnquiries,show}){
 
  <section className="perks">{[['shield','One Team, Zero Stress','Decor to dinner, one point of contact'],['spark','Custom Themes','Designed around your story & budget'],['users','Guest Management','Seating, hospitality & logistics handled'],['clock','On-Time Execution','Minute-by-minute event flow plan']].map(p=><div key={p[1]}><Ic n={p[0]}/><b>{p[1]}</b><span>{p[2]}</span></div>)}</section>
 
- <section id="packages" className="sec"><p className="eyebrow center">— Event Packages —</p><h2>Packages for Every Celebration</h2>
- <p className="sub">Demo prices are illustrative. Your final quote depends on venue, guest count and the theme you choose — confirmed after a free consultation call.</p>
+ <section id="packages" className="sec"><p className="eyebrow center">Event Packages</p><h2>Packages for Every Celebration</h2>
+ <p className="sub">Demo prices are illustrative. Your final quote depends on venue, guest count and the theme you choose, confirmed after a free consultation call.</p>
  <div className="chips">{cats.map(c=><button key={c} className={cat==c?'on':''} onClick={()=>setCat(c)}>{c}</button>)}</div>
  <div className="grid">{list.map(p=><article className="card" key={p.id}><div className="cardImg"><img src={p.img||PKG_IMG[p.id]} alt={p.name}/>
  {p.pop&&<span className="badge">Most Booked</span>}{p.mrp>p.price&&<span className="off">{Math.round((1-p.price/p.mrp)*100)}% OFF</span>}</div>
@@ -88,11 +88,11 @@ function Site({packages,enquiries,setEnquiries,show}){
  <div className="priceRow"><div><span className="from">from</span> <b>{inr(p.price)}</b> {p.mrp>p.price&&<s>{inr(p.mrp)}</s>}</div>
  <button className="btn small" onClick={()=>setBook(p)}>Enquire</button></div></div></article>)}</div></section>
 
- <section id="gallery" className="sec alt"><p className="eyebrow center">— Gallery —</p><h2>Celebrations We Love to Create</h2>
- <p className="sub">A glimpse of the celebrations we love to create — royal mandaps, sangeet nights, haldi colours and more.</p>
+ <section id="gallery" className="sec alt"><p className="eyebrow center">Gallery</p><h2>Celebrations We Love to Create</h2>
+ <p className="sub">A glimpse of the celebrations we love to create, royal mandaps, sangeet nights, haldi colours and more.</p>
  <div className="gal">{gallery.map(g=><figure key={g[0]}><img src={g[1]} alt={g[0]} loading="lazy"/><figcaption>{g[0]}</figcaption></figure>)}</div></section>
 
- <section id="how" className="sec"><p className="eyebrow center">— How It Works —</p><h2>From Enquiry to Celebration</h2>
+ <section id="how" className="sec"><p className="eyebrow center">How It Works</p><h2>From Enquiry to Celebration</h2>
  <div className="grid3 steps">{[['1','Send an Enquiry','Pick a package, share your date and guest count in under a minute.'],['2','Free Consultation','We call you, understand your theme and budget, and share a clear quote.'],['3','Relax & Celebrate','Our team executes everything on the day. You just enjoy with your family.']].map(s=>
  <div className="review step" key={s[0]}><span className="stepNo">{s[0]}</span><b>{s[1]}</b><p>{s[2]}</p></div>)}</div>
  <div className="offer"><div><p className="eyebrow">Limited Dates</p><h2>Planning a Wedding This Season?</h2>
@@ -100,19 +100,19 @@ function Site({packages,enquiries,setEnquiries,show}){
  <button className="btn big light" onClick={()=>packages[0]&&setBook(packages[0])}>Check Date Availability</button></div>
  <img src="images/evening.jpg" alt="Evening wedding celebration under string lights" loading="lazy"/></div></section>
 
- <section id="reviews" className="sec alt"><p className="eyebrow center">— Reviews —</p><h2>What Families Say</h2>
+ <section id="reviews" className="sec alt"><p className="eyebrow center">Reviews</p><h2>What Families Say</h2>
  <p className="sub">Sample reviews shown for this demo.</p>
  <div className="grid3">{reviews.map(r=><div className="review" key={r[0]}><div className="stars">{'★'.repeat(r[1])}</div><p>“{r[2]}”</p><b>{r[0]}</b></div>)}</div></section>
 
  <section id="contact" className="sec visit"><div><p className="eyebrow">Contact</p><h2>Let's Plan Your Day</h2>
  <p><Ic n="pin"/> Nick's Events, Ahmedabad, Gujarat</p>
  <p><Ic n="phone"/> Call / WhatsApp: <a className="tel" href={'tel:+91'+PHONE}>+91 97247 49009</a></p>
- <p>Tell us your event type, date and guest count — we will reply with availability and a package quote.</p>
+ <p>Tell us your event type, date and guest count, we will reply with availability and a package quote.</p>
  <div className="heroBtns"><a className="btn big" href={waLink()} target="_blank" rel="noreferrer"><Ic n="chat"/> Chat on WhatsApp</a>
  <button className="btn ghost big" onClick={()=>packages[0]&&setBook(packages[0])}><Ic n="cal"/> Send Enquiry</button></div></div>
  <img src="images/hero.jpg" alt="Wedding mandap celebration" loading="lazy"/></section>
 
- <footer><b>Nick's Events</b><span>Weddings • Sangeet • Birthdays • Corporate — Ahmedabad</span>
+ <footer><b>Nick's Events</b><span>Weddings • Sangeet • Birthdays • Corporate, Ahmedabad</span>
  <a href={'tel:+91'+PHONE}>+91 97247 49009</a><a href="#/admin">Admin Panel Demo →</a><small>Demo website • Prices illustrative</small></footer>
  <a className="waFloat" href={waLink()} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Ic n="chat"/></a>
  <nav className="mobNav"><a href="#/" onClick={go('top')}><Ic n="home"/>Home</a><a href="#packages" onClick={go('packages')}><Ic n="gift"/>Packages</a>
@@ -131,7 +131,7 @@ function EnquiryModal({p,packages,close,done}){
   done({id:'ENQ'+Math.floor(1000+Math.random()*9000),name:name.trim(),phone,pkg:cur.name,type:cur.cat,date,guests:+guests,budget,value:cur.price,status:'New',created:new Date().toISOString().slice(0,10),notes})};
  return<div className="overlay" onClick={close}><div className="modal" onClick={e=>e.stopPropagation()}><button className="x" onClick={close}>×</button>
  <h3><Ic n="cal"/> Plan Your Event</h3><div className="stepDots"><i className={step>=1?'on':''}/><i className={step>=2?'on':''}/></div>
- {step==1?<><label>Event Type / Package</label><select value={sel} onChange={e=>setSel(+e.target.value)}>{packages.map(x=><option key={x.id} value={x.id}>{x.name} — from {inr(x.price)}</option>)}</select>
+ {step==1?<><label>Event Type / Package</label><select value={sel} onChange={e=>setSel(+e.target.value)}>{packages.map(x=><option key={x.id} value={x.id}>{x.name}, from {inr(x.price)}</option>)}</select>
  <label>Event Date</label><input type="date" value={date} min={new Date().toISOString().slice(0,10)} onChange={e=>setDate(e.target.value)}/>
  <label>Expected Guests</label><div className="slots">{[50,100,200,300,500,800].map(g=><button key={g} className={guests==g?'on':''} onClick={()=>setGuests(g)}>{g}</button>)}</div>
  <input type="number" min="10" value={guests} onChange={e=>setGuests(e.target.value)} aria-label="Guest count"/>
@@ -182,9 +182,9 @@ function Admin({enquiries,setEnquiries,packages,setPackages,show}){
  <button onClick={()=>{setPackages(packages.filter(x=>x.id!=p.id));show('Package deleted')}}>Delete</button></span></div></div>)}
  <p className="note">Change a price here and it updates on the website instantly.</p></div>}
  {tab=='Customers'&&<div className="panel">{customers.map(c=><div className="row" key={c.name}><div className="lv"><span>Customer</span><b>{c.name}</b></div>
- <div className="lv"><span>Phone</span><b>{c.phone||'—'}</b></div><div className="lv"><span>Enquiries</span><b>{c.n}{c.n>1?' ★ Repeat':''}</b></div>
+ <div className="lv"><span>Phone</span><b>{c.phone||'-'}</b></div><div className="lv"><span>Enquiries</span><b>{c.n}{c.n>1?' ★ Repeat':''}</b></div>
  <div className="lv"><span>Total Spent</span><b>{inr(c.spent)}</b></div></div>)}</div>}
- {tab=='Insights'&&<><div className="panel"><h3>Best Selling Package</h3><p className="big2">{top[0].name} — {inr(top[0].rev)} completed revenue</p>
+ {tab=='Insights'&&<><div className="panel"><h3>Best Selling Package</h3><p className="big2">{top[0].name}, {inr(top[0].rev)} completed revenue</p>
  <h3>Enquiry Conversion</h3><p className="big2">{Math.round(enquiries.filter(e=>['Confirmed','Completed'].includes(e.status)).length/Math.max(enquiries.length,1)*100)}% of enquiries become confirmed events</p>
  <h3>Repeat Customer Rate</h3><p className="big2">{Math.round(customers.filter(c=>c.n>1).length/Math.max(customers.length,1)*100)}% of customers enquire again</p></div>
  <div className="panel grow"><h3>How This Website Helps Your Business Grow</h3><div className="grid3">{[['24×7 Enquiries','Families can check packages and send their date any time, even at night.'],['No Lost Leads','Every enquiry lands in one dashboard with date, guests and budget.'],['Faster Follow-Up','See new enquiries instantly and call back before competitors do.'],['Premium Trust','Packages, gallery and reviews make families confident to book you.'],['Better Pricing','A professional website supports premium package pricing.'],['Data-Backed Decisions','Charts show which packages sell most, so you promote what works.']].map(g=><div key={g[0]}><Ic n="spark"/><b>{g[0]}</b><p>{g[1]}</p></div>)}</div></div></>}

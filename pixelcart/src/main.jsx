@@ -5,6 +5,11 @@ import './style.css'
 /* TODO (Boss): replace with the real client WhatsApp number, e.g. '919876543210'.
    Until then, enquiries go to Instagram DM @pixelcart.web so nothing is broken. */
 const WHATSAPP_NUMBER = ''
+/* Enquiries are stored in the PixelCart Enquiries Google Sheet through a
+   Google Apps Script web app endpoint (see pixelcart/enquiry-apps-script.gs
+   in this repo for the one-time deploy steps). Paste the deployed web app
+   URL here to switch direct Sheet storage on. */
+const ENQUIRY_ENDPOINT = ''
 const INSTAGRAM = 'https://www.instagram.com/pixelcart.web/'
 
 const Icon = ({d, size=22}) => (
@@ -28,43 +33,39 @@ const icons = {
 }
 
 const services = [
-  {icon:'store', title:'Business Website', text:'A premium home for your business on Google — services, photos, prices, location and one-tap enquiry, designed to turn visitors into customers.', tags:['Showcase','Services','Google-ready']},
+  {icon:'store', title:'Business Website', text:'A premium home for your business on Google, services, photos, prices, location and one-tap enquiry, designed to turn visitors into customers.', tags:['Showcase','Services','Google-ready']},
   {icon:'cart', title:'Online Store', text:'Your full catalogue with cart, checkout and orders in one place. Customers browse, add to cart and order without waiting for a reply.', tags:['Catalogue','Cart & checkout','Orders']},
-  {icon:'calendar', title:'Booking Website', text:'Appointments, classes, tables or event enquiries — customers pick a slot and book in under a minute, day or night.', tags:['Appointments','Trials','Enquiries']},
-  {icon:'app', title:'Custom App', text:'A mobile app built around your exact workflow — for customers, your team, or both. No template limits, no compromises.', tags:['Android & iOS','Custom flows','Notifications']},
+  {icon:'calendar', title:'Booking Website', text:'Appointments, classes, tables or event enquiries, customers pick a slot and book in under a minute, day or night.', tags:['Appointments','Trials','Enquiries']},
+  {icon:'app', title:'Custom App', text:'A mobile app built around your exact workflow, for customers, your team, or both. No template limits, no compromises.', tags:['Android & iOS','Custom flows','Notifications']},
   {icon:'code', title:'Custom Web App', text:'Portals, dashboards and internal tools that replace spreadsheets and manual follow-ups with one clean system.', tags:['Portals','Dashboards','Automation']},
-  {icon:'panel', title:'Admin Panel & Care', text:'Every PixelCart site comes with a simple phone-friendly admin panel, so you update products, prices and bookings yourself — no developer needed.', tags:['Phone-first admin','Easy updates','Support']},
+  {icon:'panel', title:'Admin Panel & Care', text:'Every PixelCart site comes with a simple phone-friendly admin panel, so you update products, prices and bookings yourself, no developer needed.', tags:['Phone-first admin','Easy updates','Support']},
 ]
 
 const work = [
-  {img:'images/work-madhuram.jpg', name:'Madhuram', type:'Online Store', text:'Kitchenware & crockery store with catalogue, cart, checkout and a full admin panel.', url:'https://demo.balkrishnainfotech.com/madhuram/', cat:'Store'},
-  {img:'images/work-label.jpg', name:'Label Ayura', type:'Online Store', text:'Ethnic-wear store with sizes, wishlist, checkout and order management.', url:'https://demo.balkrishnainfotech.com/label-ayura/', cat:'Store'},
-  {img:'images/work-bhavika.jpg', name:'Bhavika Makeup Studio', type:'Booking + Academy', text:'Bridal services, academy courses and appointment booking in one premium site.', url:'https://demo.balkrishnainfotech.com/bhavika-makeup-studio/', cat:'Booking'},
-  {img:'images/work-nicks.jpg', name:"Nick's Events", type:'Event Enquiries', text:'Event packages with a guided enquiry flow that lands ready-to-call leads.', url:'https://demo.balkrishnainfotech.com/nicks-events/', cat:'Booking'},
-  {img:'images/work-jahnavi.jpg', name:'Jahnavi Dance Classes', type:'Booking Website', text:'Class catalogue with free-trial booking and WhatsApp confirmation summary.', url:'https://demo.balkrishnainfotech.com/jahnavi-dance-classes/', cat:'Booking'},
-  {img:'images/work-prince.jpg', name:'Prince Photography', type:'Packages + Estimate', text:'Wedding packages, gallery and a live estimate builder for instant clarity.', url:'https://demo.balkrishnainfotech.com/prince-photography/', cat:'Website'},
+  {img:'images/work-jalaram.jpg', name:'Jalaram Selection', type:'Online Store', text:'Premium saree store with full catalogue, cart, checkout and a detailed admin panel the owner runs from a phone.', url:'https://harsh1110.github.io/jalaram-selection/', cat:'Store'},
+  {img:'images/work-luxe.jpg', name:'Luxe Nails Studio', type:'Booking Website', text:'Nail studio site with services, online booking flow and a phone-friendly admin panel for appointments.', url:'https://harsh1110.github.io/nail-art-demo/', cat:'Booking'},
 ]
 
 const steps = [
-  {n:'01', title:'See your demo first', text:'We design a free concept homepage for your actual business — your name, your services, your style. You see it before you commit to anything.'},
+  {n:'01', title:'See your demo first', text:'We design a free concept homepage for your actual business, your name, your services, your style. You see it before you commit to anything.'},
   {n:'02', title:'We shape it together', text:'A short call to finalise pages, features and content. You approve the design before we build the full site.'},
-  {n:'03', title:'We build it properly', text:'Real development, not a template — fast, mobile-first, with your admin panel, payments or booking wired in as needed.'},
+  {n:'03', title:'We build it properly', text:'Real development, not a template, fast, mobile-first, with your admin panel, payments or booking wired in as needed.'},
   {n:'04', title:'Launch & grow', text:'Your site goes live on your domain. We show you the admin panel on your phone and stay around for support as orders come in.'},
 ]
 
 const plans = [
   {name:'Launch', for:'For businesses getting online for the first time', points:['Premium business website','Services, gallery & enquiry','WhatsApp chat button','Google Maps & Instagram linked','Phone-friendly admin panel'], cta:'Start with Launch'},
   {name:'Store', for:'For businesses ready to sell or take bookings online', points:['Everything in Launch','Full catalogue or booking system','Cart, checkout & payments','Orders & bookings dashboard','Offers, wishlist & customer accounts'], cta:'Start with Store', hot:true},
-  {name:'Custom', for:'For bigger ideas — apps, portals & platforms', points:['Custom web or mobile app','Built around your exact workflow','Admin, roles & reports','Third-party integrations','Priority support'], cta:'Discuss Custom'},
+  {name:'Custom', for:'For bigger ideas, apps, portals & platforms', points:['Custom web or mobile app','Built around your exact workflow','Admin, roles & reports','Third-party integrations','Priority support'], cta:'Discuss Custom'},
 ]
 
 const faqs = [
-  {q:'What does the free demo include?', a:'A concept homepage designed for your business — your name, services and style — so you can see exactly how your website could look before deciding. It costs nothing and there is no obligation.'},
-  {q:'How long does a website take?', a:'Most business websites and stores are ready in about 2–3 weeks once content is finalised. Custom apps depend on scope — we agree a clear timeline before starting.'},
-  {q:'Can I update products and prices myself?', a:'Yes. Every site includes a simple admin panel designed for your phone. Add products, change prices, see orders and bookings — no technical knowledge needed, and we walk you through it.'},
+  {q:'What does the free demo include?', a:'A concept homepage designed for your business, your name, services and style, so you can see exactly how your website could look before deciding. It costs nothing and there is no obligation.'},
+  {q:'How long does a website take?', a:'Most business websites and stores are ready in about 2–3 weeks once content is finalised. Custom apps depend on scope, we agree a clear timeline before starting.'},
+  {q:'Can I update products and prices myself?', a:'Yes. Every site includes a simple admin panel designed for your phone. Add products, change prices, see orders and bookings, no technical knowledge needed, and we walk you through it.'},
   {q:'What do I need to provide?', a:'Your business details, services or product list, and photos if you have them. If you do not have photos or content ready, we help you plan what is needed.'},
-  {q:'How is pricing decided?', a:'Pricing depends on scope — a showcase site, a store with payments, and a custom app are very different builds. Tell us what you need and we give one clear quotation before any work begins. No hidden charges.'},
-  {q:'Do you work outside Ahmedabad?', a:'Yes. We are based in Ahmedabad and work with businesses anywhere — everything from demo to launch happens over calls and WhatsApp.'},
+  {q:'How is pricing decided?', a:'Pricing depends on scope, a showcase site, a store with payments, and a custom app are very different builds. Tell us what you need and we give one clear quotation before any work begins. No hidden charges.'},
+  {q:'Do you work outside Ahmedabad?', a:'Yes. We are based in Ahmedabad and work with businesses anywhere, everything from demo to launch happens over calls and WhatsApp.'},
 ]
 
 const niches = ['Salons & Studios','Boutiques','Cafés & Bakeries','Jewellers','Event Planners','Clinics','Photographers','Dance & Fitness','Home Decor','Gift Stores','Tattoo Studios','Restaurants']
@@ -73,7 +74,10 @@ function App(){
   const [menu,setMenu]=useState(false)
   const [filter,setFilter]=useState('All')
   const [openFaq,setOpenFaq]=useState(0)
-  const [form,setForm]=useState({name:'',business:'',type:'Salon / Studio',need:'Business Website'})
+  const [form,setForm]=useState({name:'',phone:'',business:'',type:'Salon / Studio',need:'Business Website'})
+  const [sending,setSending]=useState(false)
+  const [sent,setSent]=useState(false)
+  const [sendError,setSendError]=useState('')
   const [copied,setCopied]=useState(false)
 
   const shown = filter==='All' ? work : work.filter(w=>w.cat===filter)
@@ -88,6 +92,20 @@ function App(){
 
   const copyMsg = async()=>{
     try{ await navigator.clipboard.writeText(message); setCopied(true); setTimeout(()=>setCopied(false),2200) }catch(e){}
+  }
+  const submitEnquiry = async(e)=>{
+    e.preventDefault()
+    if(sending) return
+    setSendError('')
+    if(!form.name.trim() || !form.phone.trim()){ setSendError('Please add your name and phone number so we can reach you.'); return }
+    if(!ENQUIRY_ENDPOINT){ setSendError('Direct sending is being set up. Please copy the message below and send it on Instagram DM for now.'); return }
+    setSending(true)
+    try{
+      const body = new URLSearchParams({name:form.name,phone:form.phone,business:form.business,type:form.type,need:form.need,message:message,source:'PixelCart website'})
+      await fetch(ENQUIRY_ENDPOINT,{method:'POST',mode:'no-cors',body})
+      setSent(true)
+    }catch(err){ setSendError('Could not send right now. Please copy the message and send it on Instagram DM.') }
+    setSending(false)
   }
   const go = (id)=>{ setMenu(false); document.getElementById(id)?.scrollIntoView({behavior:'smooth'}) }
 
@@ -115,7 +133,7 @@ function App(){
         <div className="hero-copy">
           <p className="eyebrow"><Icon d={icons.spark} size={16}/> Websites &amp; Apps · Ahmedabad</p>
           <h1>Your business,<br/><span className="grad">beautifully online.</span></h1>
-          <p className="lead">PixelCart builds premium websites, online stores and booking experiences for local businesses — designed around how your customers actually buy, book and enquire.</p>
+          <p className="lead">PixelCart builds premium websites, online stores and booking experiences for local businesses, designed around how your customers actually buy, book and enquire.</p>
           <div className="hero-actions">
             <button className="btn primary" onClick={()=>go('contact')}>Get my free demo <Icon d={icons.arrow} size={18}/></button>
             <button className="btn ghost" onClick={()=>go('work')}>See live work</button>
@@ -127,7 +145,7 @@ function App(){
           </ul>
         </div>
         <div className="hero-visual">
-          <div className="logo-card"><img src="images/logo.jpg" alt="PixelCart — pixel shopping bag logo"/></div>
+          <div className="logo-card"><img src="images/logo.jpg" alt="PixelCart, pixel shopping bag logo"/></div>
           <div className="float-card fc1"><Icon d={icons.cart} size={18}/><div><b>New order received</b><small>Your store, open 24×7</small></div></div>
           <div className="float-card fc2"><Icon d={icons.calendar} size={18}/><div><b>Booking confirmed</b><small>Customers book themselves in</small></div></div>
         </div>
@@ -138,7 +156,7 @@ function App(){
       <section id="services" className="section">
         <p className="eyebrow center">What we build</p>
         <h2>Everything your business needs to <span className="grad">sell online</span></h2>
-        <p className="sub">One team for your website, store, bookings and app — designed as one premium experience, not stitched-together templates.</p>
+        <p className="sub">One team for your website, store, bookings and app, designed as one premium experience, not stitched-together templates.</p>
         <div className="grid services">
           {services.map(s=>(
             <article className="card" key={s.title}>
@@ -154,15 +172,15 @@ function App(){
         <div className="why-copy">
           <p className="eyebrow">Why PixelCart</p>
           <h2>See it first.<br/><span className="grad">Then decide.</span></h2>
-          <p className="sub left">Most agencies ask you to pay first and imagine the result. We do the opposite — we design a concept for your actual business first, so you judge real work, not promises.</p>
+          <p className="sub left">Most agencies ask you to pay first and imagine the result. We do the opposite, we design a concept for your actual business first, so you judge real work, not promises.</p>
           <button className="btn primary" onClick={()=>go('contact')}>Request my free concept <Icon d={icons.arrow} size={18}/></button>
         </div>
         <div className="why-list">
           {[
-            ['spark','Designed for your business','Your colours, your services, your customers — never a copy-paste template with your name swapped in.'],
+            ['spark','Designed for your business','Your colours, your services, your customers, never a copy-paste template with your name swapped in.'],
             ['bolt','Fast on every phone','Most of your customers are on mobile. Every PixelCart site is built phone-first and loads in a blink.'],
             ['panel','You stay in control','Update products, prices and bookings from a simple admin panel on your own phone, anytime.'],
-            ['shield','Clear pricing, real support','One quotation before we start, agreed timelines, and a team that answers after launch — not just before payment.'],
+            ['shield','Clear pricing, real support','One quotation before we start, agreed timelines, and a team that answers after launch, not just before payment.'],
           ].map(([ic,t,d])=>(
             <div className="why-item" key={t}><div className="card-icon small"><Icon d={icons[ic]} size={20}/></div><div><h3>{t}</h3><p>{d}</p></div></div>
           ))}
@@ -172,9 +190,9 @@ function App(){
       <section id="work" className="section">
         <p className="eyebrow center">Live concepts &amp; builds</p>
         <h2>Tap in. <span className="grad">This is the standard.</span></h2>
-        <p className="sub">Real, working websites we have designed for local businesses — open any of them and try the store, booking and admin flows yourself.</p>
+        <p className="sub">Real, working websites we have designed for local businesses, open any of them and try the store, booking and admin flows yourself.</p>
         <div className="filters">
-          {['All','Store','Booking','Website'].map(f=><button key={f} className={filter===f?'active':''} onClick={()=>setFilter(f)}>{f}</button>)}
+          {['All','Store','Booking'].map(f=><button key={f} className={filter===f?'active':''} onClick={()=>setFilter(f)}>{f}</button>)}
         </div>
         <div className="grid work-grid">
           {shown.map(w=>(
@@ -199,7 +217,7 @@ function App(){
       <section id="pricing" className="section">
         <p className="eyebrow center">Pricing</p>
         <h2>Pick your starting point. <span className="grad">We quote exactly.</span></h2>
-        <p className="sub">Every business is different, so we do not hide behind fixed packages. Choose a direction, tell us about your business, and get one clear quotation — before any commitment.</p>
+        <p className="sub">Every business is different, so we do not hide behind fixed packages. Choose a direction, tell us about your business, and get one clear quotation, before any commitment.</p>
         <div className="grid plans">
           {plans.map(p=>(
             <article className={p.hot?'plan hot':'plan'} key={p.name}>
@@ -231,7 +249,7 @@ function App(){
           <div className="contact-copy">
             <img className="contact-logo" src="images/logo.jpg" alt="PixelCart logo"/>
             <h2>Let us design your<br/><span className="grad">free demo concept.</span></h2>
-            <p>Tell us a little about your business. We will design a concept homepage for it and share it with you — free, and with no obligation to continue.</p>
+            <p>Tell us a little about your business. We will design a concept homepage for it and share it with you, free, and with no obligation to continue.</p>
             <ul className="hero-points">
               <li><Icon d={icons.check} size={16}/> Designed for your actual business</li>
               <li><Icon d={icons.check} size={16}/> Clear quotation with the demo</li>
@@ -239,8 +257,9 @@ function App(){
             </ul>
             <a className="insta-link" href={INSTAGRAM} target="_blank" rel="noreferrer">@pixelcart.web on Instagram <Icon d={icons.arrow} size={16}/></a>
           </div>
-          <form className="enquiry" onSubmit={e=>e.preventDefault()}>
+          <form className="enquiry" onSubmit={submitEnquiry}>
             <label>Your name<input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="e.g. Priya Shah"/></label>
+            <label>Phone / WhatsApp<input value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} placeholder="e.g. 98765 43210" inputMode="tel"/></label>
             <label>Business name<input value={form.business} onChange={e=>setForm({...form,business:e.target.value})} placeholder="e.g. Glow Studio"/></label>
             <label>Business type
               <select value={form.type} onChange={e=>setForm({...form,type:e.target.value})}>
@@ -249,11 +268,15 @@ function App(){
             </label>
             <label>I need
               <select value={form.need} onChange={e=>setForm({...form,need:e.target.value})}>
-                {['Business Website','Online Store / Booking','Custom App','Not sure — advise me'].map(t=><option key={t}>{t}</option>)}
+                {['Business Website','Online Store / Booking','Custom App','Not sure, advise me'].map(t=><option key={t}>{t}</option>)}
               </select>
             </label>
             <div className="msg-preview">{message}</div>
-            <a className="btn primary full" href={enquiryHref} target="_blank" rel="noreferrer">{WHATSAPP_NUMBER?'Send on WhatsApp':'Send via Instagram DM'} <Icon d={icons.arrow} size={18}/></a>
+            {sent
+              ? <div className="msg-preview" role="status">Thank you, your enquiry is saved. We will contact you shortly with your free demo concept.</div>
+              : <button type="submit" className="btn primary full" disabled={sending}>{sending?'Sending...':'Send enquiry'} <Icon d={icons.arrow} size={18}/></button>}
+            {sendError && <div className="msg-preview" role="alert">{sendError}</div>}
+            <a className="btn ghost full" href={enquiryHref} target="_blank" rel="noreferrer">{WHATSAPP_NUMBER?'Send on WhatsApp instead':'Send via Instagram DM instead'}</a>
             <button type="button" className="btn ghost full" onClick={copyMsg}>{copied?'Message copied ✓':'Copy message instead'}</button>
           </form>
         </div>
