@@ -1,6 +1,7 @@
 import React, {useMemo, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import './style.css'
+import {Store,ShoppingCart,CalendarCheck,Smartphone,CodeXml,LayoutDashboard,Sparkles,Check,ArrowRight,MessageCircle,ShieldCheck,Zap,Heart,Menu,X,Plus,Minus,AtSign} from 'lucide-react'
 
 /* TODO (Boss): replace with the real client WhatsApp number, e.g. '919876543210'.
    Until then, enquiries go to Instagram DM @pixelcart.web so nothing is broken. */
@@ -11,25 +12,9 @@ const WHATSAPP_NUMBER = ''
 const ENQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycby4f38cEyUnuEHtEw4RsDcu0JTws8AfiW_d1yK45INcGRxvNNif-6qUXiA5ezWCOL76dw/exec'
 const INSTAGRAM = 'https://www.instagram.com/pixelcart.web/'
 
-const Icon = ({d, size=22}) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d}/></svg>
-)
-const icons = {
-  store:'M4 7l1.5-3h13L20 7M4 7v13h16V7M4 7h16M9 20v-6h6v6',
-  cart:'M3 4h2l2.4 12.2A2 2 0 0 0 9.4 18h8.9a2 2 0 0 0 2-1.6L22 8H6M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm11 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
-  calendar:'M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',
-  app:'M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2',
-  code:'M8 6l-6 6 6 6M16 6l6 6-6 6',
-  panel:'M4 4h16v16H4zM4 9h16M9 9v11M13 14h4M13 17h4',
-  spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z',
-  phone:'M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2',
-  chat:'M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5zM8.5 11h.01M12 11h.01M15.5 11h.01',
-  check:'M4 12.5l5 5L20 6.5',
-  arrow:'M4 12h15M13 6l6 6-6 6',
-  shield:'M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3zM9 12l2 2 4-4',
-  bolt:'M13 2L4 14h6l-1 8 9-12h-6l1-8z',
-  heart:'M12 20.5C6 16.5 3 13.3 3 9.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 9 3.6c0 3.7-3 6.9-9 10.9z',
-}
+/* Icons: Lucide (free, ISC licence), one consistent set, stroke width 2 everywhere. */
+const icons = {store:Store,cart:ShoppingCart,calendar:CalendarCheck,app:Smartphone,code:CodeXml,panel:LayoutDashboard,spark:Sparkles,phone:Smartphone,chat:MessageCircle,check:Check,arrow:ArrowRight,shield:ShieldCheck,bolt:Zap,heart:Heart}
+const Icon = ({d:Comp, size=22}) => <Comp size={size} strokeWidth={2} aria-hidden="true"/>
 
 const services = [
   {icon:'store', title:'Business Website', text:'A premium home for your business on Google, services, photos, prices, location and one-tap enquiry, designed to turn visitors into customers.', tags:['Showcase','Services','Google-ready']},
@@ -114,7 +99,7 @@ function App(){
 
       <header className="nav">
         <a className="brand" href="#" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}}>
-          <img src="images/logo.jpg" alt="PixelCart logo"/>
+          <img src="images/logo.png" alt="PixelCart logo"/>
           <span>Pixel<b>Cart</b></span>
         </a>
         <nav className={menu?'links open':'links'}>
@@ -125,7 +110,7 @@ function App(){
           <button onClick={()=>go('faq')}>FAQ</button>
           <a className="nav-cta" href={INSTAGRAM} target="_blank" rel="noreferrer">DM on Instagram</a>
         </nav>
-        <button className="burger" aria-label="Menu" onClick={()=>setMenu(!menu)}><span/><span/><span/></button>
+        <button className="burger" aria-label="Menu" onClick={()=>setMenu(!menu)}>{menu?<X size={24} strokeWidth={2}/>:<Menu size={24} strokeWidth={2}/>}</button>
       </header>
 
       <section className="hero">
@@ -144,13 +129,13 @@ function App(){
           </ul>
         </div>
         <div className="hero-visual">
-          <div className="logo-card"><img src="images/logo.jpg" alt="PixelCart, pixel shopping bag logo"/></div>
+          <div className="logo-card"><img src="images/logo.png" alt="PixelCart, pixel shopping bag logo"/></div>
           <div className="float-card fc1"><Icon d={icons.cart} size={18}/><div><b>New order received</b><small>Your store, open 24×7</small></div></div>
           <div className="float-card fc2"><Icon d={icons.calendar} size={18}/><div><b>Booking confirmed</b><small>Customers book themselves in</small></div></div>
         </div>
       </section>
 
-      <div className="marquee" aria-hidden="true"><div className="track">{[...niches,...niches].map((n,i)=><span key={i}>{n}<i>◆</i></span>)}</div></div>
+      <div className="marquee" aria-hidden="true"><div className="track">{[...niches,...niches].map((n,i)=><span key={i}>{n}<Sparkles size={13} strokeWidth={2}/></span>)}</div></div>
 
       <section id="services" className="section">
         <p className="eyebrow center">What we build</p>
@@ -236,7 +221,7 @@ function App(){
         <div className="faqs">
           {faqs.map((f,i)=>(
             <div className={openFaq===i?'faq open':'faq'} key={f.q}>
-              <button onClick={()=>setOpenFaq(openFaq===i?-1:i)} aria-expanded={openFaq===i}>{f.q}<span>{openFaq===i?'−':'+'}</span></button>
+              <button onClick={()=>setOpenFaq(openFaq===i?-1:i)} aria-expanded={openFaq===i}>{f.q}<span>{openFaq===i?<Minus size={20} strokeWidth={2}/>:<Plus size={20} strokeWidth={2}/>}</span></button>
               {openFaq===i && <p>{f.a}</p>}
             </div>
           ))}
@@ -246,7 +231,7 @@ function App(){
       <section id="contact" className="section">
         <div className="contact-card">
           <div className="contact-copy">
-            <img className="contact-logo" src="images/logo.jpg" alt="PixelCart logo"/>
+            <img className="contact-logo" src="images/logo.png" alt="PixelCart logo"/>
             <h2>Let us design your<br/><span className="grad">free demo concept.</span></h2>
             <p>Tell us a little about your business. We will design a concept homepage for it and share it with you, free, and with no obligation to continue.</p>
             <ul className="hero-points">
@@ -254,7 +239,7 @@ function App(){
               <li><Icon d={icons.check} size={16}/> Clear quotation with the demo</li>
               <li><Icon d={icons.heart} size={16}/> Ahmedabad based, working everywhere</li>
             </ul>
-            <a className="insta-link" href={INSTAGRAM} target="_blank" rel="noreferrer">@pixelcart.web on Instagram <Icon d={icons.arrow} size={16}/></a>
+            <a className="insta-link" href={INSTAGRAM} target="_blank" rel="noreferrer"><AtSign size={17} strokeWidth={2}/> @pixelcart.web on Instagram <Icon d={icons.arrow} size={16}/></a>
           </div>
           <form className="enquiry" onSubmit={submitEnquiry}>
             <label>Your name<input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="e.g. Priya Shah"/></label>
@@ -276,13 +261,13 @@ function App(){
               : <button type="submit" className="btn primary full" disabled={sending}>{sending?'Sending...':'Send enquiry'} <Icon d={icons.arrow} size={18}/></button>}
             {sendError && <div className="msg-preview" role="alert">{sendError}</div>}
             <a className="btn ghost full" href={enquiryHref} target="_blank" rel="noreferrer">{WHATSAPP_NUMBER?'Send on WhatsApp instead':'Send via Instagram DM instead'}</a>
-            <button type="button" className="btn ghost full" onClick={copyMsg}>{copied?'Message copied ✓':'Copy message instead'}</button>
+            <button type="button" className="btn ghost full" onClick={copyMsg}>{copied?<><Check size={17} strokeWidth={2}/> Message copied</>:'Copy message instead'}</button>
           </form>
         </div>
       </section>
 
       <footer className="footer">
-        <div className="brand"><img src="images/logo.jpg" alt="PixelCart logo"/><span>Pixel<b>Cart</b></span></div>
+        <div className="brand"><img src="images/logo.png" alt="PixelCart logo"/><span>Pixel<b>Cart</b></span></div>
         <p>Websites &amp; apps for local businesses · Ahmedabad, India</p>
         <div className="footer-links">
           <button onClick={()=>go('services')}>Services</button>
