@@ -220,3 +220,59 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:#472126;margin:0}
 .live-dot{width:12px;height:12px;border-radius:50%;background:#e23a5a;box-shadow:0 0 0 5px #fbe3ea;flex:0 0 auto}
 .center-cta{justify-content:center}
 @media(max-width:560px){.mode-tabs button{flex:1;padding:11px 8px;font-size:13px}.live-card .btn{width:100%}.student-cta .btn{width:100%}}
+
+/* Compact buttons and badges, Boss feedback 28 Dec */
+.btn{height:44px;min-height:44px;padding:0 20px;font-size:14px;line-height:1;white-space:nowrap;gap:7px}
+.btn svg{flex:0 0 auto}
+.btn.small{height:40px;min-height:40px;padding:0 15px;font-size:13px;gap:6px}
+.btn.full{margin-top:10px}
+.tag,.badge{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px;font-size:10.5px;line-height:1;white-space:nowrap;width:fit-content}
+.tag svg,.badge svg{flex:0 0 auto}
+.badge{margin-top:3px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;font-size:13px;line-height:1;white-space:nowrap}
+.chip svg{flex:0 0 auto}
+.back{display:inline-flex;align-items:center;gap:6px;height:32px}
+.mode-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px;scrollbar-width:none}
+.mode-tabs::-webkit-scrollbar{display:none}
+.mode-tabs button{flex:0 0 auto;height:42px;min-height:42px;padding:0 18px;font-size:13.5px;line-height:1;white-space:nowrap;gap:6px}
+.admin-tabs button{height:42px;min-height:42px;padding:0 16px;font-size:13px;line-height:1;white-space:nowrap;gap:6px}
+.admin-tabs button svg{flex:0 0 auto}
+.card-actions .btn{height:40px}
+.class-foot .btn{height:40px}
+.sheet-actions .btn{flex:1}
+.qty button{width:36px;height:36px}
+.icon-btn{width:42px;height:42px;flex:0 0 auto}
+.lesson-row .btn{flex:0 0 auto}
+.live-card .btn{flex:0 0 auto}
+.hero-cta{gap:10px}
+@media(max-width:560px){
+ .btn{height:44px;padding:0 17px;font-size:13.5px}
+ .btn.small{height:40px;padding:0 13px;font-size:12.5px}
+ .hero-cta{flex-wrap:nowrap}
+ .hero-cta .btn{flex:1;padding:0 10px}
+ .hero-cta.center-cta .btn{flex:1}
+ .card-actions{gap:7px}
+ .card-actions .btn{padding:0 8px}
+ .mode-tabs{justify-content:flex-start}
+ .mode-tabs button{flex:1;padding:0 10px;font-size:13px}
+ .chips{gap:7px}
+ .chip{height:38px;padding:0 13px;font-size:12.5px}
+ .admin{padding:18px 14px 80px}
+ .admin-tabs{gap:7px;padding:12px 2px}
+ .admin-tabs button{padding:0 14px}
+ .admin-sec-head .btn{flex:0 0 auto}
+ .admin-sec-head h3{flex:1;min-width:0}
+ .sheet{padding:18px 16px 22px}
+ .sheet-actions{gap:7px}
+ .sheet-actions .btn{padding:0 8px;font-size:12.5px}
+ .live-card{flex-wrap:nowrap}
+ .live-card .btn{width:auto}
+ .student-cta{flex-wrap:wrap;gap:12px}
+ .student-cta .btn{width:auto}
+ .class-summary{gap:12px}
+ .tag,.badge{height:21px;padding:0 8px;font-size:10px}
+ .stat{padding:14px}
+ .stat b{font-size:20px}
+ .input{padding:11px 14px}
+ .search{padding:0 16px;height:46px}
+}

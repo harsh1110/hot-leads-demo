@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {CakeSlice,CalendarDays,Check,ChefHat,ChevronRight,Clock,GraduationCap,Heart,Home,IndianRupee,Instagram,LayoutDashboard,MapPin,Menu,MessageCircle,Minus,Package,Phone,Plus,Search,ShoppingBag,ShoppingCart,Sparkles,Trash2,Users,UtensilsCrossed,X,ClipboardList,Mail,Star,ArrowRight,CircleCheck,Video,Play,Lock,Download,MonitorPlay,Radio} from 'lucide-react'
+import {CakeSlice,CalendarDays,Check,ChefHat,ChevronRight,Clock,GraduationCap,Heart,Home,IndianRupee,Instagram,LayoutDashboard,MapPin,Menu,MessageCircle,Minus,Package,Phone,Plus,Search,ShoppingBag,ShoppingCart,Sparkles,Trash2,Users,UtensilsCrossed,X,ClipboardList,Mail,Star,ArrowRight,CircleCheck,Video,Play,Lock,Download,MonitorPlay,Radio,Eye,Truck,Tag,LayoutGrid,Cake,Cookie,Donut,Signal,CalendarCheck,BookOpen,Send,ArrowLeft,ListVideo,UserCheck,PackageCheck,CircleX,Timer,Ticket,CheckCheck} from 'lucide-react'
 import './style.css'
 
 const PHONE='7567039033'
@@ -107,11 +107,11 @@ function Header({cart,route}){
   <nav className="desk-nav">{links.map(([l,p])=><a key={l} href={'#/'+p}>{l}</a>)}</nav>
   <div className="head-actions">
    <a className="icon-btn" href="#/cart" aria-label="Cart"><ShoppingBag size={20}/>{count>0&&<b>{count}</b>}</a>
-   <a className="btn small desk-only" href="#/classes">Book a Class</a>
+   <a className="btn small desk-only" href="#/classes"><CalendarCheck size={15}/> Book Class</a>
    <button className="icon-btn menu-btn" onClick={()=>setOpen(!open)} aria-label="Menu">{open?<X size={21}/>:<Menu size={21}/>}</button>
   </div>
   {open&&<nav className="mobile-nav">{links.map(([l,p])=><a key={l} href={'#/'+p} onClick={()=>setOpen(false)}>{l}<ChevronRight size={16}/></a>)}
-   <a className="btn" href={WA} target="_blank" rel="noreferrer"><MessageCircle size={17}/> WhatsApp Us</a></nav>}
+   <a className="btn" href={WA} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp</a></nav>}
  </header>
 }
 function Footer(){
@@ -133,8 +133,8 @@ function HomePage({ctx}){
    <h1>Cakes Baked<br/>With <span className="script">Love</span></h1>
    <p className="lead">Custom cakes, desserts and baking classes made fresh in Satellite, Ahmedabad, baked to order for your sweetest moments.</p>
    <div className="hero-cta">
-    <a className="btn" href={WA} target="_blank" rel="noreferrer"><MessageCircle size={18}/> Book on WhatsApp</a>
-    <a className="btn ghost" href="#/classes">View Classes <ArrowRight size={17}/></a>
+    <a className="btn" href={WA} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Book Now</a>
+    <a className="btn ghost" href="#/classes"><GraduationCap size={16}/> View Classes</a>
    </div>
    <p className="hero-points"><UtensilsCrossed size={15}/> Made fresh <span>•</span> Custom designs <span>•</span> Small batches</p>
   </div>
@@ -156,7 +156,7 @@ function HomePage({ctx}){
   <h2 className="sec-title">Our <em>Services</em></h2>
   <p className="sec-sub">Prices illustrative, final quote on WhatsApp</p>
   <div className="prod-grid">{ctx.products.slice(0,8).map(p=><ProductCard key={p.id} p={p} ctx={ctx}/>)}</div>
-  <div className="center"><a className="btn ghost" href="#/shop">View Full Shop <ArrowRight size={16}/></a></div>
+  <div className="center"><a className="btn ghost" href="#/shop"><ShoppingBag size={16}/> View Shop</a></div>
  </section>
 
  <section className="section">
@@ -164,14 +164,14 @@ function HomePage({ctx}){
    <div><p className="eyebrow"><GraduationCap size={15}/> Baking Academy</p>
    <h2 className="sec-title left">Learn to Bake with <em>Chef Siddhi</em></h2>
    <p className="lead small">Offline at the academy or live online from home, with recordings and recipe sheets for enrolled students.</p></div>
-   <a className="btn" href="#/classes">All Classes</a>
+   <a className="btn" href="#/classes"><GraduationCap size={16}/> All Classes</a>
   </div>
   <div className="class-grid">{ctx.classes.slice(0,3).map(c=><ClassCard key={c.id} c={c}/>)}</div>
  </section>
 
  <section className="banner">
   <div className="banner-copy"><h2>Sweet Moments,<br/><span className="script">Made Fresh</span></h2>
-  <a className="btn light" href={WA} target="_blank" rel="noreferrer"><MessageCircle size={17}/> WhatsApp Us</a></div>
+  <a className="btn light" href={WA} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp</a></div>
   <img src={img('banner')} alt="Celebration cake table"/>
  </section>
 
@@ -184,12 +184,12 @@ function HomePage({ctx}){
 function ProductCard({p,ctx}){
  return <article className="prod-card">
   <a href={'#/product/'+p.id}><img src={img(p.img)} alt={p.name}/></a>
-  <span className="tag">{p.tag}</span>
+  <span className="tag"><Tag size={11}/>{p.tag}</span>
   <h3>{p.name}</h3>
   <p className="price">{money(p.price)} <small>onwards</small></p>
   <div className="card-actions">
-   <a className="btn ghost small" href={'#/product/'+p.id}>View</a>
-   <button className="btn small" onClick={()=>ctx.addCart(p,p.options[0])}><Plus size={15}/> Add</button>
+   <a className="btn ghost small" href={'#/product/'+p.id}><Eye size={15}/> View</a>
+   <button className="btn small" onClick={()=>ctx.addCart(p,p.options[0])}><ShoppingCart size={15}/> Add</button>
   </div>
  </article>
 }
@@ -198,7 +198,7 @@ function ClassCard({c}){
  return <article className="class-card">
   <a href={'#/class/'+c.id}><img src={img(c.img)} alt={c.name}/></a>
   <div className="class-body">
-   <span className="tag pink">{c.mode==='online'?'Online Live':c.level}</span>
+   <span className="tag pink">{c.mode==='online'?<><Video size={11}/> Online Live</>:<><Signal size={11}/> {c.level}</>}</span>
    <h3>{c.name}</h3>
    <p className="meta"><CalendarDays size={15}/> {c.date}</p>
    <p className="meta"><Clock size={15}/> {c.time} · {c.duration}</p>
@@ -206,20 +206,20 @@ function ClassCard({c}){
    <div className="seatbar"><i style={{width:Math.min(100,c.filled/c.seats*100)+'%'}}/></div>
    <p className="seats"><Users size={15}/> {left>0?left+' seats left of '+c.seats:'Batch full'}</p>
    <div className="class-foot"><span className="price">{money(c.price)}</span>
-   <a className="btn small" href={'#/enrol/'+c.id}>Book Seat</a></div>
+   <a className="btn small" href={'#/enrol/'+c.id}><Ticket size={15}/> Book Seat</a></div>
   </div>
  </article>
 }
 
 function Shop({ctx}){
- const cats=['All','Custom Cakes','Cupcakes','Desserts']
+ const cats=[['All',LayoutGrid],['Custom Cakes',Cake],['Cupcakes',Donut],['Desserts',Cookie]]
  const [cat,setCat]=useState('All');const [q,setQ]=useState('')
  const list=ctx.products.filter(p=>(cat==='All'||p.cat===cat)&&p.name.toLowerCase().includes(q.toLowerCase()))
  return <section className="section page">
   <h2 className="sec-title">Our <em>Shop</em></h2>
   <p className="sec-sub">Fresh cakes and desserts, prices illustrative</p>
   <label className="search"><Search size={17}/><input placeholder="Search cakes, cupcakes, desserts" value={q} onChange={e=>setQ(e.target.value)}/></label>
-  <div className="chips">{cats.map(c=><button key={c} className={cat===c?'chip on':'chip'} onClick={()=>setCat(c)}>{c}</button>)}</div>
+  <div className="chips">{cats.map(([c,Icon])=><button key={c} className={cat===c?'chip on':'chip'} onClick={()=>setCat(c)}><Icon size={14}/>{c}</button>)}</div>
   <div className="prod-grid">{list.map(p=><ProductCard key={p.id} p={p} ctx={ctx}/>)}</div>
   {list.length===0&&<p className="empty">Nothing matched. Try another search.</p>}
  </section>
@@ -228,11 +228,11 @@ function ProductPage({ctx,id}){
  const p=ctx.products.find(x=>x.id===id)||ctx.products[0]
  const [opt,setOpt]=useState(p.options[0]);const [qty,setQty]=useState(1);const [note,setNote]=useState('')
  return <section className="section page detail">
-  <a className="back" href="#/shop">← Back to shop</a>
+  <a className="back" href="#/shop"><ArrowLeft size={15}/> Back to Shop</a>
   <div className="detail-grid">
    <img className="detail-img" src={img(p.img)} alt={p.name}/>
    <div>
-    <span className="tag">{p.cat}</span>
+    <span className="tag"><CakeSlice size={11}/>{p.cat}</span>
     <h2 className="detail-title">{p.name}</h2>
     <p className="price big">{money(p.price)} <small>onwards, illustrative</small></p>
     <p className="lead small">{p.desc}</p>
@@ -244,7 +244,7 @@ function ProductPage({ctx,id}){
      <div className="qty"><button onClick={()=>setQty(Math.max(1,qty-1))}><Minus size={16}/></button><b>{qty}</b><button onClick={()=>setQty(qty+1)}><Plus size={16}/></button></div>
      <button className="btn grow" onClick={()=>{for(let i=0;i<qty;i++)ctx.addCart(p,opt);go('cart')}}><ShoppingCart size={17}/> Add to Cart</button>
     </div>
-    <a className="btn ghost full" href={WA+'?text='+encodeURIComponent('Hello, I want to order '+p.name+' ('+opt+'). '+(note?'Note: '+note:''))} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Order on WhatsApp</a>
+    <a className="btn ghost full" href={WA+'?text='+encodeURIComponent('Hello, I want to order '+p.name+' ('+opt+'). '+(note?'Note: '+note:''))} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp Order</a>
     <p className="meta"><MapPin size={15}/> Satellite, Ahmedabad · Made fresh to order</p>
    </div>
   </div>
@@ -255,7 +255,7 @@ function CartPage({ctx}){
  const setQty=(k,q)=>ctx.setCart(c=>q<1?c.filter(x=>x.key!==k):c.map(x=>x.key===k?{...x,qty:q}:x))
  return <section className="section page narrow">
   <h2 className="sec-title">Your <em>Cart</em></h2>
-  {ctx.cart.length===0?<div className="empty-box"><ShoppingBag size={34}/><p>Your cart is empty.</p><a className="btn" href="#/shop">Browse Shop</a></div>:
+  {ctx.cart.length===0?<div className="empty-box"><ShoppingBag size={34}/><p>Your cart is empty.</p><a className="btn" href="#/shop"><ShoppingBag size={16}/> Browse Shop</a></div>:
   <>
    {ctx.cart.map(c=><div className="cart-row" key={c.key}>
     <img src={img(c.img)} alt={c.name}/>
@@ -264,8 +264,8 @@ function CartPage({ctx}){
     <button className="icon-btn danger" onClick={()=>setQty(c.key,0)} aria-label="Remove"><Trash2 size={17}/></button>
    </div>)}
    <div className="total-card"><span>Total, illustrative</span><b>{money(total)}</b></div>
-   <a className="btn full" href="#/checkout">Checkout <ArrowRight size={17}/></a>
-   <a className="btn ghost full" href={WA+'?text='+encodeURIComponent('Hello, I want to order: '+ctx.cart.map(c=>c.name+' '+c.opt+' x'+c.qty).join(', '))} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Send Order on WhatsApp</a>
+   <a className="btn full" href="#/checkout"><ShoppingCart size={16}/> Checkout</a>
+   <a className="btn ghost full" href={WA+'?text='+encodeURIComponent('Hello, I want to order: '+ctx.cart.map(c=>c.name+' '+c.opt+' x'+c.qty).join(', '))} target="_blank" rel="noreferrer"><MessageCircle size={16}/> WhatsApp Order</a>
   </>}
  </section>
 }
@@ -277,8 +277,8 @@ function Checkout({ctx}){
   ctx.setCart([]);setDone(id)}
  if(done)return <section className="section page narrow center"><CircleCheck size={54} className="ok-icon"/><h2 className="sec-title">Order <em>Placed</em></h2>
   <p className="lead small">Order {done} received. Keta's Bakers will confirm on WhatsApp shortly.</p>
-  <a className="btn" href="#/classes">Explore Baking Classes</a></section>
- if(ctx.cart.length===0)return <section className="section page narrow center"><p className="empty">Cart is empty.</p><a className="btn" href="#/shop">Browse Shop</a></section>
+  <a className="btn" href="#/classes"><GraduationCap size={16}/> View Classes</a></section>
+ if(ctx.cart.length===0)return <section className="section page narrow center"><p className="empty">Cart is empty.</p><a className="btn" href="#/shop"><ShoppingBag size={16}/> Browse Shop</a></section>
  return <section className="section page narrow">
   <h2 className="sec-title">Check<em>out</em></h2>
   <form className="form" onSubmit={submit}>
@@ -287,7 +287,7 @@ function Checkout({ctx}){
    <label>Pickup or delivery date<input type="date" className="input" value={f.date} onChange={e=>setF({...f,date:e.target.value})}/></label>
    <label>Note<textarea className="input" rows="3" value={f.note} onChange={e=>setF({...f,note:e.target.value})} placeholder="Cake message, flavour, address area"/></label>
    <div className="total-card"><span>Total, illustrative</span><b>{money(total)}</b></div>
-   <button className="btn full" type="submit"><Check size={17}/> Place Order</button>
+   <button className="btn full" type="submit"><PackageCheck size={16}/> Place Order</button>
    <p className="meta center">Payment and delivery confirmed on WhatsApp. No online payment in this demo.</p>
   </form>
  </section>
@@ -302,24 +302,24 @@ function Classes({ctx}){
   <h2 className="sec-title">Baking <em>Classes</em></h2>
   <p className="sec-sub">Learn at the academy in Satellite, Ahmedabad, or live online from home. Online recordings and materials open only for students enrolled in that class. Prices illustrative.</p>
   <div className="mode-tabs">
-   {[['all','All Classes',GraduationCap],['offline','Offline Academy',MapPin],['online','Online Live',Video]].map(([k,l,Icon])=>
+   {[['all','All',LayoutGrid],['offline','Offline',MapPin],['online','Online Live',Video]].map(([k,l,Icon])=>
     <button key={k} className={mode===k?'on':''} onClick={()=>setMode(k)}><Icon size={16}/>{l}</button>)}
   </div>
-  <div className="chips center">{levels.map(l=><button key={l} className={lv===l?'chip on':'chip'} onClick={()=>setLv(l)}>{l}</button>)}</div>
+  <div className="chips center">{levels.map(l=><button key={l} className={lv===l?'chip on':'chip'} onClick={()=>setLv(l)}>{l==='All'?<LayoutGrid size={14}/>:<Signal size={14}/>}{l}</button>)}</div>
   <div className="class-grid">{list.map(c=><ClassCard key={c.id} c={c}/>)}</div>
   {list.length===0&&<p className="empty">No classes in this filter yet.</p>}
-  <div className="student-cta"><MonitorPlay size={26}/><div><h3>Already a student?</h3><p>Open your enrolled classes, live sessions and recordings.</p></div><a className="btn" href="#/my-classes">My Classes</a></div>
+  <div className="student-cta"><MonitorPlay size={26}/><div><h3>Already a student?</h3><p>Open your enrolled classes, live sessions and recordings.</p></div><a className="btn" href="#/my-classes"><MonitorPlay size={16}/> My Classes</a></div>
  </section>
 }
 function ClassPage({ctx,id}){
  const c=ctx.classes.find(x=>x.id===id)||ctx.classes[0]
  const left=c.seats-c.filled
  return <section className="section page detail">
-  <a className="back" href="#/classes">← All classes</a>
+  <a className="back" href="#/classes"><ArrowLeft size={15}/> All Classes</a>
   <div className="detail-grid">
    <img className="detail-img" src={img(c.img)} alt={c.name}/>
    <div>
-    <span className="tag pink">{c.mode==='online'?'Online Live':c.level} · {c.duration}</span>
+    <span className="tag pink">{c.mode==='online'?<Video size={11}/>:<Signal size={11}/>} {c.mode==='online'?'Online Live':c.level}</span> <span className="tag"><Timer size={11}/>{c.duration}</span>
     <h2 className="detail-title">{c.name}</h2>
     <p className="price big">{money(c.price)} <small>per seat, illustrative</small></p>
     <p className="lead small">{c.desc}</p>
@@ -340,8 +340,8 @@ function ClassPage({ctx,id}){
      </div>)}
      <p className="access-note"><Lock size={15}/> Join link, recordings and recipe sheets open only for students enrolled in this class.</p>
     </div>}
-    <a className="btn full" href={'#/enrol/'+c.id}><GraduationCap size={18}/> Book Your Seat</a>
-    <a className="btn ghost full" href={WA+'?text='+encodeURIComponent('Hello, I want to join '+c.name+' on '+c.date)} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Ask on WhatsApp</a>
+    <a className="btn full" href={'#/enrol/'+c.id}><Ticket size={16}/> Book Seat</a>
+    <a className="btn ghost full" href={WA+'?text='+encodeURIComponent('Hello, I want to join '+c.name+' on '+c.date)} target="_blank" rel="noreferrer"><MessageCircle size={16}/> Ask on WhatsApp</a>
    </div>
   </div>
  </section>
@@ -358,9 +358,9 @@ function Enrol({ctx,id}){
   <h2 className="sec-title">Seat <em>Requested</em></h2>
   <p className="lead small">{f.name}, your enquiry for {c.name} on {c.date} is received. Chef Siddhi will confirm your seat on WhatsApp.</p>
   <div className="total-card"><span>{f.seats} seat, illustrative</span><b>{money(c.price*f.seats)}</b></div>
-  <div className="hero-cta center-cta"><a className="btn" href="#/my-classes">Open My Classes</a><a className="btn ghost" href="#/classes">More Classes</a></div></section>
+  <div className="hero-cta center-cta"><a className="btn" href="#/my-classes"><MonitorPlay size={16}/> My Classes</a><a className="btn ghost" href="#/classes"><GraduationCap size={16}/> More Classes</a></div></section>
  return <section className="section page narrow">
-  <a className="back" href={'#/class/'+c.id}>← Class details</a>
+  <a className="back" href={'#/class/'+c.id}><ArrowLeft size={15}/> Class Details</a>
   <h2 className="sec-title">Book Your <em>Seat</em></h2>
   <div className="class-summary"><img src={img(c.img)} alt={c.name}/><div><h3>{c.name}</h3>
    <p className="meta"><CalendarDays size={15}/> {c.date} · {c.time}</p>
@@ -371,7 +371,7 @@ function Enrol({ctx,id}){
    <label>Number of seats<select className="input" value={f.seats} onChange={e=>setF({...f,seats:e.target.value})}>{[1,2,3,4].map(n=><option key={n} value={n}>{n} seat{n>1?'s':''}</option>)}</select></label>
    <label>Note, optional<textarea className="input" rows="2" value={f.note} onChange={e=>setF({...f,note:e.target.value})} placeholder="Experience level or questions"/></label>
    <div className="total-card"><span>Total, illustrative</span><b>{money(c.price*f.seats)}</b></div>
-   <button className="btn full" type="submit"><GraduationCap size={18}/> Request Seat Booking</button>
+   <button className="btn full" type="submit"><CalendarCheck size={16}/> Request Seat</button>
    <p className="meta center">Seat confirmed on WhatsApp after enquiry. No online payment in this demo.</p>
   </form>
  </section>
@@ -393,18 +393,18 @@ function MyClasses({ctx}){
   <h3 className="mini-title">Enrolled Classes</h3>
   <div className="class-grid">{mine.map(c=><div className="class-card" key={c.id}>
    <img src={img(c.img)} alt={c.name}/>
-   <div className="class-body"><span className="tag pink">{c.mode==='online'?'Online Live':'Offline Academy'}</span>
+   <div className="class-body"><span className="tag pink">{c.mode==='online'?<><Video size={11}/> Online Live</>:<><MapPin size={11}/> Offline</>}</span>
    <h3>{c.name}</h3><p className="meta"><CalendarDays size={15}/> {c.date}</p>
    <p className="meta"><Clock size={15}/> {c.time}</p>
    <div className="seatbar"><i style={{width:(progress[c.id]||20)+'%'}}/></div>
    <p className="seats">{progress[c.id]||20}% completed</p>
-   <a className="btn small" href={'#/class/'+c.id}>Open Class</a></div></div>)}</div>
+   <a className="btn small" href={'#/class/'+c.id}><BookOpen size={15}/> Open Class</a></div></div>)}</div>
   <h3 className="mini-title"><Play size={19}/> Recordings and Materials</h3>
   <div className="online-box">
    {recs.map(l=>{const c=ctx.classes.find(x=>x.id===l.classId);return <div className="lesson-row" key={l.id}>
     <span className="lesson-icon">{l.type==='Material'?<Download size={17}/>:<Play size={17}/>}</span>
     <span className="grow"><b>{l.title}</b><small>{c?c.name:''} · {l.type} · {l.duration}</small></span>
-    <button className="btn ghost small" onClick={()=>ctx.show(l.type==='Material'?'Recipe sheet download starts here':'Recording plays here for enrolled students')}>{l.type==='Material'?'Download':'Watch'}</button>
+    <button className="btn ghost small" onClick={()=>ctx.show(l.type==='Material'?'Recipe sheet download starts here':'Recording plays here for enrolled students')}>{l.type==='Material'?<><Download size={15}/> Download</>:<><Play size={15}/> Watch</>}</button>
    </div>})}
    <p className="access-note"><Lock size={15}/> Recordings uploaded by the academy are available only to students enrolled in that class.</p>
   </div>
@@ -414,7 +414,7 @@ function Custom({ctx}){
  const [f,setF]=useState({name:'',phone:'',detail:''});const [done,setDone]=useState(false)
  const submit=e=>{e.preventDefault();ctx.setEnquiries(x=>[{id:'EN-'+(302+x.length),name:f.name,phone:f.phone,type:'Custom cake',detail:f.detail,status:'New'},...x]);setDone(true)}
  if(done)return <section className="section page narrow center"><CircleCheck size={54} className="ok-icon"/><h2 className="sec-title">Enquiry <em>Sent</em></h2>
-  <p className="lead small">Thank you {f.name}. Your custom cake enquiry is received and will be answered on WhatsApp.</p><a className="btn" href="#/shop">Browse Shop</a></section>
+  <p className="lead small">Thank you {f.name}. Your custom cake enquiry is received and will be answered on WhatsApp.</p><a className="btn" href="#/shop"><ShoppingBag size={16}/> Browse Shop</a></section>
  return <section className="section page narrow">
   <h2 className="sec-title">Custom Cake <em>Enquiry</em></h2>
   <p className="sec-sub">Tell us the occasion, theme and date. We reply on WhatsApp with design and quote.</p>
@@ -423,7 +423,7 @@ function Custom({ctx}){
    <label>Your name<input required className="input" value={f.name} onChange={e=>setF({...f,name:e.target.value})}/></label>
    <label>WhatsApp number<input required className="input" inputMode="tel" value={f.phone} onChange={e=>setF({...f,phone:e.target.value})}/></label>
    <label>Cake details<textarea required className="input" rows="4" value={f.detail} onChange={e=>setF({...f,detail:e.target.value})} placeholder="Occasion, date, flavour, weight, theme"/></label>
-   <button className="btn full" type="submit"><Sparkles size={17}/> Send Enquiry</button>
+   <button className="btn full" type="submit"><Send size={16}/> Send Enquiry</button>
   </form>
  </section>
 }
@@ -432,7 +432,7 @@ function Custom({ctx}){
 function Admin({ctx}){
  const [tab,setTab]=useState('dashboard')
  const [sheet,setSheet]=useState(null)
- const tabs=[['dashboard','Dashboard',LayoutDashboard],['orders','Orders',ClipboardList],['products','Products',CakeSlice],['classes','Classes',GraduationCap],['students','Students',Users],['online','Online Classes',Video],['enquiries','Enquiries',Mail]]
+ const tabs=[['dashboard','Dashboard',LayoutDashboard],['orders','Orders',ClipboardList],['products','Products',CakeSlice],['classes','Classes',GraduationCap],['students','Students',Users],['online','Online',Video],['enquiries','Enquiries',Mail]]
  const revenue=ctx.orders.filter(o=>o.status!=='Cancelled').reduce((a,o)=>a+o.total,0)
  const seatsFilled=ctx.classes.reduce((a,c)=>a+c.filled,0),seatsTotal=ctx.classes.reduce((a,c)=>a+c.seats,0)
  return <div className="admin">
@@ -448,32 +448,32 @@ function Admin({ctx}){
      <div className="stat" key={l}><Icon size={21}/><b>{v}</b><span>{l}</span></div>)}
    </div>
    <h3 className="mini-title">Needs action today</h3>
-   {ctx.orders.filter(o=>o.status==='New').map(o=><AdminRow key={o.id} title={o.customer+' · '+o.id} sub={o.items} right={money(o.total)} badge={o.status} onClick={()=>setSheet({type:'order',data:o})}/>)}
-   {ctx.students.filter(s=>s.status==='Enquiry').map(s=><AdminRow key={s.id} title={s.name} sub={s.cls+' · '+s.seats+' seat'} right={s.when} badge="Seat enquiry" onClick={()=>setSheet({type:'student',data:s})}/>)}
+   {ctx.orders.filter(o=>o.status==='New').map(o=><AdminRow key={o.id} title={o.customer+' · '+o.id} sub={o.items} right={money(o.total)} badge={o.status} badgeIcon={o.status==='Delivered'?Truck:o.status==='Confirmed'?Check:Sparkles} onClick={()=>setSheet({type:'order',data:o})}/>)}
+   {ctx.students.filter(s=>s.status==='Enquiry').map(s=><AdminRow key={s.id} title={s.name} sub={s.cls+' · '+s.seats+' seat'} right={s.when} badge="Seat enquiry" badgeIcon={Ticket} onClick={()=>setSheet({type:'student',data:s})}/>)}
    <h3 className="mini-title">Upcoming classes</h3>
-   {ctx.classes.slice(0,3).map(c=><AdminRow key={c.id} img={c.img} title={c.name} sub={c.date+' · '+c.time} right={c.filled+'/'+c.seats+' seats'} badge={c.level} onClick={()=>setSheet({type:'class',data:c})}/>)}
+   {ctx.classes.slice(0,3).map(c=><AdminRow key={c.id} img={c.img} title={c.name} sub={c.date+' · '+c.time} right={c.filled+'/'+c.seats+' seats'} badge={c.level} badgeIcon={Signal} onClick={()=>setSheet({type:'class',data:c})}/>)}
   </div>}
 
   {tab==='orders'&&<div className="admin-body"><h3 className="mini-title">All orders</h3>
-   {ctx.orders.map(o=><AdminRow key={o.id} title={o.customer+' · '+o.id} sub={o.items+' · '+o.when} right={money(o.total)} badge={o.status} onClick={()=>setSheet({type:'order',data:o})}/>)}</div>}
+   {ctx.orders.map(o=><AdminRow key={o.id} title={o.customer+' · '+o.id} sub={o.items+' · '+o.when} right={money(o.total)} badge={o.status} badgeIcon={o.status==='Delivered'?Truck:o.status==='Confirmed'?Check:Sparkles} onClick={()=>setSheet({type:'order',data:o})}/>)}</div>}
 
   {tab==='products'&&<div className="admin-body"><h3 className="mini-title">Products and prices</h3>
-   {ctx.products.map(p=><AdminRow key={p.id} img={p.img} title={p.name} sub={p.cat} right={money(p.price)} badge={p.tag} onClick={()=>setSheet({type:'product',data:p})}/>)}</div>}
+   {ctx.products.map(p=><AdminRow key={p.id} img={p.img} title={p.name} sub={p.cat} right={money(p.price)} badge={p.tag} badgeIcon={Tag} onClick={()=>setSheet({type:'product',data:p})}/>)}</div>}
 
   {tab==='classes'&&<ClassesAdmin ctx={ctx} setSheet={setSheet}/>}
   {tab==='students'&&<div className="admin-body"><h3 className="mini-title">Students and seat enquiries</h3>
-   {ctx.students.map(s=><AdminRow key={s.id} title={s.name} sub={s.cls+' · '+s.seats+' seat · '+s.phone} right={s.when} badge={s.status} onClick={()=>setSheet({type:'student',data:s})}/>)}</div>}
+   {ctx.students.map(s=><AdminRow key={s.id} title={s.name} sub={s.cls+' · '+s.seats+' seat · '+s.phone} right={s.when} badge={s.status} badgeIcon={s.status==='Confirmed'?UserCheck:Ticket} onClick={()=>setSheet({type:'student',data:s})}/>)}</div>}
   {tab==='online'&&<OnlineAdmin ctx={ctx}/>}
   {tab==='enquiries'&&<div className="admin-body"><h3 className="mini-title">Enquiries</h3>
-   {ctx.enquiries.map(e=><AdminRow key={e.id} title={e.name+' · '+e.type} sub={e.detail} right={e.phone} badge={e.status} onClick={()=>setSheet({type:'enquiry',data:e})}/>)}</div>}
+   {ctx.enquiries.map(e=><AdminRow key={e.id} title={e.name+' · '+e.type} sub={e.detail} right={e.phone} badge={e.status} badgeIcon={Mail} onClick={()=>setSheet({type:'enquiry',data:e})}/>)}</div>}
 
   {sheet&&<Sheet ctx={ctx} sheet={sheet} close={()=>setSheet(null)}/>}
  </div>
 }
-function AdminRow({img:im,title,sub,right,badge,onClick}){
+function AdminRow({img:im,title,sub,right,badge,badgeIcon:BI=Tag,onClick}){
  return <button className="admin-row" onClick={onClick}>
   {im?<img src={img(im)} alt=""/>:<span className="row-icon"><Package size={18}/></span>}
-  <span className="grow left"><b>{title}</b><small>{sub}</small><em className="badge">{badge}</em></span>
+  <span className="grow left"><b>{title}</b><small>{sub}</small><em className="badge"><BI size={11}/>{badge}</em></span>
   <span className="row-right">{right}<ChevronRight size={16}/></span>
  </button>
 }
@@ -499,7 +499,7 @@ function ClassesAdmin({ctx,setSheet}){
    <button className="btn full" type="submit"><Check size={16}/> Save Class</button>
   </form>}
   {ctx.classes.map(c=><div key={c.id} className="class-admin">
-   <AdminRow img={c.img} title={c.name} sub={c.date+' · '+c.time+' · '+c.level} right={money(c.price)} badge={c.filled+'/'+c.seats+' seats filled'} onClick={()=>setSheet({type:'class',data:c})}/>
+   <AdminRow img={c.img} title={c.name} sub={c.date+' · '+c.time+' · '+c.level} right={money(c.price)} badge={c.filled+'/'+c.seats+' filled'} badgeIcon={Users} onClick={()=>setSheet({type:'class',data:c})}/>
    <div className="seatbar"><i style={{width:Math.min(100,c.filled/c.seats*100)+'%'}}/></div>
   </div>)}
  </div>
@@ -513,7 +513,7 @@ function OnlineAdmin({ctx}){
  const online=ctx.classes.filter(c=>c.mode==='online')
  return <div className="admin-body">
   <div className="admin-sec-head"><h3 className="mini-title">Online classes and uploads</h3>
-  <button className="btn small" onClick={()=>setShowForm(!showForm)}><Plus size={15}/> Upload Lesson</button></div>
+  <button className="btn small" onClick={()=>setShowForm(!showForm)}><ListVideo size={15}/> Upload</button></div>
   <p className="access-note"><Lock size={15}/> Uploaded live sessions, recordings and materials are available only to students enrolled in that class.</p>
   {showForm&&<form className="form card-form" onSubmit={add}>
    <label>Lesson title<input required className="input" value={f.title} onChange={e=>setF({...f,title:e.target.value})} placeholder="Example: Session 3: Chocolate Cake"/></label>
@@ -525,16 +525,16 @@ function OnlineAdmin({ctx}){
     <label>Duration<input className="input" value={f.duration} onChange={e=>setF({...f,duration:e.target.value})}/></label>
    </div>
    <label>Live join link or video link<input className="input" value={f.link} onChange={e=>setF({...f,link:e.target.value})} placeholder="Paste meeting or recording link"/></label>
-   <button className="btn full" type="submit"><Check size={16}/> Upload for Enrolled Students</button>
+   <button className="btn full" type="submit"><Send size={16}/> Upload Lesson</button>
   </form>}
   <h3 className="mini-title">Online batches and student access</h3>
   {online.map(c=><div className="class-admin" key={c.id}>
-   <AdminRow img={c.img} title={c.name} sub={c.date+' · '+c.time} right={c.filled+' students'} badge={ctx.lessons.filter(l=>l.classId===c.id).length+' lessons uploaded'} onClick={()=>{}}/>
+   <AdminRow img={c.img} title={c.name} sub={c.date+' · '+c.time} right={c.filled+' students'} badge={ctx.lessons.filter(l=>l.classId===c.id).length+' lessons'} badgeIcon={ListVideo} onClick={()=>{}}/>
    <div className="seatbar"><i style={{width:Math.min(100,c.filled/c.seats*100)+'%'}}/></div>
   </div>)}
   <h3 className="mini-title">Uploaded lessons</h3>
   {ctx.lessons.map(l=>{const c=ctx.classes.find(x=>x.id===l.classId);return <AdminRow key={l.id}
-   title={l.title} sub={(c?c.name:'')+' · '+l.when+' · '+l.duration} right={l.type} badge="Enrolled students only" onClick={()=>ctx.show(l.link)}/>})}
+   title={l.title} sub={(c?c.name:'')+' · '+l.when+' · '+l.duration} right={l.type} badge="Enrolled only" badgeIcon={Lock} onClick={()=>ctx.show(l.link)}/>})}
  </div>
 }
 function Sheet({ctx,sheet,close}){
@@ -552,10 +552,10 @@ function Sheet({ctx,sheet,close}){
  return <div className="sheet-wrap" onClick={close}><div className="sheet" onClick={e=>e.stopPropagation()}>
   <div className="sheet-head"><h3>{title}</h3><button className="icon-btn" onClick={close} aria-label="Close"><X size={19}/></button></div>
   {rows.map(([k,v])=><div className="kv" key={k}><span>{k}</span><b>{v}</b></div>)}
-  {sheet.type==='order'&&<div className="sheet-actions">{['Confirmed','Delivered','Cancelled'].map(s=>
-   <button key={s} className="btn ghost small" onClick={()=>{ctx.setOrders(o=>o.map(x=>x.id===d.id?{...x,status:s}:x));ctx.show('Order marked '+s);close()}}>Mark {s}</button>)}</div>}
-  {sheet.type==='student'&&d.status!=='Confirmed'&&<button className="btn full" onClick={()=>{ctx.setStudents(s=>s.map(x=>x.id===d.id?{...x,status:'Confirmed'}:x));ctx.show('Seat confirmed');close()}}><Check size={16}/> Confirm Seat</button>}
-  {sheet.type==='enquiry'&&<button className="btn full" onClick={()=>{ctx.setEnquiries(x=>x.map(e=>e.id===d.id?{...e,status:'Replied'}:e));ctx.show('Marked replied');close()}}><Check size={16}/> Mark Replied</button>}
+  {sheet.type==='order'&&<div className="sheet-actions">{[['Confirmed',Check],['Delivered',Truck],['Cancelled',CircleX]].map(([s,Icon])=>
+   <button key={s} className="btn ghost small" onClick={()=>{ctx.setOrders(o=>o.map(x=>x.id===d.id?{...x,status:s}:x));ctx.show('Order marked '+s);close()}}><Icon size={15}/>{s}</button>)}</div>}
+  {sheet.type==='student'&&d.status!=='Confirmed'&&<button className="btn full" onClick={()=>{ctx.setStudents(s=>s.map(x=>x.id===d.id?{...x,status:'Confirmed'}:x));ctx.show('Seat confirmed');close()}}><UserCheck size={16}/> Confirm Seat</button>}
+  {sheet.type==='enquiry'&&<button className="btn full" onClick={()=>{ctx.setEnquiries(x=>x.map(e=>e.id===d.id?{...e,status:'Replied'}:e));ctx.show('Marked replied');close()}}><CheckCheck size={16}/> Mark Replied</button>}
   {sheet.type==='class'&&<ClassEdit ctx={ctx} id={d.id} close={close}/>}
   {sheet.type==='product'&&<ProductEdit ctx={ctx} id={d.id} close={close}/>}
  </div></div>
