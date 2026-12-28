@@ -61,3 +61,5 @@ footer{background:#0a0806;border-top:1px solid var(--line);color:var(--muted);pa
  .addBox{grid-template-columns:1fr}.adminTabs{top:69px}.summary{grid-template-columns:1fr}.floatbook{left:16px;right:16px;justify-content:center}
  .cardBody p{min-height:0}.cta>div{padding:40px 18px}.cta h2{font-size:36px}
 }
+.waPreview{white-space:pre-wrap;word-break:break-word;text-align:left;background:rgba(13,11,8,.65);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--cream);font-family:inherit;font-size:14px;line-height:1.55;margin:0 0 20px}
+@media(max-width:640px){.summary{grid-template-columns:1fr 1fr}.success{padding:24px 18px}}

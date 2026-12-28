@@ -70,8 +70,8 @@ function HomePage({services,gallery,packages,go}){
   <section className="section"><p className="kicker">Our services</p><h2>Every ritual, styled with love</h2><p className="sub">Prices illustrative. Final quote depends on date, venue and design.</p>
    <div className="grid">{services.map(s=><article className="card" key={s.id}><img src={s.image} alt={s.name}/><div className="cardBody"><span className="badge soft"><Flower2 size={12}/> {s.cat}</span><h3>{s.name}</h3><p>{s.desc}</p><div className="priceRow"><b>{money(s.price)}</b><span>{s.unit}</span></div><button className="btn small wide" onClick={()=>go('book')}>Book this <ArrowRight size={15}/></button></div></article>)}</div></section>
 
-  <section className="compare"><div><p className="kicker light">Easy booking</p><h2>No direct WhatsApp jump. First, a proper form.</h2><p>Share your date, venue area, guests and services in one form. The enquiry reaches the admin panel, so nothing gets lost in chat.</p>
-   <ul><li><Check size={16}/> Date and event type clear</li><li><Check size={16}/> Services selected in advance</li><li><Check size={16}/> WhatsApp stays as a second option</li></ul>
+  <section className="compare"><div><p className="kicker light">Easy booking</p><h2>First a proper form, then WhatsApp.</h2><p>Share your date, venue area, guests and services in one form. On submit, the full booking details open in WhatsApp as a formatted message to Decor by Gopi, and the enquiry also reaches the admin panel.</p>
+   <ul><li><Check size={16}/> Date and event type clear</li><li><Check size={16}/> Services selected in advance</li><li><Check size={16}/> Formatted details ready in WhatsApp</li></ul>
    <button className="btn gold" onClick={()=>go('book')}><ClipboardList size={17}/> Open Booking Form</button></div><img src={img('kankotri')} alt="Kankotri Lekhan setup"/></section>
 
   <section className="section"><p className="kicker">Gallery</p><h2>See the work, not just words</h2>
@@ -100,20 +100,33 @@ function Gallery({gallery,go}){
   <button className="btn" onClick={()=>go('book')}><CalendarDays size={17}/> Book a Similar Setup</button></main>
 }
 
+const fmtDate=d=>{if(!d)return '';const x=new Date(d+'T00:00:00');return isNaN(x)?d:x.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
+const bookingMessage=e=>{
+ const lines=['Hello Decor by Gopi,','I want to book a decor service.','']
+ const add=(k,v)=>{if(v!==undefined&&v!==null&&String(v).trim())lines.push(k+': '+String(v).trim())}
+ add('Name',e.name);add('Phone',e.phone);add('Event',e.event);add('Event Date',fmtDate(e.date));add('Area/Venue',e.area);add('Guests',e.guests);add('Service',(e.services||[]).join(', '));add('Message',e.message)
+ lines.push('','Please confirm availability and share next steps.')
+ return lines.join('\n')}
+const waLink=e=>`https://wa.me/91${PHONE}?text=${encodeURIComponent(bookingMessage(e))}`
+
 function Book({go,add}){
  const [f,setF]=useState({name:'',phone:'',event:'Kanku Pagla',date:'',area:'',guests:'',services:[],message:''})
- const [done,setDone]=useState(null);const [err,setErr]=useState('')
+ const [done,setDone]=useState(null);const [err,setErr]=useState('');const [copied,setCopied]=useState(false)
  const set=(k,v)=>setF({...f,[k]:v})
  const toggle=s=>set('services',f.services.includes(s)?f.services.filter(x=>x!==s):[...f.services,s])
  const submit=e=>{e.preventDefault()
   if(!f.name.trim()||f.phone.replace(/\D/g,'').length<10||!f.date||!f.area.trim()){setErr('Please fill name, valid phone, event date and venue area.');return}
-  const enq={id:Date.now(),...f,services:f.services.length?f.services:[f.event],status:'New'};add(enq);setDone(enq)}
- if(done)return <main className="page narrow"><div className="success"><span className="ok"><Check size={28}/></span><h1>Enquiry received</h1>
-  <p>Thank you, {done.name}. Your {done.event} enquiry for {done.date} is saved. The team can now see it in the admin panel and respond with availability.</p>
-  <div className="summary"><div><span>Event</span><b>{done.event}</b></div><div><span>Date</span><b>{done.date}</b></div><div><span>Area</span><b>{done.area}</b></div><div><span>Services</span><b>{done.services.join(', ')}</b></div></div>
-  <div className="row"><a className="btn" href={`https://wa.me/91${PHONE}?text=${encodeURIComponent('Hello Decor by Gopi, I just submitted the booking form for '+done.event+' on '+done.date+'.')}`} target="_blank"><MessageCircle size={17}/> Continue on WhatsApp</a>
+  const enq={id:Date.now(),...f,name:f.name.trim(),phone:f.phone.trim(),area:f.area.trim(),guests:f.guests.trim(),message:f.message.trim(),services:f.services.length?f.services:[f.event],status:'New'}
+  add(enq);setDone(enq)
+  window.open(waLink(enq),'_blank','noopener,noreferrer')}
+ if(done)return <main className="page narrow"><div className="success"><span className="ok"><Check size={28}/></span><h1>Booking details ready</h1>
+  <p>Thank you, {done.name}. Your booking details are saved in the admin panel and WhatsApp should now open with the full message ready to send to Decor by Gopi. Please press send in WhatsApp to share it from your number.</p>
+  <div className="summary"><div><span>Event</span><b>{done.event}</b></div><div><span>Date</span><b>{fmtDate(done.date)}</b></div><div><span>Area</span><b>{done.area}</b></div><div><span>Services</span><b>{done.services.join(', ')}</b></div></div>
+  <pre className="waPreview">{bookingMessage(done)}</pre>
+  <div className="row"><a className="btn" href={waLink(done)} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Send on WhatsApp</a>
+  <button className="btn ghost dark" onClick={async()=>{try{await navigator.clipboard.writeText(bookingMessage(done));setCopied(true)}catch{setCopied(false)}}}>{copied?'Copied':'Copy Details'}</button>
   <button className="btn ghost dark" onClick={()=>go('gallery')}>See Gallery</button></div></div></main>
- return <main className="page narrow"><p className="kicker">Booking form</p><h1>Book Your Date</h1><p className="sub">Fill this form first. WhatsApp is available after submission, not before.</p>
+ return <main className="page narrow"><p className="kicker">Booking form</p><h1>Book Your Date</h1><p className="sub">Fill the form and submit. Your full booking details will open in WhatsApp as a ready message to Decor by Gopi, so you can send it from your own number.</p>
   <form className="form" onSubmit={submit}>
    <label>Your name *<input value={f.name} onChange={e=>set('name',e.target.value)} placeholder="Full name"/></label>
    <label>Phone / WhatsApp *<input value={f.phone} onChange={e=>set('phone',e.target.value)} placeholder="10 digit mobile number" inputMode="tel"/></label>
@@ -124,8 +137,8 @@ function Book({go,add}){
    <fieldset><legend>Services needed</legend><div className="checks">{CATS.map(c=><button type="button" key={c} className={f.services.includes(c)?'check on':'check'} onClick={()=>toggle(c)}>{f.services.includes(c)&&<Check size={14}/>} {c}</button>)}</div></fieldset>
    <label>Message<textarea value={f.message} onChange={e=>set('message',e.target.value)} placeholder="Theme, colours, timing or anything special" rows="3"/></label>
    {err&&<p className="err">{err}</p>}
-   <button className="btn wide" type="submit"><ClipboardList size={17}/> Submit Enquiry</button>
-   <p className="note">Demo form. In the live website, this enquiry goes straight to the admin panel.</p></form></main>
+   <button className="btn wide" type="submit"><MessageCircle size={17}/> Book and Send on WhatsApp</button>
+   <p className="note">On submit, WhatsApp opens with your formatted booking details ready to send to Decor by Gopi on 88496 39924. The enquiry is also saved in the admin panel.</p></form></main>
 }
 
 function Admin({services,setServices,gallery,setGallery,packages,setPackages,enquiries,setEnquiries,go}){
