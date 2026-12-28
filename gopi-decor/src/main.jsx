@@ -42,11 +42,11 @@ function App(){
  const go=p=>location.hash=p==='home'?'#/':'#/'+p
  if(r==='admin')return <Admin {...{services,setServices,gallery,setGallery,packages,setPackages,enquiries,setEnquiries,go}}/>
  return <div>
-  <header className="top"><button className="brand" onClick={()=>go('home')}><span className="logo">G</span><span><b>Decor by Gopi</b><small>Surat</small></span></button>
+  <header className="top"><button className="brand" onClick={()=>go('home')}><span className="logo">g</span><span><b>gopi decor.</b><small>Surat</small></span></button>
    <nav><button onClick={()=>go('home')}>Home</button><button onClick={()=>go('gallery')}>Gallery</button><button onClick={()=>go('book')}>Book</button></nav>
-   <button className="btn small" onClick={()=>go('book')}><CalendarDays size={16}/> Book Now</button></header>
+   <button className="btn small" onClick={()=>go('book')}><CalendarDays size={16}/> Book Consultation</button></header>
   {r==='gallery'?<Gallery gallery={gallery} go={go}/>:r==='book'?<Book go={go} add={e=>setEnquiries([e,...enquiries])}/>:<HomePage {...{services,gallery,packages,go}}/>}
-  <footer><div className="foot"><div><h3>Decor by Gopi</h3><p>Kanku Pagla, Kankotri Lekhan, Vana Rasam, Home Decor and Baby Welcome in Surat.</p></div>
+  <footer><div className="foot"><div><h3>gopi decor.</h3><p>Kanku Pagla, Kankotri Lekhan, Vana Rasam, Home Decor and Baby Welcome in Surat.</p></div>
    <div><h4>Book</h4><button onClick={()=>go('book')}>Booking form</button><button onClick={()=>go('gallery')}>View gallery</button><a href={`tel:+91${PHONE}`}>Call 88496 39924</a></div>
    <div><h4>Follow</h4><a href="https://www.instagram.com/gopi.decor" target="_blank"><Instagram size={16}/> @gopi.decor</a><p>Demo concept. Prices illustrative.</p></div></div>
    <div className="copy">Decor by Gopi, Surat. Demo concept, prices illustrative.</div></footer>
@@ -58,11 +58,14 @@ function HomePage({services,gallery,packages,go}){
  const [cat,setCat]=useState('All')
  const shown=cat==='All'?gallery.slice(0,6):gallery.filter(g=>g.cat===cat).slice(0,6)
  return <main>
-  <section className="hero"><img src={img('kanku')} alt="Kanku Pagla decoration"/>
-   <div className="heroCard"><span className="badge"><Sparkles size={12}/> Surat</span><p className="script">Welcome home, beautifully</p>
-   <h1>Decor by Gopi</h1><p>Kanku Pagla, Kankotri Lekhan, Vana Rasam, Home Decor and Baby Welcome, styled with flowers, colour and care.</p>
+  <section className="hero"><div className="heroGlow"/><div className="heroCard">
+   <span className="badge"><Sparkles size={12}/> Surat · Ritual and Home Decor</span>
+   <h1>Welcome home,<span>beautifully.</span></h1>
+   <p>Kanku Pagla, Kankotri Lekhan, Vana Rasam, Home Decor and Baby Welcome, styled with flowers, colour and care.</p>
    <div className="row"><button className="btn" onClick={()=>go('book')}><CalendarDays size={17}/> Book with Form</button><button className="btn ghost" onClick={()=>go('gallery')}><Images size={17}/> See Gallery</button></div>
-   <div className="stats"><div><b>80+</b><span>Kanku Pagla</span></div><div><b>35+</b><span>Kankotri Lekhan</span></div><div><b>Surat</b><span>Home setups</span></div></div></div></section>
+   <div className="stats"><div><b>80+</b><span>Kanku Pagla</span></div><div><b>35+</b><span>Kankotri Lekhan</span></div><div><b>Surat</b><span>Home setups</span></div></div>
+   <div className="heroStrip"><figure><img src={img('kanku')} alt="Kanku Pagla decoration"/><figcaption>Kanku Pagla</figcaption></figure><figure><img src={img('kankotri')} alt="Kankotri Lekhan setup"/><figcaption>Kankotri Lekhan</figcaption></figure><figure><img src={img('baby')} alt="Baby Welcome decoration"/><figcaption>Baby Welcome</figcaption></figure></div>
+   </div></section>
 
   <section className="section"><p className="kicker">Our services</p><h2>Every ritual, styled with love</h2><p className="sub">Prices illustrative. Final quote depends on date, venue and design.</p>
    <div className="grid">{services.map(s=><article className="card" key={s.id}><img src={s.image} alt={s.name}/><div className="cardBody"><span className="badge soft"><Flower2 size={12}/> {s.cat}</span><h3>{s.name}</h3><p>{s.desc}</p><div className="priceRow"><b>{money(s.price)}</b><span>{s.unit}</span></div><button className="btn small wide" onClick={()=>go('book')}>Book this <ArrowRight size={15}/></button></div></article>)}</div></section>
