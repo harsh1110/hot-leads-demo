@@ -42,11 +42,11 @@ function App(){
  const go=p=>location.hash=p==='home'?'#/':'#/'+p
  if(r==='admin')return <Admin {...{services,setServices,gallery,setGallery,packages,setPackages,enquiries,setEnquiries,go}}/>
  return <div>
-  <header className="top"><button className="brand" onClick={()=>go('home')}><span className="logo">g</span><span><b>gopi decor.</b><small>Surat</small></span></button>
+  <header className="top"><button className="brand" onClick={()=>go('home')} aria-label="Gopi Decor home"><img className="logoImg" src="images/gopi-decor-logo.png" alt="Gopi Decor"/></button>
    <nav><button onClick={()=>go('home')}>Home</button><button onClick={()=>go('gallery')}>Gallery</button><button onClick={()=>go('book')}>Book</button></nav>
    <button className="btn small" onClick={()=>go('book')}><CalendarDays size={16}/> Book Consultation</button></header>
   {r==='gallery'?<Gallery gallery={gallery} go={go}/>:r==='book'?<Book go={go} add={e=>setEnquiries([e,...enquiries])}/>:<HomePage {...{services,gallery,packages,go}}/>}
-  <footer><div className="foot"><div><h3>gopi decor.</h3><p>Kanku Pagla, Kankotri Lekhan, Vana Rasam, Home Decor and Baby Welcome in Surat.</p></div>
+  <footer><div className="foot"><div><img className="footLogo" src="images/gopi-decor-logo.png" alt="Gopi Decor"/><p>Kanku Pagla, Kankotri Lekhan, Vana Rasam, Home Decor and Baby Welcome in Surat.</p></div>
    <div><h4>Book</h4><button onClick={()=>go('book')}>Booking form</button><button onClick={()=>go('gallery')}>View gallery</button><a href={`tel:+91${PHONE}`}>Call 88496 39924</a></div>
    <div><h4>Follow</h4><a href="https://www.instagram.com/gopi.decor" target="_blank"><Instagram size={16}/> @gopi.decor</a><p>Demo concept. Prices illustrative.</p></div></div>
    <div className="copy">Decor by Gopi, Surat. Demo concept, prices illustrative.</div></footer>
@@ -132,7 +132,7 @@ function Admin({services,setServices,gallery,setGallery,packages,setPackages,enq
  const [tab,setTab]=useState('Dashboard');const [sel,setSel]=useState(null);const [title,setTitle]=useState('');const [cat,setCat]=useState(CATS[0])
  const tabs=[['Dashboard',LayoutDashboard],['Enquiries',ClipboardList],['Services',Flower2],['Gallery',Images],['Packages',Package]]
  const newCount=enquiries.filter(e=>e.status==='New').length
- return <div className="admin"><header className="adminTop"><div><b>Decor by Gopi</b><span>Admin Panel</span></div><button className="btn small ghost dark" onClick={()=>go('home')}><Home size={15}/> Website</button></header>
+ return <div className="admin"><header className="adminTop"><div className="adminBrand"><img className="adminLogo" src="images/gopi-decor-logo.png" alt="Gopi Decor"/><span>Admin Panel</span></div><button className="btn small ghost dark" onClick={()=>go('home')}><Home size={15}/> Website</button></header>
   <nav className="adminTabs">{tabs.map(([t,Icon])=><button key={t} className={tab===t?'on':''} onClick={()=>setTab(t)}><Icon size={16}/> {t}</button>)}</nav>
   <main className="adminMain">
   {tab==='Dashboard'&&<><h1>Dashboard</h1><div className="statGrid">
