@@ -87,7 +87,7 @@ function App(){
   else if(route==='/about') page=<About {...ctx}/>
   else page=<HomePage {...ctx}/>
 
-  return <div className="site">
+  return <div className={'site'+(route==='/cart'?' on-cart':'')+(['/cart','/checkout'].includes(route)||route.startsWith('/confirm/')?' hide-wa':'')}>
     <div className="topbar">Demo concept · Prices illustrative · Shipping available</div>
     <header className="header">
       <Logo/>
@@ -275,10 +275,12 @@ function CartPage(ctx){
       <div className="cart-list">{ctx.cartItems.map(p=>
         <div key={p.id} className="cart-row">
           <img src={img(p.image)} alt={p.name}/>
-          <div className="cart-info"><strong>{p.name}</strong><small>{p.cat} · {p.age}</small><span>{money(p.price)}</span></div>
-          <div className="qty"><button onClick={()=>setQty(p.id,p.qty-1)} aria-label="Decrease"><Minus size={14}/></button><span>{p.qty}</span><button onClick={()=>setQty(p.id,p.qty+1)} aria-label="Increase"><Plus size={14}/></button></div>
-          <strong className="line-total">{money(p.price*p.qty)}</strong>
-          <button className="icon-btn danger" onClick={()=>setQty(p.id,0)} aria-label="Remove item"><Trash2 size={16}/></button>
+          <div className="cart-info"><strong>{p.name}</strong><small>{p.cat} · {p.age}</small><span>{money(p.price)} each</span></div>
+          <button className="icon-btn danger cart-remove" onClick={()=>setQty(p.id,0)} aria-label={'Remove '+p.name}><Trash2 size={16}/></button>
+          <div className="cart-controls">
+            <div className="qty"><button onClick={()=>setQty(p.id,p.qty-1)} aria-label="Decrease quantity"><Minus size={15}/></button><span>{p.qty}</span><button onClick={()=>setQty(p.id,p.qty+1)} aria-label="Increase quantity"><Plus size={15}/></button></div>
+            <strong className="line-total">{money(p.price*p.qty)}</strong>
+          </div>
         </div>)}
       </div>
       <div className="summary">
