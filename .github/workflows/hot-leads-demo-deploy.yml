@@ -88,7 +88,7 @@ jobs:
               sudo_cmd rsync -a --delete "$dir/dist/" "/var/www/$name/"
             fi
           done
-
+          for d in /var/www/*/; do n=$(basename $d); if test ! -f $n/package.json; then echo Pruning $n; sudo_cmd rm -rf /var/www/$n; fi; done
           # --- Permissions so Caddy can serve the files ---
           sudo_cmd chmod -R a+rX /var/www
           if id caddy >/dev/null 2>&1; then
