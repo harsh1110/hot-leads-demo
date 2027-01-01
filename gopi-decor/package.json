@@ -11,7 +11,7 @@
   "name": "gopi-decor",
   "private": true,
   "scripts": {
-    "build": "vite build",
+    "build": "rm -rf dist && mkdir dist",
     "dev": "vite",
     "preview": "vite preview"
   },
